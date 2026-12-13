@@ -1,0 +1,29 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Mathlib commit c44e0c8ee63ca166450922a373c7409c5d26b00b
+Pile.lean SHA256 46b4b4644cc480f85f6fa2d4979f155a81f36477edc251714cd5aa7df6a49c43
+Clock.lean SHA256 5d4ec80022ae162cf1b66d64b8240429f7517b57a61794f5a241474cd681ad1c
+Tail.lean SHA256 cecf3f0ce01e5b12ed92546c31fbe546b5bc7c3d04daa92454f1586b88a0c733
+Energy.lean SHA256 8610bd3233cf6f5d010d5719de5f61b7702cfcb286e0590280d288464c580af4
+AgeDeck.lean SHA256 f4e832724e406df3e16e488fc11f36197cdd3ed0f8a0c2a823fe9985c8a70ae5
+Replay.lean SHA256 04090949909985f2888fd49b9c1f7d598306695aecf7374dea1a50115e7ab348
+ℹ [1736/1737] Replayed AgeDeck
+info: .\.\.\.\AgeDeck.lean:6:0: 'Age.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\AgeDeck.lean:7:0: 'Age.reads' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\AgeDeck.lean:8:0: 'Age.time_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\AgeDeck.lean:9:0: 'Age.compose' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\AgeDeck.lean:10:0: 'Age.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\AgeDeck.lean:11:0: 'Age.Lid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\AgeDeck.lean:12:0: 'Age.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully.
+
+
+
+
+'Age.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Age.reads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Age.time_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Age.compose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Age.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Age.Lid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Age.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kernel replay passed for 361 declarations in Pile, Clock, Tail and Energy.

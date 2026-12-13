@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/PBqN/AXYmzox8JIxSH5MGcsZSeI</id>
+  <title>arXiv Query: search_query=all:"flashcard" AND (cat:math.CO OR cat:math.DS OR cat:math.PR OR cat:cs.DM)&amp;id_list=&amp;start=0&amp;max_results=40</title>
+  <updated>2026-12-13T10:54:20Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=all:%22flashcard%22+AND+(cat:math.CO+OR+(cat:math.DS+OR+(cat:math.PR+OR+cat:cs.DM)))&amp;start=0&amp;max_results=40&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>40</opensearch:itemsPerPage>
+  <opensearch:totalResults>1</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/1210.2419v2</id>
+    <title>Flashcard games</title>
+    <updated>2013-07-06T16:48:49Z</updated>
+    <link href="https://arxiv.org/abs/1210.2419v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1210.2419v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We study a certain family of discrete dynamical processes introduced by Novikoff, Kleinberg and Strogatz that we call flashcard games. We prove a number of results on the evolution of these games, an in particular we settle a conjecture of NKS on the frequency with which a given card appears. We introduce a number of generalizations and variations that we believe are of interest, and provide a large number of open questions and problems.</summary>
+    <category term="math.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2012-10-08T20:56:45Z</published>
+    <arxiv:comment>13 pages, 2 figures</arxiv:comment>
+    <arxiv:primary_category term="math.CO"/>
+    <arxiv:journal_ref>Annals of Comb. 18, issue 3, Sept. 2014, pp. 459-472</arxiv:journal_ref>
+    <author>
+      <name>Joel Brewster Lewis</name>
+    </author>
+    <author>
+      <name>Nan Li</name>
+    </author>
+    <arxiv:doi>10.1007/s00026-014-0234-9</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1007/s00026-014-0234-9" title="doi"/>
+  </entry>
+</feed>

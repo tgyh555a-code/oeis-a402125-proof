@@ -1,0 +1,40 @@
+# Greetings from The On-Line Encyclopedia of Integer Sequences! http://oeis.org/
+
+Search: conjecture a395802
+Showing 1-2 of 2
+
+%I A395802 #16 Jun 06 2026 13:36:39
+%S A395802 5,11,11,11,11,11,11,15,15,15,15,15,17,17,17,17,19,19,19,19,21,21
+%N A395802 Minimum number of cells in a connected enclosing shell of an n-cell connected hole on the trihexagonal (3.6.3.6) Archimedean tiling.
+%C A395802 An n-cell connected hole H on the trihexagonal tiling is a connected set of n cells (each cell either an equilateral triangle or a regular hexagon in the 3.6.3.6 vertex figure). A connected enclosing shell is a connected set S of cells, disjoint from H, such that every cell edge-adjacent to H is in S, and the complement of H union S is connected (so the exterior is a single region; S has no internal cavities). a(n) is the minimum size of such a shell over all connected n-cell holes.
+%C A395802 The trihexagonal tiling is also called the kagome lattice. It has equilateral triangles and regular hexagons in a 2:1 ratio; the tiling is edge-transitive, with every edge separating one triangle from one hexagon, so two triangles never share an edge. Symmetry group p6m.
+%C A395802 From _Peter Exley_, Jun 06 2026: (Start)
+%C A395802 On this tiling two hexagons never share an edge, so the corona of a compact hole is a ring of isolated hexagons; the shell adds one bridging triangle between consecutive corona hexagons, giving a(n) = 2*c - 1 with c the corona size. The shell grows like the perimeter of an area-n hole.
+%C A395802 Conjecture (UNVERIFIED, matches a(1..22)): a(n) grows as sqrt(18*n); equivalently the largest hole an s-cell shell can enclose is floor((s^2 + 6)/18), and the achievable shell sizes are 5, 11, and the odd integers >= 15 (so 7, 9, and 13 never occur). Each value is established as minimal over holes lying within a bounded region of the 3.6.3.6 tiling; that the region is large enough to exclude a smaller shell arising from a larger hole is supported by a wider-region check but not proved, so global minimality is conjectured. (End)
+%H A395802 Peter Exley, <a href="https://github.com/pexley-math/oeis-A395802">Paper and figures</a>, GitHub.
+%e A395802 For n = 1, a(1) = 5: hole is one triangle; corona of 3 hexagons in 3 components, 2 bridges.
+%e A395802 For n = 2, a(2) = 11: corona of 7 cells in 5 components, 4 bridges.
+%e A395802 For n = 3, a(3) = 11: corona of 8 cells in 4 components, 3 bridges; same shell size as a(2).
+%e A395802 For n = 7, a(7) = 11: end of the first plateau; corona of 6 cells in 6 components, 5 bridges. A larger hole need not require a larger shell.
+%e A395802 For n = 8, a(8) = 15: first step beyond the plateau; corona of 10 cells in 6 components, 5 bridges.
+%Y A395802 Cf. A027709 (minimum edge-perimeter of an n-cell polyomino), A182619 (smallest polyhex admitting an n-cell hole; hexagonal-grid analog), A283056 (smallest polyomino admitting an n-cell hole; square-grid analog).
+%K A395802 nonn,more
+%O A395802 1,1
+%A A395802 _Peter Exley_, May 07 2026
+%E A395802 a(11)-a(22) from _Peter Exley_, Jun 06 2026
+
+%I A396859 #6 Jun 13 2026 17:11:33
+%S A396859 7,8,12,13,14,15,16,17,18,19,20,19,19,20,21,22,23,24,23,23
+%N A396859 Minimum number of cells in a connected enclosing shell of an n-cell connected hole on the snub-square (3.3.4.3.4) Archimedean tiling.
+%C A396859 The snub-square tiling (3.3.4.3.4) is one of the eleven Archimedean tilings of the plane: regular triangles and squares in a 2:1 ratio, with two triangles, a square, a triangle, and a square meeting at every vertex (symmetry group p4g). It is obtained by snubbing the square tiling, that is, rotating each square and filling the gaps with pairs of triangles.
+%C A396859 a(n) is the minimum, over all connected holes H of n cells on this tiling, of the number of cells in a connected shell of H. The corona C(H) is the set of cells edge-adjacent to H but not in H; a shell is a connected set of cells, disjoint from H, that contains C(H).
+%C A396859 The sequence is not monotonic: a(12) = 19 < a(11) = 20, and a(19) = 23 < a(18) = 24. The corona of a minimizing hole typically splits into several components, so a minimum shell adds bridge cells to connect them; a larger hole can have fewer components and a smaller shell.
+%C A396859 For a single hole H the minimum shell size is |C(H)| + 2*v1 + v2 - 2 when v1 >= 1, and |C(H)| + v2 - 1 when v1 = 0 and v2 >= 1, and |C(H)| otherwise, where v1 and v2 count the boundary vertices incident to exactly one and exactly two cells of H.
+%C A396859 Conjecture: a(n) - a(n-1) is in {-1, 0, 1} for n >= 4.
+%H A396859 Peter Exley, <a href="https://github.com/pexley-math/oeis-A396859">Paper and figures</a>, GitHub.
+%Y A396859 Cf. A394511 (same quantity on the truncated-square (4.8.8) tiling), A395802 (same quantity on the trihexagonal (3.6.3.6) tiling).
+%K A396859 nonn,more
+%O A396859 1,1
+%A A396859 _Peter Exley_, Jun 08 2026
+
+# Content is available under The OEIS End-User License Agreement: http://oeis.org/LICENSE

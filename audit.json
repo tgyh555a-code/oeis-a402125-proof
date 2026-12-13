@@ -1,0 +1,194 @@
+[
+  {
+    "name": "A268107.txt",
+    "url": "https://oeis.org/search?q=id:A268107&fmt=text",
+    "utc": "2026-12-13T10:53:52.703759+00:00",
+    "status": 200,
+    "sha256": "53181d8d1383f9206434fc0a19a316e5ace2bc7aca524f23127f7c9107eac80b",
+    "server_date": "Sun, 13 Dec 2026 10:53:54 GMT",
+    "size": 2714
+  },
+  {
+    "name": "A402125.txt",
+    "url": "https://oeis.org/search?q=id:A402125&fmt=text",
+    "utc": "2026-12-13T10:53:52.705046+00:00",
+    "status": 200,
+    "sha256": "b9734a10e4141d92e32855389633e3c0470cccdff0874e104e5bebf3ecbcf996",
+    "server_date": "Sun, 13 Dec 2026 10:53:54 GMT",
+    "size": 7374
+  },
+  {
+    "name": "num-proof.lean",
+    "url": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/HEAD/proofs/oeis-a268107.lean",
+    "utc": "2026-12-13T10:53:52.706150+00:00",
+    "error": "Remote end closed connection without response"
+  },
+  {
+    "name": "num-statement.lean",
+    "url": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/HEAD/statements/oeis-a268107.lean",
+    "utc": "2026-12-13T10:53:53.627317+00:00",
+    "status": 200,
+    "sha256": "487fdd263315cb3e881cf3da0539e70dd5ab98d6dde7a38516c88efe0a417a05",
+    "server_date": "Sun, 13 Dec 2026 10:53:55 GMT",
+    "size": 1741
+  },
+  {
+    "name": "throwback1.md",
+    "url": "https://raw.githubusercontent.com/blakestone-x/math/HEAD/Throwback-arbitrary/README.md",
+    "utc": "2026-12-13T10:53:53.827390+00:00",
+    "status": 200,
+    "sha256": "ceda6ba04cccf6517c5be6adde86d44ac2ba71a052e8c498c336cbfad35793e6",
+    "server_date": "Sun, 13 Dec 2026 10:53:55 GMT",
+    "size": 1990
+  },
+  {
+    "name": "throwback2.md",
+    "url": "https://raw.githubusercontent.com/blakestone-x/math/HEAD/Throwback-mixing/README.md",
+    "utc": "2026-12-13T10:53:53.994204+00:00",
+    "error": "Remote end closed connection without response"
+  },
+  {
+    "name": "cards.json",
+    "url": "https://api.github.com/search/commits?q=%22flashcard%22+%22deck%22+%22OEIS%22&per_page=30",
+    "utc": "2026-12-13T10:53:54.165595+00:00",
+    "status": 200,
+    "sha256": "4af480b8ee5b87b369a76c49bd22c9a783908272ebffbe97898f8ab0f0772a5f",
+    "server_date": "Sun, 13 Dec 2026 10:53:55 GMT",
+    "size": 55
+  },
+  {
+    "name": "num.json",
+    "url": "https://api.github.com/search/repositories?q=%220.399524667%22+in%3Areadme&per_page=30",
+    "utc": "2026-12-13T10:53:54.733026+00:00",
+    "status": 200,
+    "sha256": "4af480b8ee5b87b369a76c49bd22c9a783908272ebffbe97898f8ab0f0772a5f",
+    "server_date": "Sun, 13 Dec 2026 10:53:56 GMT",
+    "size": 55
+  },
+  {
+    "name": "ferudun.json",
+    "url": "https://api.github.com/search/commits?q=%22Ferudun%22+%22deck%22&per_page=30",
+    "utc": "2026-12-13T10:53:55.075320+00:00",
+    "status": 200,
+    "sha256": "4af480b8ee5b87b369a76c49bd22c9a783908272ebffbe97898f8ab0f0772a5f",
+    "server_date": "Sun, 13 Dec 2026 10:53:56 GMT",
+    "size": 55
+  },
+  {
+    "name": "feru-repos.json",
+    "url": "https://api.github.com/search/repositories?q=%22Ferudun%22+%22deck%22+in%3Areadme&per_page=30",
+    "utc": "2026-12-13T10:53:55.526585+00:00",
+    "status": 200,
+    "sha256": "4af480b8ee5b87b369a76c49bd22c9a783908272ebffbe97898f8ab0f0772a5f",
+    "server_date": "Sun, 13 Dec 2026 10:53:57 GMT",
+    "size": 55
+  },
+  {
+    "name": "date-issues.json",
+    "url": "https://api.github.com/search/issues?q=A402125+updated%3A2026-12-10..2026-12-13&per_page=30",
+    "utc": "2026-12-13T10:53:56.025625+00:00",
+    "status": 200,
+    "sha256": "c9938edecb99d754b2d039ac9eec320a94c769b6a6417921e2dcbef9e2fe01a0",
+    "server_date": "Sun, 13 Dec 2026 10:53:57 GMT",
+    "size": 79
+  },
+  {
+    "name": "date-repos.json",
+    "url": "https://api.github.com/search/repositories?q=A402125+in%3Aname%2Cdescription%2Creadme+pushed%3A2026-12-10..2026-12-13&per_page=30",
+    "utc": "2026-12-13T10:53:56.367912+00:00",
+    "status": 200,
+    "sha256": "4af480b8ee5b87b369a76c49bd22c9a783908272ebffbe97898f8ab0f0772a5f",
+    "server_date": "Sun, 13 Dec 2026 10:53:57 GMT",
+    "size": 55
+  },
+  {
+    "name": "date-num.json",
+    "url": "https://api.github.com/search/commits?q=%22399524667%22&per_page=30",
+    "utc": "2026-12-13T10:53:56.711293+00:00",
+    "status": 200,
+    "sha256": "4af480b8ee5b87b369a76c49bd22c9a783908272ebffbe97898f8ab0f0772a5f",
+    "server_date": "Sun, 13 Dec 2026 10:53:58 GMT",
+    "size": 55
+  },
+  {
+    "name": "date-names.json",
+    "url": "https://api.github.com/search/commits?q=%22infinite+deck%22+committer-date%3A2026-12-10..2026-12-13&per_page=30",
+    "utc": "2026-12-13T10:53:57.218246+00:00",
+    "status": 200,
+    "sha256": "da384412d5090ad0722901ccea4709fc1e0c8641e553881b840922d18a8b10aa",
+    "server_date": "Sun, 13 Dec 2026 10:53:59 GMT",
+    "size": 32552
+  },
+  {
+    "name": "age-based.json",
+    "url": "https://api.github.com/search/repositories?q=%22flashcard%22+%22reinsertion%22+in%3Areadme&per_page=30",
+    "utc": "2026-12-13T10:53:58.082619+00:00",
+    "error": "Remote end closed connection without response"
+  },
+  {
+    "name": "arxiv2.xml",
+    "url": "https://export.arxiv.org/api/query?search_query=all%3A%22Alper+Ferudun%22+OR+all%3A%22age-based+reinsertion%22+OR+all%3A%22infinite+deck%22+OR+all%3A%220.399524667%22&sortBy=submittedDate&sortOrder=descending&max_results=40",
+    "utc": "2026-12-13T10:54:12.073652+00:00",
+    "error": "Remote end closed connection without response"
+  },
+  {
+    "name": "arxiv3.xml",
+    "url": "https://export.arxiv.org/api/query?search_query=all%3A%22flashcard%22+AND+%28cat%3Amath.CO+OR+cat%3Amath.DS+OR+cat%3Amath.PR+OR+cat%3Acs.DM%29&sortBy=submittedDate&sortOrder=descending&max_results=40",
+    "utc": "2026-12-13T10:54:13.305733+00:00",
+    "status": 200,
+    "sha256": "54a9a7b709a649147d7cd1b775c24d7bda043d4d09b60eed91abf419f1fdc58f",
+    "server_date": "Sun, 13 Dec 2026 10:54:20 GMT",
+    "size": 2206
+  },
+  {
+    "name": "date-dc.json",
+    "url": "https://api.datacite.org/dois?query=%28A402125+OR+A402446+OR+A268107+OR+%22throwback+sequences%22+OR+%22flashcard+games%22+OR+%22infinite+deck%22+OR+%220.399524667%22+OR+%22Alper+Ferudun%22%29+AND+created%3A%5B2026-12-10+TO+2026-12-14%5D&page%5Bsize%5D=50",
+    "utc": "2026-12-13T10:54:17.384262+00:00",
+    "status": 200,
+    "sha256": "614916b8b131d72227798e6607d5d17f5bd0bed7a5d5e91f6782bc6ab5eadb5b",
+    "server_date": "Sun, 13 Dec 2026 10:54:19 GMT",
+    "size": 63256
+  },
+  {
+    "name": "dc-author.json",
+    "url": "https://api.datacite.org/dois?query=%22Alper+Ferudun%22+OR+%22A402125%22+OR+%22age-based+reinsertion%22&page%5Bsize%5D=50",
+    "utc": "2026-12-13T10:54:19.341455+00:00",
+    "status": 200,
+    "sha256": "8dbccb9514aed80cf0c4af3c81713bfe5fbdf3a7837cd2c06995fc7acbb2f4cc",
+    "server_date": "Sun, 13 Dec 2026 10:54:21 GMT",
+    "size": 165425
+  },
+  {
+    "name": "cross-ext.json",
+    "url": "https://api.crossref.org/works?query.title=%22throwback+sequences%22&rows=20",
+    "utc": "2026-12-13T10:54:19.633143+00:00",
+    "status": 200,
+    "sha256": "0236dec106b8e32cd99ede3eef8cfff4c4db0d25a218ff709a9988f693bd30a4",
+    "server_date": "Sun, 13 Dec 2026 10:54:22 GMT",
+    "size": 44394
+  },
+  {
+    "name": "book.json",
+    "url": "https://api.openalex.org/works?search=%22A402125%22&per-page=10",
+    "utc": "2026-12-13T10:54:21.271104+00:00",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "name": "math.json",
+    "url": "https://api.stackexchange.com/2.3/search/advanced?q=A402125&site=math",
+    "utc": "2026-12-13T10:54:21.539342+00:00",
+    "status": 200,
+    "sha256": "1f929062210c17b37ec4c9f145370409f26f9e17e4f86532752bbb8ff24d5696",
+    "server_date": "Sun, 13 Dec 2026 10:54:23 GMT",
+    "size": 67
+  },
+  {
+    "name": "mo.json",
+    "url": "https://api.stackexchange.com/2.3/search/advanced?q=flashcard&site=mathoverflow",
+    "utc": "2026-12-13T10:54:21.662820+00:00",
+    "status": 200,
+    "sha256": "e69dab5b53588fb9af2602fe084ad9ac423a4cfcb0e9e5800a2879db9c16fecc",
+    "server_date": "Sun, 13 Dec 2026 10:54:23 GMT",
+    "size": 1565
+  }
+]

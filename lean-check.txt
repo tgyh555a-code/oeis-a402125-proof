@@ -1,0 +1,9 @@
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Core.lean SHA256 206f6186222ebcd442ec93f1a10c8c2962d32206824ec606337049ab77ac61e3
+'Deck.window' depends on axioms: [propext, Quot.sound]
+'Deck.sumWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deck.spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deck.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deck.cancel' depends on axioms: [propext, Quot.sound]
+replaying Core
+Lean and leanchecker exited with code 0.

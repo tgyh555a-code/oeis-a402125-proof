@@ -1,0 +1,239 @@
+[
+  {
+    "name": "notes.txt",
+    "url": "https://oeis.org/A402125/a402125.txt",
+    "utc": "2026-12-13T10:51:36.350168+00:00",
+    "status": 200,
+    "sha256": "19a50a9f56045ba4d709e542d93b81862739058ed03793e800b6510e4c0a1ddf",
+    "server_date": "Sun, 13 Dec 2026 10:51:38 GMT",
+    "size": 38401
+  },
+  {
+    "name": "notes2.txt",
+    "url": "https://oeis.org/A402446/a402446.txt",
+    "utc": "2026-12-13T10:51:36.350800+00:00",
+    "status": 200,
+    "sha256": "e4f98c5713c2ed09caa95c2a0e4f60f9d73c98f22b69ea3af1584d947863b719",
+    "server_date": "Sun, 13 Dec 2026 10:51:38 GMT",
+    "size": 58310
+  },
+  {
+    "name": "entry.txt",
+    "url": "https://raw.githubusercontent.com/oeis/oeisdata/main/seq/A402/A402125.seq",
+    "utc": "2026-12-13T10:51:36.351554+00:00",
+    "error": "Remote end closed connection without response"
+  },
+  {
+    "name": "A402125-b.txt",
+    "url": "https://oeis.org/A402125/b402125.txt",
+    "utc": "2026-12-13T10:51:36.351990+00:00",
+    "status": 200,
+    "sha256": "d67ee2643e0b1a1af5f594e386dd8d7f8f6192f50f735bda22dc9e1e3903209d",
+    "server_date": "Sun, 13 Dec 2026 10:51:38 GMT",
+    "size": 89241
+  },
+  {
+    "name": "history.html",
+    "url": "https://oeis.org/history?seq=A402125",
+    "utc": "2026-12-13T10:51:37.562402+00:00",
+    "status": 200,
+    "sha256": "9ea6e388343c3be39f17a4d3b7ae7405362c0b4a377e982742acfacd59429a02",
+    "server_date": "Sun, 13 Dec 2026 10:51:39 GMT",
+    "size": 36949
+  },
+  {
+    "name": "older.html",
+    "url": "https://oeis.org/history?seq=A402125&start=10",
+    "utc": "2026-12-13T10:51:37.633854+00:00",
+    "status": 200,
+    "sha256": "4cc54d6e3ed6ed2845b9f59d26b310e550b94d4e9d0e98c997ee6b8fd0e603ef",
+    "server_date": "Sun, 13 Dec 2026 10:51:39 GMT",
+    "size": 7653
+  },
+  {
+    "name": "own.pdf",
+    "url": "https://arxiv.org/pdf/1210.2419",
+    "utc": "2026-12-13T10:51:37.773191+00:00",
+    "error": "Remote end closed connection without response"
+  },
+  {
+    "name": "author.htm",
+    "url": "https://oeis.org/search?q=author%3Aferudun&fmt=text",
+    "utc": "2026-12-13T10:51:38.466760+00:00",
+    "status": 200,
+    "sha256": "be7869c69af8f61fe75f88774e268ab8dcccb82866e644a373837772210914ca",
+    "server_date": "Sun, 13 Dec 2026 10:51:40 GMT",
+    "size": 58268
+  },
+  {
+    "name": "repos.json",
+    "url": "https://api.github.com/search/repositories?q=%22A402125%22+in%3Aname%2Cdescription%2Creadme+fork%3Atrue&per_page=30",
+    "utc": "2026-12-13T10:51:38.587867+00:00",
+    "status": 200,
+    "sha256": "4af480b8ee5b87b369a76c49bd22c9a783908272ebffbe97898f8ab0f0772a5f",
+    "server_date": "Sun, 13 Dec 2026 10:51:40 GMT",
+    "size": 55
+  },
+  {
+    "name": "commits.json",
+    "url": "https://api.github.com/search/commits?q=A402125+committer-date%3A2026-12-10..2026-12-13&per_page=30",
+    "utc": "2026-12-13T10:51:38.995747+00:00",
+    "status": 200,
+    "sha256": "4af480b8ee5b87b369a76c49bd22c9a783908272ebffbe97898f8ab0f0772a5f",
+    "server_date": "Sun, 13 Dec 2026 10:51:40 GMT",
+    "size": 55
+  },
+  {
+    "name": "issues.json",
+    "url": "https://api.github.com/search/issues?q=%22A402125%22&per_page=30",
+    "utc": "2026-12-13T10:51:39.397459+00:00",
+    "status": 200,
+    "sha256": "c9938edecb99d754b2d039ac9eec320a94c769b6a6417921e2dcbef9e2fe01a0",
+    "server_date": "Sun, 13 Dec 2026 10:51:40 GMT",
+    "size": 79
+  },
+  {
+    "name": "related.json",
+    "url": "https://api.github.com/search/commits?q=A402446&per_page=30",
+    "utc": "2026-12-13T10:51:39.699501+00:00",
+    "status": 200,
+    "sha256": "4af480b8ee5b87b369a76c49bd22c9a783908272ebffbe97898f8ab0f0772a5f",
+    "server_date": "Sun, 13 Dec 2026 10:51:41 GMT",
+    "size": 55
+  },
+  {
+    "name": "decimal.json",
+    "url": "https://api.github.com/search/commits?q=A268107&per_page=30",
+    "utc": "2026-12-13T10:51:39.829711+00:00",
+    "status": 200,
+    "sha256": "51fc2dbb1a863472b6d2525d93874d27fb90db3148883dc0b682d093b68007da",
+    "server_date": "Sun, 13 Dec 2026 10:51:41 GMT",
+    "size": 48877
+  },
+  {
+    "name": "throw.json",
+    "url": "https://api.github.com/search/commits?q=%22throwback%22+%22deck%22&per_page=30",
+    "utc": "2026-12-13T10:51:40.123799+00:00",
+    "error": "Remote end closed connection without response"
+  },
+  {
+    "name": "gh-num.json",
+    "url": "https://api.github.com/search/repositories?q=%220.399524667%22+in%3Areadme&per_page=30",
+    "utc": "2026-12-13T10:51:40.459221+00:00",
+    "error": "Remote end closed connection without response"
+  },
+  {
+    "name": "gh-age.json",
+    "url": "https://api.github.com/search/commits?q=%22age%22+%22flashcard%22+%22OEIS%22&per_page=30",
+    "utc": "2026-12-13T10:51:55.736464+00:00",
+    "status": 200,
+    "sha256": "4af480b8ee5b87b369a76c49bd22c9a783908272ebffbe97898f8ab0f0772a5f",
+    "server_date": "Sun, 13 Dec 2026 10:51:57 GMT",
+    "size": 55
+  },
+  {
+    "name": "gh-conj.json",
+    "url": "https://api.github.com/search/repositories?q=%22throwback%22+%22OEIS%22+in%3Areadme&per_page=30",
+    "utc": "2026-12-13T10:51:56.377880+00:00",
+    "status": 200,
+    "sha256": "466d5f04daeb1046dcb4664a29eb4601fc357df68da5c0154bbb2c194fe307dc",
+    "server_date": "Sun, 13 Dec 2026 10:51:57 GMT",
+    "size": 9700
+  },
+  {
+    "name": "arxiv.xml",
+    "url": "https://export.arxiv.org/api/query?search_query=all%3A%22A402125%22+OR+all%3A%22A402446%22+OR+all%3A%22A268107%22+OR+all%3A%22throwback+sequences%22+OR+all%3A%22flashcard+games%22&sortBy=submittedDate&sortOrder=descending&max_results=40",
+    "utc": "2026-12-13T10:51:56.786662+00:00",
+    "status": 200,
+    "sha256": "d429fcf1ffc3550e7847159e068fd730549a22e4b33974fede566676dc579dc1",
+    "server_date": "Sun, 13 Dec 2026 10:52:04 GMT",
+    "size": 2274
+  },
+  {
+    "name": "arxiv-date.xml",
+    "url": "https://export.arxiv.org/api/query?search_query=%28all%3A%22card+deck%22+OR+all%3A%22flashcard%22+OR+all%3A%22deck+of+cards%22+OR+all%3A%22A402125%22%29+AND+submittedDate%3A%5B202612101600+TO+202612132359%5D&sortBy=submittedDate&sortOrder=descending&max_results=40",
+    "utc": "2026-12-13T10:51:57.088738+00:00",
+    "status": 200,
+    "sha256": "382ffcaa618d5cd45849c6c6201395e9fbe35d16166ce69dd6a3ef60db074b59",
+    "server_date": "Sun, 13 Dec 2026 10:52:05 GMT",
+    "size": 948
+  },
+  {
+    "name": "dc-ext.json",
+    "url": "https://api.datacite.org/dois?query=A402125+OR+A402446+OR+%22age-based+flashcard%22+OR+%22throwback+sequences%22+OR+%220.399524667%22&page%5Bsize%5D=50",
+    "utc": "2026-12-13T10:51:59.435896+00:00",
+    "status": 200,
+    "sha256": "c35b7a7d905bb50dc60f55eb1455f7414c792b2d0082a878530f11dfcd9243ff",
+    "server_date": "Sun, 13 Dec 2026 10:52:02 GMT",
+    "size": 11783
+  },
+  {
+    "name": "dc-num.json",
+    "url": "https://api.datacite.org/dois?query=A268107+OR+%22flashcard+games%22+OR+%22reinsertion+depth%22&page%5Bsize%5D=50",
+    "utc": "2026-12-13T10:51:59.744188+00:00",
+    "status": 200,
+    "sha256": "5c66d2d656c8b24c750d56571a51402812b6ac2c07238832c1da0c1dcd86f58e",
+    "server_date": "Sun, 13 Dec 2026 10:52:02 GMT",
+    "size": 16651
+  },
+  {
+    "name": "cross.json",
+    "url": "https://api.crossref.org/works?query.bibliographic=A402125&rows=10",
+    "utc": "2026-12-13T10:52:01.749477+00:00",
+    "status": 200,
+    "sha256": "631741b644264a9413e700f64582f80dae531a9632b752c5fb855d0fca1a91d1",
+    "server_date": "Sun, 13 Dec 2026 10:52:05 GMT",
+    "size": 187
+  },
+  {
+    "name": "cross-2.json",
+    "url": "https://api.crossref.org/works?query.title=%22throwback+sequences%22+%22flashcard+games%22&rows=15",
+    "utc": "2026-12-13T10:52:02.140582+00:00",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "name": "oa.json",
+    "url": "https://api.openalex.org/works?search=A402125+OR+%22throwback+sequences%22+OR+%22flashcard+games%22&per-page=50&select=id%2Cpublication_date%2Cdoi%2Ctitle",
+    "utc": "2026-12-13T10:52:02.785126+00:00",
+    "error": "HTTP Error 503: Service Unavailable"
+  },
+  {
+    "name": "openaire.json",
+    "url": "https://api.openaire.eu/search/publications?keywords=A402125&format=json",
+    "utc": "2026-12-13T10:52:02.988624+00:00",
+    "status": 200,
+    "sha256": "7875d0ff53e6a55b8720f03a7cc6f1c85470e93e894ab69e4486686e8de7a49e",
+    "server_date": "Sun, 13 Dec 2026 10:52:04 GMT",
+    "size": 430
+  },
+  {
+    "name": "zenodo.json",
+    "url": "https://zenodo.org/api/records?q=A402125+OR+A402446",
+    "utc": "2026-12-13T10:52:03.731266+00:00",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "name": "grep.json",
+    "url": "https://grep.app/api/search?q=A402125",
+    "utc": "2026-12-13T10:52:04.048400+00:00",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "name": "Throwback-arbitrary.json",
+    "url": "https://api.github.com/repos/blakestone-x/math/git/trees/dac8ff02933977570ec6da78195e53f92b5d80a4?recursive=1",
+    "utc": "2026-12-13T10:52:04.256121+00:00",
+    "status": 200,
+    "sha256": "967e1394eb85068afd00d451db955d08e49aff9f44a67325c112ebaebbfc83da",
+    "server_date": "Sun, 13 Dec 2026 10:52:05 GMT",
+    "size": 3401
+  },
+  {
+    "name": "Throwback-mixing.json",
+    "url": "https://api.github.com/repos/blakestone-x/math/git/trees/f27791cf8b24f287b89042c4c944116bdecf2d81?recursive=1",
+    "utc": "2026-12-13T10:52:04.343291+00:00",
+    "status": 200,
+    "sha256": "becc2407c69e5171eab22efe824129b789d35b2f9db130fc985c12ffbf6a614d",
+    "server_date": "Sun, 13 Dec 2026 10:52:05 GMT",
+    "size": 2625
+  }
+]

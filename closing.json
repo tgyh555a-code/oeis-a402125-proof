@@ -1,0 +1,101 @@
+[
+  {
+    "name": "closing-oeis.txt",
+    "url": "https://oeis.org/search?q=id%3AA402125&fmt=text",
+    "utc": "2026-12-13T12:21:55.570928+00:00",
+    "status": 200,
+    "sha256": "b9734a10e4141d92e32855389633e3c0470cccdff0874e104e5bebf3ecbcf996",
+    "server_date": "Sun, 13 Dec 2026 12:21:57 GMT",
+    "size": 7374
+  },
+  {
+    "name": "closing-history.html",
+    "url": "https://oeis.org/history?seq=A402125",
+    "utc": "2026-12-13T12:21:55.571796+00:00",
+    "status": 200,
+    "sha256": "14e586246cf54e42a9d5ecf1cd78b5f7ab99b743660ab0681ca716e1fb9c2132",
+    "server_date": "Sun, 13 Dec 2026 12:21:57 GMT",
+    "size": 36949
+  },
+  {
+    "name": "closing-git.json",
+    "url": "https://api.github.com/search/commits?q=A402125&per_page=35",
+    "utc": "2026-12-13T12:21:55.572399+00:00",
+    "status": 200,
+    "sha256": "4af480b8ee5b87b369a76c49bd22c9a783908272ebffbe97898f8ab0f0772a5f",
+    "server_date": "Sun, 13 Dec 2026 12:21:57 GMT",
+    "size": 55
+  },
+  {
+    "name": "closing-repos.json",
+    "url": "https://api.github.com/search/repositories?q=A402125+in%3Aname%2Cdescription%2Creadme+fork%3Atrue&per_page=35",
+    "utc": "2026-12-13T12:21:56.373461+00:00",
+    "status": 200,
+    "sha256": "4af480b8ee5b87b369a76c49bd22c9a783908272ebffbe97898f8ab0f0772a5f",
+    "server_date": "Sun, 13 Dec 2026 12:21:57 GMT",
+    "size": 55
+  },
+  {
+    "name": "closing-issues.json",
+    "url": "https://api.github.com/search/issues?q=%22A402125%22&per_page=35",
+    "utc": "2026-12-13T12:21:56.423463+00:00",
+    "status": 200,
+    "sha256": "c9938edecb99d754b2d039ac9eec320a94c769b6a6417921e2dcbef9e2fe01a0",
+    "server_date": "Sun, 13 Dec 2026 12:21:58 GMT",
+    "size": 79
+  },
+  {
+    "name": "closing-window.json",
+    "url": "https://api.github.com/search/commits?q=A402125+committer-date%3A2026-12-11..2026-12-13&per_page=35",
+    "utc": "2026-12-13T12:21:56.717600+00:00",
+    "status": 200,
+    "sha256": "4af480b8ee5b87b369a76c49bd22c9a783908272ebffbe97898f8ab0f0772a5f",
+    "server_date": "Sun, 13 Dec 2026 12:21:58 GMT",
+    "size": 55
+  },
+  {
+    "name": "closing-data.json",
+    "url": "https://api.datacite.org/dois?query=A402125+OR+A402446+OR+%220.399524667%22&page%5Bsize%5D=50",
+    "utc": "2026-12-13T12:21:56.774154+00:00",
+    "status": 200,
+    "sha256": "f6b7261611cb6e36d7ce60fab9a3e023c2f7397a4e48e8de990113e67f369f60",
+    "server_date": "Sun, 13 Dec 2026 12:21:59 GMT",
+    "size": 172
+  },
+  {
+    "name": "closing-cross.json",
+    "url": "https://api.crossref.org/works?query.bibliographic=A402125&rows=12",
+    "utc": "2026-12-13T12:21:56.817199+00:00",
+    "status": 200,
+    "sha256": "464be54ded7b96446ab288162070398ef35de9b4fe6ba7ff6ce76e6fbe524f5d",
+    "server_date": "Sun, 13 Dec 2026 12:21:59 GMT",
+    "size": 187
+  },
+  {
+    "name": "closing-arxiv.xml",
+    "url": "https://export.arxiv.org/api/query?search_query=all%3A%22A402125%22+OR+all%3A%22A402446%22+OR+all%3A%220.399524667%22+OR+all%3A%22flashcard+games%22&sortBy=submittedDate&sortOrder=descending&max_results=40",
+    "utc": "2026-12-13T12:21:57.342817+00:00",
+    "status": 200,
+    "sha256": "946e607de09f7b3927c38dfcb3503d34c7cd9e00ef6e639ba4f8b008b3b09c7a",
+    "server_date": "Sun, 13 Dec 2026 12:21:59 GMT",
+    "size": 2218
+  },
+  {
+    "name": "closing-axwin.xml",
+    "url": "https://export.arxiv.org/api/query?search_query=%28all%3A%22infinite+deck%22+OR+all%3A%22flashcard%22+OR+all%3A%22A402125%22%29+AND+submittedDate%3A%5B202612101600+TO+202612132359%5D&sortBy=submittedDate&sortOrder=descending&max_results=40",
+    "utc": "2026-12-13T12:21:57.953365+00:00",
+    "status": 200,
+    "sha256": "fbab40aacd76d78ac47697094e5b00188e76b03e61b7f9a66cee419a0a5bcd95",
+    "server_date": "Sun, 13 Dec 2026 12:21:59 GMT",
+    "size": 904
+  },
+  {
+    "name": "closing-openalex.json",
+    "url": "https://api.openalex.org/works?search=%22A402125%22&per-page=20&select=id%2Ctitle%2Cdoi%2Cpublication_date",
+    "utc": "2026-12-13T12:21:58.074278+00:00",
+    "status": 200,
+    "sha256": "a12784ad0f47de2800ec07e569c1fec94f2930868943363b249b7ab52d864543",
+    "server_date": "Sun, 13 Dec 2026 12:21:59 GMT",
+    "size": 1060
+  }
+]

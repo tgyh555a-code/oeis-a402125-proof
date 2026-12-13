@@ -1,0 +1,900 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<html>
+  
+  <head>
+  
+  <link rel="stylesheet" href="/styles.css?v=20261212">
+  <meta name="format-detection" content="telephone=no">
+  <meta http-equiv="content-type" content="text/html; charset=utf-8">
+  <meta name=viewport content="width=device-width, initial-scale=1">
+  <meta name="keywords" content="OEIS,integer sequences,Sloane" />
+  
+  
+  
+  <title>The On-Line Encyclopedia of Integer Sequences (OEIS)</title>
+  <link rel="search" type="application/opensearchdescription+xml" title="OEIS" href="/oeis.xml">
+  
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20260826">
+  <link rel="icon" sizes="16x16 32x32 48x48" href="/favicon.ico?v=20260826">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20260826">
+  <script>
+  var myURL = "\/history?seq=A402125"
+  function redir() {
+      var host = document.location.hostname;
+      if(host != "oeis.org" && host != "edit.oeis.org" && host != "127.0.0.1" && !/^([0-9.]+)$/.test(host) && host != "localhost" && host != "edit.localhost" && host != "localhost.localdomain") {
+          document.location = "https"+":"+"//"+"oeis"+".org/" + myURL;
+      }
+  }
+  function sf() {
+      if(document.location.pathname == "/" && document.f) document.f.q.focus();
+  }
+  </script>
+  </head>
+  <body bgcolor=#ffffff onload="redir();sf()">
+    <div class=loginbar>
+      <div class=login>
+      
+        <a href="/login?redirect=%2Fhistory%3Fseq%3DA402125" rel="nofollow">login</a>
+      
+      </div>
+    </div>
+
+    <div class=center><div class=top>
+    <center>
+    <div class=donors>
+    The OEIS is supported by <a href="http://oeisf.org/#DONATE">the many generous donors to the OEIS Foundation</a>.
+    </div>
+
+    <div class=banner>
+    <a href="/"><picture>
+    <source media="(min-width: 830px)" srcset="/oeis-banner-wide.png 1x, /oeis-banner-wide@2x.png 2x" width="918" height="129">
+    <img class=banner border="0" width="540" height="129" src="/oeis-banner.png" srcset="/oeis-banner.png 1x, /oeis-banner@2x.png 2x" alt="The On-Line Encyclopedia of Integer Sequences (OEIS)">
+    </picture></a>
+    </div>
+
+    
+    
+    
+    <div class="motdbox" style="justify-content: center;">
+        
+        <div class="motd">
+            <p>Year-end appeal: Please make a donation to the OEIS Foundation
+            to support ongoing development and maintenance of the OEIS.
+            We are now in our 62nd year, we have over 400,000 sequences,
+            and we’ve reached 13,400 citations (which often say “discovered thanks to the OEIS”).</p>
+        </div>
+        <div class="donate">
+            <div id="donate-button-container">
+                <div id="donate-button"></div>
+                <script src="https://www.paypalobjects.com/donate/sdk/donate-sdk.js" charset="UTF-8"></script>
+                <script>
+                PayPal.Donation.Button({
+                env:'production',
+                hosted_button_id:'SVPGSDDCJ734A',
+                image: {
+                src:'https://www.paypalobjects.com/en_US/i/btn/btn_donateCC_LG.gif',
+                alt:'Donate with PayPal button',
+                title:'PayPal - The safer, easier way to pay online!',
+                }
+                }).render('#donate-button');
+                </script>
+            </div>
+            <a href="https://oeisf.org/donate/"> <strong>Other ways to Give</strong> </a>
+        </div>
+        
+    </div>
+    
+    </center>
+    </div></div>
+
+    <div class=center><div class=pagebody>
+      
+    
+    <div class=searchbarcenter>
+        <form name=f action="/search" method="GET">
+            <div class=searchbargreet>
+                <div class=searchbar>
+                    <div class=searchq>
+                        <input class=searchbox maxLength=1024 name=q value="" title="Search Query">
+                        
+                        
+                        
+                        
+                    </div>
+                    <div class=searchsubmit>
+                        <input type=submit value="Search" name=go>
+                    </div>
+                    <div class=hints>
+                        <span class=hints><a href="/hints.html">Hints</a></span>
+                    </div>
+                </div>
+                <div class=searchgreet>
+                    (Greetings from <a href="/welcome">The On-Line Encyclopedia of Integer Sequences</a>!)
+                </div>
+            </div>
+        </form>
+    </div>
+
+    
+    <center>
+        <h2 style="margin-top:0; margin-bottom:0;">
+        
+            
+            
+            
+            Revision History for <a href="/A402125">A402125</a>
+        
+        </h2>
+
+        
+            
+        
+
+        
+        
+        (Bold, blue-underlined text is an <ins>addition</ins>;
+        faded, red-underlined text is a <del>deletion</del>.)
+
+    </center>
+    <br>
+
+    
+    
+        Showing all changes.
+    
+
+    <br>
+
+    
+    
+    <div class=history>
+        <div class=space1></div>
+        <div class=line></div>
+
+        
+        
+            
+            
+                
+                
+                
+                    <div class=seqhead>
+                        <div class=seqnumname>
+                            <div class=seqnum><a href="/A402125">A402125</a></div>
+                            <div class=seqname>
+                                   Card read at step n if, at each step, the top card of the deck 1, 2, 3, ... is read, removed and put back below n - k of the remaining cards, where k is the last earlier step at which this card was read (k = 0 if there is none).
+                                    <br>
+                                    <font size=-1>(<a rel="nofollow" href="/history?seq=A402125">history</a>;
+                                    
+                                    <a href="/A402125">published version</a>)
+                                    </font>
+                            </div>
+                        </div>
+                    </div>
+                
+
+                
+            
+
+            <div class=resultline></div>
+            
+                <div class="revbar">
+                    
+                    
+                        <a rel="nofollow" href="/history/view?seq=A402125&v=7">#7</a> by <a rel="nofollow" href="/history?user=OEIS%20Server">OEIS Server</a> at Wed Nov 18 20:50:42 EST 2026
+                    
+                </div>
+            
+
+            
+    
+    <div>
+        <div class=entry>
+            
+            
+                
+                    
+                    
+                    <div class=section>
+                        <div class=sectname>LINKS</div>
+                        <div class=sectbody>
+                
+
+                <p class="diffs"><tt>Alper Ferudun, &lt;a href=&quot;/<a href="/A402125" title="Card read at step n if, at each step, the top card of the deck 1, 2, 3, ... is read, removed and put back below n - k of the...">A402125</a>/b402125<del>_</del><del>1</del>.txt&quot;&gt;Table of n, a(n) for n = 1..10000&lt;/a&gt;</tt></p>
+            
+            
+                </div> 
+                </div> 
+            
+        </div> 
+    </div>
+
+
+            
+            <div class=space4></div>
+        
+            
+            
+
+            <div class=resultline></div>
+            
+                <div class="revbar">
+                    
+                    
+                        <a rel="nofollow" href="/history/view?seq=A402125&v=6">#6</a> by <a rel="nofollow" href="/history?user=Sean%20A.%20Irvine">Sean A. Irvine</a> at Wed Nov 18 20:50:42 EST 2026
+                    
+                </div>
+            
+
+            
+    
+    <div>
+        <div class=entry>
+            
+            
+                
+                    
+                    
+                    <div class=section>
+                        <div class=sectname>STATUS</div>
+                        <div class=sectbody>
+                
+
+                <p class="diffs"><tt><del>proposed</del></tt></p>
+            
+                
+
+                <p class="diffs"><tt><ins>approved</ins></tt></p>
+            
+            
+                </div> 
+                </div> 
+            
+        </div> 
+    </div>
+
+
+            
+                <div class="space4"></div>
+                <div class=discussbar>
+                    <div class=discusshead>Discussion</div>
+                        
+                        
+                        
+                        
+                            
+
+                            
+                            
+                            
+                                
+                            
+
+                            <div class=discussnote>
+                                <div class=date>Wed Nov 18</div>
+                                <div class=time>20:50</div>
+                                <pre class=note><span class=user>OEIS Server</span>: Installed first b-file as b402125.txt.</pre>
+                            </div>
+                        
+                </div>
+            
+            <div class=space4></div>
+        
+            
+            
+
+            <div class=resultline></div>
+            
+                <div class="revbar">
+                    
+                    
+                        <a rel="nofollow" href="/history/view?seq=A402125&v=5">#5</a> by <a rel="nofollow" href="/history?user=Alper%20Ferudun">Alper Ferudun</a> at Fri Nov 13 11:16:16 EST 2026
+                    
+                </div>
+            
+
+            
+    
+    <div>
+        <div class=entry>
+            
+            
+                
+                    
+                    
+                    <div class=section>
+                        <div class=sectname>STATUS</div>
+                        <div class=sectbody>
+                
+
+                <p class="diffs"><tt><del>editing</del></tt></p>
+            
+                
+
+                <p class="diffs"><tt><ins>proposed</ins></tt></p>
+            
+            
+                </div> 
+                </div> 
+            
+        </div> 
+    </div>
+
+
+            
+            <div class=space4></div>
+        
+            
+            
+
+            <div class=resultline></div>
+            
+                <div class="revbar">
+                    
+                    
+                        <a rel="nofollow" href="/history/view?seq=A402125&v=4">#4</a> by <a rel="nofollow" href="/history?user=Alper%20Ferudun">Alper Ferudun</a> at Fri Nov 13 11:11:49 EST 2026
+                    
+                </div>
+            
+
+            
+    
+    <div>
+        <div class=entry>
+            
+            
+                
+                    
+                    
+                    <div class=section>
+                        <div class=sectname>LINKS</div>
+                        <div class=sectbody>
+                
+
+                <p class="diffs"><tt><ins>Alper Ferudun, &lt;a href=&quot;/<a href="/A402125" title="Card read at step n if, at each step, the top card of the deck 1, 2, 3, ... is read, removed and put back below n - k of the...">A402125</a>/a402125.txt&quot;&gt;Notes, proofs and sources&lt;/a&gt;.</ins></tt></p>
+            
+                
+
+                <p class="diffs"><tt><ins>Alper Ferudun, &lt;a href=&quot;/<a href="/A402125" title="Card read at step n if, at each step, the top card of the deck 1, 2, 3, ... is read, removed and put back below n - k of the...">A402125</a>/a402125.png&quot;&gt;Plot of a(n) for n = 1..30000&lt;/a&gt;.</ins></tt></p>
+            
+                
+
+                <p class="diffs"><tt><ins>Alper Ferudun, &lt;a href=&quot;/<a href="/A402125" title="Card read at step n if, at each step, the top card of the deck 1, 2, 3, ... is read, removed and put back below n - k of the...">A402125</a>/a402125_1.txt&quot;&gt;Rust program&lt;/a&gt;.</ins></tt></p>
+            
+                
+
+                <p class="diffs"><tt><del>Alper Ferudun, &lt;a href=&quot;/<a href="/A402125" title="Card read at step n if, at each step, the top card of the deck 1, 2, 3, ... is read, removed and put back below n - k of the...">A402125</a>/a402125.txt&quot;&gt;Notes, proofs and sources&lt;/a&gt;.</del></tt></p>
+            
+                
+
+                <p class="diffs"><tt><del>Alper Ferudun, &lt;a href=&quot;/<a href="/A402125" title="Card read at step n if, at each step, the top card of the deck 1, 2, 3, ... is read, removed and put back below n - k of the...">A402125</a>/a402125_1.txt&quot;&gt;Rust program&lt;/a&gt;.</del></tt></p>
+            
+                
+
+                <p class="diffs"><tt><del>Alper Ferudun, &lt;a href=&quot;/<a href="/A402125" title="Card read at step n if, at each step, the top card of the deck 1, 2, 3, ... is read, removed and put back below n - k of the...">A402125</a>/a402125.png&quot;&gt;Plot of a(n) for n = 1..30000&lt;/a&gt;.</del></tt></p>
+            
+                
+                    
+                        </div> 
+                        </div> 
+                    
+                    
+                    <div class=section>
+                        <div class=sectname>KEYWORD</div>
+                        <div class=sectbody>
+                
+
+                <p class="diffs"><tt><span title="a sequence of nonnegative numbers">nonn</span>,<span title="it is very easy to produce terms of sequence">easy</span><del>,</del><del><span title="edited within the last two weeks">changed</span></del></tt></p>
+            
+            
+                </div> 
+                </div> 
+            
+        </div> 
+    </div>
+
+
+            
+            <div class=space4></div>
+        
+            
+            
+
+            <div class=resultline></div>
+            
+                <div class="revbar">
+                    
+                    
+                        <a rel="nofollow" href="/history/view?seq=A402125&v=3">#3</a> by <a rel="nofollow" href="/history?user=Alper%20Ferudun">Alper Ferudun</a> at Fri Nov 13 11:11:28 EST 2026
+                    
+                </div>
+            
+
+            
+    
+    <div>
+        <div class=entry>
+            
+            
+                
+                    
+                    
+                    <div class=section>
+                        <div class=sectname>LINKS</div>
+                        <div class=sectbody>
+                
+
+                <p class="diffs"><tt><ins>Alper Ferudun, &lt;a href=&quot;/<a href="/A402125" title="Card read at step n if, at each step, the top card of the deck 1, 2, 3, ... is read, removed and put back below n - k of the...">A402125</a>/b402125_1.txt&quot;&gt;Table of n, a(n) for n = 1..10000&lt;/a&gt;</ins></tt></p>
+            
+                
+
+                <p class="diffs"><tt><ins>Alper Ferudun, &lt;a href=&quot;/<a href="/A402125" title="Card read at step n if, at each step, the top card of the deck 1, 2, 3, ... is read, removed and put back below n - k of the...">A402125</a>/a402125.txt&quot;&gt;Notes, proofs and sources&lt;/a&gt;.</ins></tt></p>
+            
+                
+
+                <p class="diffs"><tt><ins>Alper Ferudun, &lt;a href=&quot;/<a href="/A402125" title="Card read at step n if, at each step, the top card of the deck 1, 2, 3, ... is read, removed and put back below n - k of the...">A402125</a>/a402125_1.txt&quot;&gt;Rust program&lt;/a&gt;.</ins></tt></p>
+            
+                
+
+                <p class="diffs"><tt><ins>Alper Ferudun, &lt;a href=&quot;/<a href="/A402125" title="Card read at step n if, at each step, the top card of the deck 1, 2, 3, ... is read, removed and put back below n - k of the...">A402125</a>/a402125.png&quot;&gt;Plot of a(n) for n = 1..30000&lt;/a&gt;.</ins></tt></p>
+            
+            
+                </div> 
+                </div> 
+            
+        </div> 
+    </div>
+
+
+            
+            <div class=space4></div>
+        
+            
+            
+
+            <div class=resultline></div>
+            
+                <div class="revbar">
+                    
+                    
+                        <a rel="nofollow" href="/history/view?seq=A402125&v=2">#2</a> by <a rel="nofollow" href="/history?user=Alper%20Ferudun">Alper Ferudun</a> at Fri Nov 13 11:11:10 EST 2026
+                    
+                </div>
+            
+
+            
+    
+    <div>
+        <div class=entry>
+            
+            
+                
+                    
+                    
+                    <div class=section>
+                        <div class=sectname>NAME</div>
+                        <div class=sectbody>
+                
+
+                <p class="diffs"><tt><del>allocated for Alper Ferudun</del></tt></p>
+            
+                
+
+                <p class="diffs"><tt><ins>Card read at step n if, at each step, the top card of the deck 1, 2, 3, ... is read, removed and put back below n - k of the remaining cards, where k is the last earlier step at which this card was read (k = 0 if there is none).</ins></tt></p>
+            
+                
+                    
+                        </div> 
+                        </div> 
+                    
+                    
+                    <div class=section>
+                        <div class=sectname>DATA</div>
+                        <div class=sectbody>
+                
+
+                <p class="diffs"><tt><ins>1, 2, 1, 3, 2, 1, 4, 5, 2, 1, 3, 6, 7, 2, 1, 8, 4, 9, 3, 2, 1, 5, 10, 11, 12, 13, 2, 1, 6, 3, 4, 14, 7, 15, 2, 1, 16, 17, 5, 8, 18, 3, 19, 2, 1, 9, 20, 4, 21, 22, 6, 23, 24, 2, 1, 10, 3, 25, 7, 5, 11, 26, 12, 27, 2, 1, 13, 4, 28, 29, 8, 30, 3, 31, 32, 33, 2, 1, 6, 14, 34, 9, 35, 5, 15, 36, 37, 38</ins></tt></p>
+            
+                
+                    
+                        </div> 
+                        </div> 
+                    
+                    
+                    <div class=section>
+                        <div class=sectname>OFFSET</div>
+                        <div class=sectbody>
+                
+
+                <p class="diffs"><tt><ins>1,2</ins></tt></p>
+            
+                
+                    
+                        </div> 
+                        </div> 
+                    
+                    
+                    <div class=section>
+                        <div class=sectname>COMMENTS</div>
+                        <div class=sectbody>
+                
+
+                <p class="diffs"><tt><ins>Start with an infinite deck of cards labeled 1, 2, 3, ..., with card 1 on top. At step n = 1, 2, 3, ..., read the top card, remove it, and put it back so that exactly n - k of the remaining cards are above it, where k is the last earlier step at which this card was read (k = 0 if it was not read before). So a card goes back as deep as its age n - k, the number of steps since it was last read. a(n) is the label of the card read at step n. The first eight steps are worked out in the Example section.</ins></tt></p>
+            
+                
+
+                <p class="diffs"><tt><ins>Every card is read infinitely often, but the gaps between its readings keep growing, and for each fixed card the proportion of steps at which it is read tends to 0: card 1 is read exactly at the steps 1, 3, 6, 10, 15, ... (the triangular numbers, <a href="/A000217" title="Triangular numbers: a(n) = binomial(n+1,2) = n*(n+1)/2 = 0 + 1 + 2 + ... + n.">A000217</a>), card 2 exactly at the steps 2, 5, 9, 14, 20, ... (<a href="/A000096" title="a(n) = n*(n+3)/2.">A000096</a>), and no card is read more than (sqrt(8*t+1) - 1)/2 times in the first t steps. On the other hand, 39952473 of the first 10^8 steps show a card that was not read before.</ins></tt></p>
+            
+                
+
+                <p class="diffs"><tt><ins>Cards are read for the first time in the order 1, 2, 3, ..., so the number of distinct cards read in the first t steps is K(t) = max(a(1), ..., a(t)) for t &gt;= 1. The only possible limit of the proportion K(t)/t of steps that show a new card is the constant lambda = 0.39952466709679946... (<a href="/A268107" title="Decimal expansion of 'lambda', a Somos quadratic recurrence constant mentioned by Steven Finch.">A268107</a>), which is defined as follows. For real x &gt;= 0 let H_0 = 0, H_1 = x and H_(r+1) = H_r*(1 + H_r - H_(r-1)) for r &gt;= 1. If x &lt; lambda, the numbers H_r converge to a limit less than 1; if x = lambda, they converge to 1; if x &gt; lambda, they tend to infinity. It is proved that liminf K(t)/t &lt;= lambda &lt;= limsup K(t)/t as t -&gt; oo, so if K(t)/t converges, its limit is lambda. Conjecture: K(t)/t converges.</ins></tt></p>
+            
+                
+
+                <p class="diffs"><tt><ins>A consequence of the rule: when a card is put back, all cards with smaller labels are above it. Hence, for each r &gt;= 1, the cards are read for the r-th time in the order 1, 2, 3, ... of their labels. In the graph of the sequence the first readings, the second readings, the third readings, ... form a fan of bands that look like lines through the origin (see the plot in the Links section). If K(t)/t converges, then for each r &gt;= 1 the ratio a(n)/n tends to b_r along the steps n at which a card is read for the r-th time, where b_r = H_r - H_(r-1) at x = lambda, that is, b_1 = lambda and b_(r+1) = b_r*(b_1 + ... + b_r); the numbers b_r add up to 1.</ins></tt></p>
+            
+                
+
+                <p class="diffs"><tt><ins>Other rules for putting the top card back give known sequences: below as many cards as its label, which gives the ruler function 1, 2, 1, 3, 1, 2, 1, 4, ... (<a href="/A001511" title="The ruler function: exponent of the highest power of 2 dividing 2n. Equivalently, the 2-adic valuation of 2n.">A001511</a>; see Darnell and Dribus), or below as many cards as the number of earlier readings of this card (<a href="/A355080" title="Start with the positive integers. Term by term from left to right insert a copy of the current term x m steps further, where...">A355080</a>). In the flashcard games of Novikoff, Kleinberg and Strogatz and of Lewis and Li the depth also depends on the number of readings. Here the depth is the time since the previous reading.</ins></tt></p>
+            
+                
+
+                <p class="diffs"><tt><ins>For each m &gt;= 0, the coefficient of x^m in H_r becomes constant as r grows; these constants are <a href="/A045761" title="Define polynomials Pn by P0 = 0, P1 = x, P2 = P1 + P0, P3 = P2 * P1, P4 = P3 + P2, etc. alternately adding or multiplying. F...">A045761</a>(m), and the values of H_r at x = 1 are <a href="/A001696" title="a(n) = a(n-1)*(1 + a(n-1) - a(n-2)), a(0) = 0, a(1) = 1.">A001696</a>(r). See the notes file in the Links section for proofs, sources and further data.</ins></tt></p>
+            
+                
+                    
+                        </div> 
+                        </div> 
+                    
+                    
+                    <div class=section>
+                        <div class=sectname>LINKS</div>
+                        <div class=sectbody>
+                
+
+                <p class="diffs"><tt><ins>Jesiah Darnell and Benjamin F. Dribus, &lt;a href=&quot;https://cs.uwaterloo.ca/journals/JIS/VOL28/Dribus/dribus4.html&quot;&gt;Throwback sequences of positive integers&lt;/a&gt;, J. Integer Seq. 28 (2025), Article 25.5.1.</ins></tt></p>
+            
+                
+
+                <p class="diffs"><tt><ins>Joel Brewster Lewis and Nan Li, &lt;a href=&quot;https://arxiv.org/abs/1210.2419&quot;&gt;Flashcard games&lt;/a&gt;, arXiv:1210.2419 [math.CO], 2012-2013; published as Combinatorial aspects of flashcard games, Ann. Comb. 18 (2014), 459-472.</ins></tt></p>
+            
+                
+
+                <p class="diffs"><tt><ins>Timothy P. Novikoff, Jon M. Kleinberg and Steven H. Strogatz, &lt;a href=&quot;https://doi.org/10.1073/pnas.1109863109&quot;&gt;Education of a model student&lt;/a&gt;, Proc. Natl. Acad. Sci. USA 109 (2012), 1868-1873.</ins></tt></p>
+            
+                
+                    
+                        </div> 
+                        </div> 
+                    
+                    
+                    <div class=section>
+                        <div class=sectname>FORMULA</div>
+                        <div class=sectbody>
+                
+
+                <p class="diffs"><tt><ins>a(n) = 1 if and only if n = r*(r+1)/2 for some r &gt;= 1; a(n) = 2 if and only if n = r*(r+3)/2 for some r &gt;= 1.</ins></tt></p>
+            
+                
+
+                <p class="diffs"><tt><ins>For j &gt;= 1 and t &gt;= 0, the number of m &lt;= t with a(m) = j is at most floor((sqrt(8*t+1) - 1)/2), with equality for j = 1.</ins></tt></p>
+            
+                
+
+                <p class="diffs"><tt><ins>Let t_r(j) be the step at which card j is read for the r-th time (for example, t_1(1) = 1, t_2(1) = 3, t_3(1) = 6), and let S_r(t) be the number of steps m &lt;= t at which the card read is being read for one of its first r times. Then S_r(t_(r+1)(j)) = t_r(j) + r for all r, j &gt;= 1. For r = 1 this says: when card j is read for the second time, exactly t_1(j) + 1 distinct cards have been read.</ins></tt></p>
+            
+                
+
+                <p class="diffs"><tt><ins>liminf_{t-&gt;oo} K(t)/t &lt;= lambda &lt;= limsup_{t-&gt;oo} K(t)/t.</ins></tt></p>
+            
+                
+
+                <p class="diffs"><tt><ins>If K(t)/t converges, then lim_{j-&gt;oo} j/t_r(j) = b_r for every r &gt;= 1, and Sum_{r&gt;=1} b_r = 1.</ins></tt></p>
+            
+                
+
+                <p class="diffs"><tt><ins>For every fixed j &gt;= 1, (number of m &lt;= t with a(m) = j)/sqrt(2*t) tends to a positive rational number c_j as t -&gt; oo; c_1 = c_2 = c_3 = 1 and c_4 = c_5 = c_6 = 1/2.</ins></tt></p>
+            
+                
+                    
+                        </div> 
+                        </div> 
+                    
+                    
+                    <div class=section>
+                        <div class=sectname>EXAMPLE</div>
+                        <div class=sectbody>
+                
+
+                <p class="diffs"><tt><ins>The deck after each of the first eight steps (the leftmost card is the top; k is the last earlier step at which the card was read, and g = n - k is the number of cards below which it is put back):</ins></tt></p>
+            
+                
+
+                <p class="diffs"><tt><ins>  n  card  k  g  deck after step n</ins></tt></p>
+            
+                
+
+                <p class="diffs"><tt><ins>  1    1   0  1  2,1,3,4,5,6,7,8,9,10,...</ins></tt></p>
+            
+                
+
+                <p class="diffs"><tt><ins>  2    2   0  2  1,3,2,4,5,6,7,8,9,10,...</ins></tt></p>
+            
+                
+
+                <p class="diffs"><tt><ins>  3    1   1  2  3,2,1,4,5,6,7,8,9,10,...</ins></tt></p>
+            
+                
+
+                <p class="diffs"><tt><ins>  4    3   0  4  2,1,4,5,3,6,7,8,9,10,...</ins></tt></p>
+            
+                
+
+                <p class="diffs"><tt><ins>  5    2   2  3  1,4,5,2,3,6,7,8,9,10,...</ins></tt></p>
+            
+                
+
+                <p class="diffs"><tt><ins>  6    1   3  3  4,5,2,1,3,6,7,8,9,10,...</ins></tt></p>
+            
+                
+
+                <p class="diffs"><tt><ins>  7    4   0  7  5,2,1,3,6,7,8,4,9,10,...</ins></tt></p>
+            
+                
+
+                <p class="diffs"><tt><ins>  8    5   0  8  2,1,3,6,7,8,4,9,5,10,...</ins></tt></p>
+            
+                
+
+                <p class="diffs"><tt><ins>At step 5 the top card is 2. It was last read at step 2, so g = 5 - 2 = 3: removing it leaves 1,4,5,3,6,..., and putting it back below the first three of these cards gives 1,4,5,2,3,6,... . So a(1..8) = 1, 2, 1, 3, 2, 1, 4, 5.</ins></tt></p>
+            
+                
+                    
+                        </div> 
+                        </div> 
+                    
+                    
+                    <div class=section>
+                        <div class=sectname>PROG</div>
+                        <div class=sectbody>
+                
+
+                <p class="diffs"><tt><ins>(Python)</ins></tt></p>
+            
+                
+
+                <p class="diffs"><tt><ins># <a href="/A402125" title="Card read at step n if, at each step, the top card of the deck 1, 2, 3, ... is read, removed and put back below n - k of the...">A402125</a>: reinsert the top card after its elapsed age in remaining cards.</ins></tt></p>
+            
+                
+
+                <p class="diffs"><tt><ins>import sys</ins></tt></p>
+            
+                
+
+                <p class="diffs"><tt><ins>n = int(sys.argv[1]) if len(sys.argv) &gt; 1 else 10000</ins></tt></p>
+            
+                
+
+                <p class="diffs"><tt><ins>deck = list(range(1, n + 2))</ins></tt></p>
+            
+                
+
+                <p class="diffs"><tt><ins>last = [0] * (n + 2)</ins></tt></p>
+            
+                
+
+                <p class="diffs"><tt><ins>for t in range(1, n + 1):</ins></tt></p>
+            
+                
+
+                <p class="diffs"><tt><ins>    x = deck.pop(0)</ins></tt></p>
+            
+                
+
+                <p class="diffs"><tt><ins>    deck.insert(t - last[x], x)</ins></tt></p>
+            
+                
+
+                <p class="diffs"><tt><ins>    last[x] = t</ins></tt></p>
+            
+                
+
+                <p class="diffs"><tt><ins>    print(x)</ins></tt></p>
+            
+                
+
+                <p class="diffs"><tt><ins>(Rust) // See Links section.</ins></tt></p>
+            
+                
+                    
+                        </div> 
+                        </div> 
+                    
+                    
+                    <div class=section>
+                        <div class=sectname>CROSSREFS</div>
+                        <div class=sectbody>
+                
+
+                <p class="diffs"><tt><ins>Cf. <a href="/A000096" title="a(n) = n*(n+3)/2.">A000096</a>, <a href="/A000217" title="Triangular numbers: a(n) = binomial(n+1,2) = n*(n+1)/2 = 0 + 1 + 2 + ... + n.">A000217</a>, <a href="/A001511" title="The ruler function: exponent of the highest power of 2 dividing 2n. Equivalently, the 2-adic valuation of 2n.">A001511</a>, <a href="/A001696" title="a(n) = a(n-1)*(1 + a(n-1) - a(n-2)), a(0) = 0, a(1) = 1.">A001696</a>, <a href="/A045761" title="Define polynomials Pn by P0 = 0, P1 = x, P2 = P1 + P0, P3 = P2 * P1, P4 = P3 + P2, etc. alternately adding or multiplying. F...">A045761</a>, <a href="/A268107" title="Decimal expansion of 'lambda', a Somos quadratic recurrence constant mentioned by Steven Finch.">A268107</a>, <a href="/A355080" title="Start with the positive integers. Term by term from left to right insert a copy of the current term x m steps further, where...">A355080</a>.</ins></tt></p>
+            
+                
+                    
+                        </div> 
+                        </div> 
+                    
+                    
+                    <div class=section>
+                        <div class=sectname>KEYWORD</div>
+                        <div class=sectbody>
+                
+
+                <p class="diffs"><tt><del>allocated</del></tt></p>
+            
+                
+
+                <p class="diffs"><tt><ins><span title="a sequence of nonnegative numbers">nonn</span>,<span title="it is very easy to produce terms of sequence">easy</span></ins></tt></p>
+            
+                
+                    
+                        </div> 
+                        </div> 
+                    
+                    
+                    <div class=section>
+                        <div class=sectname>AUTHOR</div>
+                        <div class=sectbody>
+                
+
+                <p class="diffs"><tt><ins><a href="/wiki/User:Alper_Ferudun">Alper Ferudun</a>, Nov 13 2026</ins></tt></p>
+            
+                
+                    
+                        </div> 
+                        </div> 
+                    
+                    
+                    <div class=section>
+                        <div class=sectname>STATUS</div>
+                        <div class=sectbody>
+                
+
+                <p class="diffs"><tt><del>approved</del></tt></p>
+            
+                
+
+                <p class="diffs"><tt><ins>editing</ins></tt></p>
+            
+            
+                </div> 
+                </div> 
+            
+        </div> 
+    </div>
+
+
+            
+            <div class=space4></div>
+        
+            
+            
+
+            <div class=resultline></div>
+            
+                <div class="revbar">
+                    
+                    
+                        <a rel="nofollow" href="/history/view?seq=A402125&v=1">#1</a> by <a rel="nofollow" href="/history?user=Alper%20Ferudun">Alper Ferudun</a> at Fri Nov 13 11:07:28 EST 2026
+                    
+                </div>
+            
+
+            
+    
+    <div>
+        <div class=entry>
+            
+            
+                
+                    
+                    
+                    <div class=section>
+                        <div class=sectname>NAME</div>
+                        <div class=sectbody>
+                
+
+                <p class="diffs"><tt><ins>allocated for Alper Ferudun</ins></tt></p>
+            
+                
+                    
+                        </div> 
+                        </div> 
+                    
+                    
+                    <div class=section>
+                        <div class=sectname>KEYWORD</div>
+                        <div class=sectbody>
+                
+
+                <p class="diffs"><tt><ins>allocated</ins></tt></p>
+            
+                
+                    
+                        </div> 
+                        </div> 
+                    
+                    
+                    <div class=section>
+                        <div class=sectname>STATUS</div>
+                        <div class=sectbody>
+                
+
+                <p class="diffs"><tt><ins>approved</ins></tt></p>
+            
+            
+                </div> 
+                </div> 
+            
+        </div> 
+    </div>
+
+
+            
+            <div class=space4></div>
+        
+
+        <div class=space10></div>
+    </div>
+
+    <br>
+
+    
+    
+        Showing all changes.
+    
+
+
+    </div></div>
+
+    <p>
+
+    <div class=footerpad></div>
+    <div class=footer>
+    <center>
+    <div class=bottom>
+    <div class=linksbar>
+      <a href="/">Lookup</a>
+      <a href="/wiki/Welcome"><font color="red">Welcome</font></a>
+      <a href="/wiki/Main_Page"><font color="red">Wiki</font></a>
+      <a href="/account">Register</a>
+      
+      <a href="/play.html">Music</a>
+      <a href="/plot2.html">Plot 2</a>
+      <a href="/demo1.html">Demos</a>
+      <a href="/wiki/Index_to_OEIS">Index</a>
+      <a href="/webcam">WebCam</a>
+      <a href="/Submit.html">Contribute</a>
+      <a href="/eishelp2.html">Format</a>
+      <a href="/wiki/Style_Sheet">Style Sheet</a>
+      <a href="/transforms.html">Transforms</a>
+      <a href="/ol.html">Superseeker</a>
+      <a href="/recent">Recents</a>
+    </div>
+    <div class=linksbar>
+      <a href="/community.html">The OEIS Community</a>
+    </div>
+    <div class=linksbar>
+      Maintained by <a href="http://oeisf.org">The OEIS Foundation Inc.</a>
+    </div>
+
+    <div class=dbinfo>Last modified December 13 06:44 EST 2026.  Contains 402718 sequences.</div>
+    <div class=legal>
+    <a href="/wiki/Legal_Documents">License Agreements, Terms of Use, Privacy Policy</a>
+    </div>
+
+    </div>
+    </center>
+    </div>
+  <script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a694bd64f96b7fde',t:'MTc5NzE2MjUwNw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a694bd64f96b7fde',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

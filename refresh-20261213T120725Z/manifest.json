@@ -1,0 +1,425 @@
+[
+  {
+    "name": "entry.txt",
+    "url": "https://oeis.org/search?q=id%3AA402125&fmt=text",
+    "utc": "2026-12-13T12:07:25.325678+00:00",
+    "status": 200,
+    "server_date": "Sun, 13 Dec 2026 12:07:27 GMT",
+    "sha256": "b9734a10e4141d92e32855389633e3c0470cccdff0874e104e5bebf3ecbcf996",
+    "size": 7374,
+    "summary": [
+      "%I A402125 #7 Nov 18 2026 20:50:42",
+      "%C A402125 Cards are read for the first time in the order 1, 2, 3, ..., so the number of distinct cards read in the first t steps is K(t) = max(a(1), ..., a(t)) for t >= 1. The only possible limit of the proportion K(t)/t of steps that show a new card is the constant lambda = 0.39952466709679946... (A268107), which is defined as follows. For real x >= 0 let H_0 = 0, H_1 = x and H_(r+1) = H_r*(1 + H_r - H_(r-1)) for r >= 1. If x < lambda, the numbers H_r converge to a limit less than 1; if x = lambda, they converge to 1; if x > lambda, they tend to infinity. It is proved that liminf K(t)/t <= lambda <= limsup K(t)/t as t -> oo, so if K(t)/t converges, its limit is lambda. Conjecture: K(t)/t converges."
+    ]
+  },
+  {
+    "name": "history.html",
+    "url": "https://oeis.org/history?seq=A402125",
+    "utc": "2026-12-13T12:07:25.326790+00:00",
+    "status": 200,
+    "server_date": "Sun, 13 Dec 2026 12:07:27 GMT",
+    "sha256": "961d81499d787cc49905fd93de055206cb65225dbcdc66bdf68c50e5c1f2e132",
+    "size": 37316,
+    "summary": null
+  },
+  {
+    "name": "notes.txt",
+    "url": "https://oeis.org/A402125/a402125.txt",
+    "utc": "2026-12-13T12:07:25.327292+00:00",
+    "status": 200,
+    "server_date": "Sun, 13 Dec 2026 12:07:27 GMT",
+    "sha256": "19a50a9f56045ba4d709e542d93b81862739058ed03793e800b6510e4c0a1ddf",
+    "size": 38401,
+    "summary": null
+  },
+  {
+    "name": "gh-id.json",
+    "url": "https://api.github.com/search/commits?q=A402125&per_page=50",
+    "utc": "2026-12-13T12:07:26.329282+00:00",
+    "error": "Remote end closed connection without response"
+  },
+  {
+    "name": "gh-recent.json",
+    "url": "https://api.github.com/search/commits?q=A402125+committer-date%3A2026-12-10..2026-12-13&per_page=50",
+    "utc": "2026-12-13T12:07:26.462236+00:00",
+    "status": 200,
+    "server_date": "Sun, 13 Dec 2026 12:07:28 GMT",
+    "sha256": "4af480b8ee5b87b369a76c49bd22c9a783908272ebffbe97898f8ab0f0772a5f",
+    "size": 55,
+    "summary": {
+      "total": 0,
+      "incomplete": false,
+      "links": []
+    }
+  },
+  {
+    "name": "gh-repo.json",
+    "url": "https://api.github.com/search/repositories?q=A402125+in%3Aname%2Cdescription%2Creadme+fork%3Atrue&per_page=50",
+    "utc": "2026-12-13T12:07:26.569682+00:00",
+    "status": 200,
+    "server_date": "Sun, 13 Dec 2026 12:07:28 GMT",
+    "sha256": "4af480b8ee5b87b369a76c49bd22c9a783908272ebffbe97898f8ab0f0772a5f",
+    "size": 55,
+    "summary": {
+      "total": 0,
+      "incomplete": false,
+      "links": []
+    }
+  },
+  {
+    "name": "gh-issues.json",
+    "url": "https://api.github.com/search/issues?q=%22A402125%22&per_page=50",
+    "utc": "2026-12-13T12:07:26.913547+00:00",
+    "status": 200,
+    "server_date": "Sun, 13 Dec 2026 12:07:28 GMT",
+    "sha256": "c9938edecb99d754b2d039ac9eec320a94c769b6a6417921e2dcbef9e2fe01a0",
+    "size": 79,
+    "summary": {
+      "total": 0,
+      "incomplete": false,
+      "links": []
+    }
+  },
+  {
+    "name": "gh-subject.json",
+    "url": "https://api.github.com/search/repositories?q=%22infinite+deck%22+%22age%22+%22OEIS%22+in%3Areadme&per_page=50",
+    "utc": "2026-12-13T12:07:27.101738+00:00",
+    "status": 200,
+    "server_date": "Sun, 13 Dec 2026 12:07:28 GMT",
+    "sha256": "4af480b8ee5b87b369a76c49bd22c9a783908272ebffbe97898f8ab0f0772a5f",
+    "size": 55,
+    "summary": {
+      "total": 0,
+      "incomplete": false,
+      "links": []
+    }
+  },
+  {
+    "name": "gh-constant.json",
+    "url": "https://api.github.com/search/commits?q=%220.399524667%22&per_page=50",
+    "utc": "2026-12-13T12:07:27.304585+00:00",
+    "status": 200,
+    "server_date": "Sun, 13 Dec 2026 12:07:29 GMT",
+    "sha256": "715c8ec822e91115573715cd88b7104d3f672a3dc7a97450663bfa88ef2ecc21",
+    "size": 54,
+    "summary": {
+      "total": 0,
+      "incomplete": true,
+      "links": []
+    }
+  },
+  {
+    "name": "gh-title.json",
+    "url": "https://api.github.com/search/commits?q=%22throwback%22+%22OEIS%22+committer-date%3A2026-12-10..2026-12-13&per_page=50",
+    "utc": "2026-12-13T12:07:27.445347+00:00",
+    "status": 200,
+    "server_date": "Sun, 13 Dec 2026 12:07:29 GMT",
+    "sha256": "4af480b8ee5b87b369a76c49bd22c9a783908272ebffbe97898f8ab0f0772a5f",
+    "size": 55,
+    "summary": {
+      "total": 0,
+      "incomplete": false,
+      "links": []
+    }
+  },
+  {
+    "name": "gh-related.json",
+    "url": "https://api.github.com/search/commits?q=%22A402446%22&per_page=50",
+    "utc": "2026-12-13T12:07:28.069460+00:00",
+    "status": 200,
+    "server_date": "Sun, 13 Dec 2026 12:07:29 GMT",
+    "sha256": "4af480b8ee5b87b369a76c49bd22c9a783908272ebffbe97898f8ab0f0772a5f",
+    "size": 55,
+    "summary": {
+      "total": 0,
+      "incomplete": false,
+      "links": []
+    }
+  },
+  {
+    "name": "gh-words.json",
+    "url": "https://api.github.com/search/repositories?q=%22flashcard%22+%22reinsertion%22+in%3Areadme&per_page=50",
+    "utc": "2026-12-13T12:07:28.671351+00:00",
+    "status": 200,
+    "server_date": "Sun, 13 Dec 2026 12:07:30 GMT",
+    "sha256": "acba36d06ed8cde62ddb4a1b909e44473d4e073cb0765b491351e9718e8a382f",
+    "size": 59887,
+    "summary": {
+      "total": 11,
+      "incomplete": false,
+      "links": [
+        "https://github.com/HenryZhao88/Quizler",
+        "https://github.com/chasereyn/MemoryFlashcards",
+        "https://github.com/haithamassoli/Interview-Flashcards-Game",
+        "https://github.com/JackJames177/sat-vocab-builder",
+        "https://github.com/V20K05/flipflip",
+        "https://github.com/Noway92/English-learning",
+        "https://github.com/Yerkhat1/aralas-oqu",
+        "https://github.com/V20K05/flipflipv8",
+        "https://github.com/saurav2107/PaperOS",
+        "https://github.com/toudjingarlionelngarleje-a11y/R-ussite-offline",
+        "https://github.com/jivannimase3942-boop/Infinity-ai-"
+      ]
+    }
+  },
+  {
+    "name": "gh-author.json",
+    "url": "https://api.github.com/search/repositories?q=%22Ferudun%22+%22deck%22+in%3Areadme&per_page=50",
+    "utc": "2026-12-13T12:07:28.791741+00:00",
+    "status": 200,
+    "server_date": "Sun, 13 Dec 2026 12:07:30 GMT",
+    "sha256": "4af480b8ee5b87b369a76c49bd22c9a783908272ebffbe97898f8ab0f0772a5f",
+    "size": 55,
+    "summary": {
+      "total": 0,
+      "incomplete": false,
+      "links": []
+    }
+  },
+  {
+    "name": "dc-id.json",
+    "url": "https://api.datacite.org/dois?query=%22A402125%22+OR+%22A402446%22+OR+%220.399524667%22&page%5Bsize%5D=75",
+    "utc": "2026-12-13T12:07:29.149707+00:00",
+    "status": 200,
+    "server_date": "Sun, 13 Dec 2026 12:07:31 GMT",
+    "sha256": "bd7cfd51a56a4496af97f3cfdb2b71bb9394f3e27b1a4c3181af900c0291a30d",
+    "size": 184,
+    "summary": {
+      "total": 0,
+      "hits": []
+    }
+  },
+  {
+    "name": "dc-date.json",
+    "url": "https://api.datacite.org/dois?query=%28A402125+OR+A402446+OR+A268107+OR+%22throwback+sequences%22+OR+%22flashcard+games%22+OR+%22infinite+deck%22%29+AND+created%3A%5B2026-12-10+TO+2026-12-14%5D&page%5Bsize%5D=75",
+    "utc": "2026-12-13T12:07:29.491862+00:00",
+    "status": 200,
+    "server_date": "Sun, 13 Dec 2026 12:07:31 GMT",
+    "sha256": "9edb1734bfac30d9bc16eff2290e8c376e9ba71bcaa3a70a36f74ab44baa7f15",
+    "size": 7217,
+    "summary": {
+      "total": 2,
+      "hits": [
+        "10.5281/zenodo.25097693",
+        "10.5281/zenodo.25097694"
+      ]
+    }
+  },
+  {
+    "name": "dc-extra.json",
+    "url": "https://api.datacite.org/dois?query=creators.name%3A%22Ferudun%2C+Alper%22+OR+%22age-dependent+reinsertion%22&page%5Bsize%5D=75",
+    "utc": "2026-12-13T12:07:30.518566+00:00",
+    "status": 200,
+    "server_date": "Sun, 13 Dec 2026 12:07:37 GMT",
+    "sha256": "cb37b181a94ed6a73811029c6017bc0aa0e8532afb1ed8215eac1516c35b8d7b",
+    "size": 243097,
+    "summary": {
+      "total": 995,
+      "hits": [
+        "10.5281/zenodo.25124801",
+        "10.5281/zenodo.25124802",
+        "10.5281/zenodo.25114299",
+        "10.5281/zenodo.25113122",
+        "10.5281/zenodo.25113123",
+        "10.5281/zenodo.25112317",
+        "10.5281/zenodo.25109191",
+        "10.5281/zenodo.25092795",
+        "10.5281/zenodo.25111680",
+        "10.5281/zenodo.25110779",
+        "10.5281/zenodo.25110283",
+        "10.5281/zenodo.25110282",
+        "10.5281/zenodo.25109523",
+        "10.5281/zenodo.25109524",
+        "10.5281/zenodo.25109521",
+        "10.5281/zenodo.25109522",
+        "10.5281/zenodo.25109192",
+        "10.5281/zenodo.25092837",
+        "10.5281/zenodo.25092836",
+        "10.5281/zenodo.25092796",
+        "10.48550/arxiv.2606.28041",
+        "10.5281/zenodo.24905274",
+        "10.5281/zenodo.24905273",
+        "10.48550/arxiv.2612.00059",
+        "10.5281/zenodo.23720555",
+        "10.5281/zenodo.23720554",
+        "10.5281/zenodo.23718350",
+        "10.5281/zenodo.23718351",
+        "10.5281/zenodo.23716805",
+        "10.5281/zenodo.23716806",
+        "10.5281/zenodo.23713664",
+        "10.5281/zenodo.23713665",
+        "10.5281/zenodo.23709710",
+        "10.5281/zenodo.23709709",
+        "10.5281/zenodo.23707514",
+        "10.5281/zenodo.23707513",
+        "10.5281/zenodo.23699245",
+        "10.5281/zenodo.23699246",
+        "10.5281/zenodo.23697439",
+        "10.5281/zenodo.23697440",
+        "10.5281/zenodo.23695696",
+        "10.5281/zenodo.23695695",
+        "10.5281/zenodo.23693614",
+        "10.5281/zenodo.23693615",
+        "10.5281/zenodo.23692984",
+        "10.5281/zenodo.23692983",
+        "10.5281/zenodo.23692375",
+        "10.5281/zenodo.23692374",
+        "10.5281/zenodo.23689704",
+        "10.5281/zenodo.23689703",
+        "10.5281/zenodo.23685551",
+        "10.5281/zenodo.23685552",
+        "10.5281/zenodo.23684181",
+        "10.5281/zenodo.23684182",
+        "10.5281/zenodo.23683405",
+        "10.5281/zenodo.23683404",
+        "10.5281/zenodo.23682807",
+        "10.5281/zenodo.23682808",
+        "10.5281/zenodo.23682165",
+        "10.5281/zenodo.23682166",
+        "10.5281/zenodo.23681420",
+        "10.5281/zenodo.23681419",
+        "10.5281/zenodo.23680205",
+        "10.5281/zenodo.23680206",
+        "10.5281/zenodo.23678591",
+        "10.5281/zenodo.23678590",
+        "10.5281/zenodo.23677491",
+        "10.5281/zenodo.23677490",
+        "10.5281/zenodo.23676434",
+        "10.5281/zenodo.23676435",
+        "10.5281/zenodo.23675263",
+        "10.5281/zenodo.23675262",
+        "10.5281/zenodo.23672459",
+        "10.5281/zenodo.23672458",
+        "10.5281/zenodo.23671148"
+      ]
+    }
+  },
+  {
+    "name": "dc-topic.json",
+    "url": "https://api.datacite.org/dois?query=%22throwback+sequences%22+OR+%22flashcard+games%22&page%5Bsize%5D=75",
+    "utc": "2026-12-13T12:07:30.731995+00:00",
+    "status": 200,
+    "server_date": "Sun, 13 Dec 2026 12:07:33 GMT",
+    "sha256": "22fa13ed0a26caaf176254a151cd4e6878a63238ac359d232c4e5633128cbd36",
+    "size": 28196,
+    "summary": {
+      "total": 9,
+      "hits": [
+        "10.5281/zenodo.24884695",
+        "10.5281/zenodo.24884694",
+        "10.5281/zenodo.24884692",
+        "10.5281/zenodo.24884693",
+        "10.71779/863",
+        "10.17605/osf.io/mwsvq",
+        "10.5281/zenodo.14173918",
+        "10.5281/zenodo.14173917",
+        "10.48550/arxiv.1210.2419"
+      ]
+    }
+  },
+  {
+    "name": "ax-id.xml",
+    "url": "https://export.arxiv.org/api/query?search_query=all%3AA402125+OR+all%3AA402446+OR+all%3A%220.399524667%22+OR+all%3A%22flashcard+games%22+OR+all%3A%22throwback+sequences%22&sortBy=submittedDate&sortOrder=descending&max_results=60",
+    "utc": "2026-12-13T12:07:32.031864+00:00",
+    "error": "HTTP Error 429: Unknown Error"
+  },
+  {
+    "name": "ax-date.xml",
+    "url": "https://export.arxiv.org/api/query?search_query=%28all%3A%22infinite+deck%22+OR+all%3A%22card+deck%22+OR+all%3A%22flashcard%22+OR+all%3AA402125+OR+all%3A%22spaced+repetition%22%29+AND+submittedDate%3A%5B202612101600+TO+202612132359%5D&sortBy=submittedDate&sortOrder=descending&max_results=60",
+    "utc": "2026-12-13T12:07:32.696229+00:00",
+    "error": "Remote end closed connection without response"
+  },
+  {
+    "name": "ax-topic.xml",
+    "url": "https://export.arxiv.org/api/query?search_query=all%3A%22infinite+deck%22+OR+all%3A%22age-dependent+reinsertion%22+OR+all%3A%22Ferudun%22&sortBy=submittedDate&sortOrder=descending&max_results=60",
+    "utc": "2026-12-13T12:07:36.521190+00:00",
+    "error": "HTTP Error 429: Unknown Error"
+  },
+  {
+    "name": "cross.json",
+    "url": "https://api.crossref.org/works?query.bibliographic=A402125&rows=20",
+    "utc": "2026-12-13T12:07:37.190215+00:00",
+    "status": 200,
+    "server_date": "Sun, 13 Dec 2026 12:07:39 GMT",
+    "sha256": "6ec0a900b362c5149fd8a58cf16525b414923941dd1284fb1f8083a4e7d54c97",
+    "size": 187,
+    "summary": 0
+  },
+  {
+    "name": "openaire.json",
+    "url": "https://api.openaire.eu/search/publications?keywords=A402125&format=json",
+    "utc": "2026-12-13T12:07:38.567337+00:00",
+    "status": 200,
+    "server_date": "Sun, 13 Dec 2026 12:07:40 GMT",
+    "sha256": "7875d0ff53e6a55b8720f03a7cc6f1c85470e93e894ab69e4486686e8de7a49e",
+    "size": 430,
+    "summary": 0
+  },
+  {
+    "name": "openalex.json",
+    "url": "https://api.openalex.org/works?search=A402125+OR+%22flashcard+games%22&per-page=50&select=id%2Ctitle%2Cdoi%2Cpublication_date",
+    "utc": "2026-12-13T12:07:39.924008+00:00",
+    "status": 200,
+    "server_date": "Sun, 13 Dec 2026 12:07:41 GMT",
+    "sha256": "078e8676161beb4bcb50e072b1c5be8de596895d1353b1c945e8639811b64ba5",
+    "size": 13227,
+    "summary": [
+      "Combinatorial Aspects of Flashcard Games",
+      "THE EFFECT OF E-FLASHCARD GAMES ON STUDENTS VOCABULARY MASTERY",
+      "Flashcard Games As A Learning Tool : Internalizing The Practical Values Of Pancasila",
+      "Using Flashcard Games To Enhance Vocabulary Acquisition For High School Students",
+      "The Effectiveness of Children YouTube Songs and Flashcard Games to Teach Vocabulary to Kindergarten Pupils",
+      "The Effect of “Si Andi” Flashcard Games on Improving Personal Safety Skills",
+      "STUDENTS' RESPONSES OF JOYFUL LEARNING CLASS IN ISLAMIC ELEMENTARY SCHOOL: FLASHCARD GAMES AND VISUAL WORKSHEET",
+      "Developing Flashcard Games to Teach Reading Skill for Junior High School Students",
+      "Interactive Flashcard Games: A New Approach to Enhance Understanding of Human Body System",
+      "How Flashcard Games Improve Critical Thinking Skills on History of Islamic Culture Material?",
+      "The Effectiveness of Flashcard Games to Improve Vocabulary Mastery of Seventh Grade Students at SMPN 7 Palu",
+      "Use of Flashcard Games in the Application of Cognitive Behavior Therapy (CBT) in Schizophrenic Patients with Risk of Violent Behavior",
+      "Peningkatan Hasil Belajar PAI dengan Menggunakan Media Flashcard Games pada Siswa Sekolah Menengah Pertama",
+      "The Effectiveness of Animation Videos and Flashcard Games on Adolescent’s Knowledge about Reproduction Health among Junior Highschool Students",
+      "PENERAPAN METODE FLASHCARD GAMES UNTUK MENINGKATKAN HASIL BELAJAR TENTANG MATERI KALIMAH TAYYIBAH PADA SISWA SD",
+      "IMPROVING STUDENTÂ€™S SPEAKING SKILLS THROUGH FLASHCARD GAMES FOR BEGINNER LEARNERS AT DESA LIBUKANG KEC. KAMANRE KAB. LUWU",
+      "PERMAINAN FLASHCARD BERPENGARUH TERHADAP PERILAKU HIPERAKTIF PADA ANAK TUNAGRAHITA DI SLB ASY SYAFI’IYAH CILANGKAP",
+      "Permainan Flashcard Dalam Melatih Perilaku Emosi Pada Anak Dengan Autisme Di SD X",
+      "The effect of flash card games on knowledge and attitudes toward diarrhea prevention among elementary school students",
+      "ประสิทธิภาพของเกมแฟลชการ์ดสำหรับผู้เรียนภาษาที่สอง",
+      "Evaluasi efektifitas edukasi anemia pada remaja putri melalui permainan flashcard: Studi di SMPN 2 Jabon Kabupaten Sidoarjo",
+      "PENERAPAN GAME DADU DAN FLASHCARD UNTUK MENINGKATKAN HASIL BELAJAR PENDIDIKAN PANCASILA PADA MURID KELAS III SD",
+      "PENERAPAN PERMAINAN FLASHCARD UNTUK MENINGKATKAN PENGUASAAN KOSAKATA BAHASA ARAB SISWA KELAS VII MTS AL IQRO WERANG MANGGARAI BARAT",
+      "Peningkatan Kemampuan Kognitif Anak Melalui Permainan Kartu Angka Tahun Ajaran 2017/ 2018",
+      "Implementasi dan Pengembangan Media Pembelajaran Game Flash Card untuk Meningkatkan Literasi dan Numerasi di SD Negeri Sumberejo",
+      "A social constructionist approach to teaching and learning vocabulary for Italian for academic purposes",
+      "The Effect of Flash Card Games on Early Children's Reading Ability",
+      "EFFECTIVE METHODS OF TEACHING ENGLISH VOCABULARY",
+      "Mastering Multiplication and Division Facts: New Ways of Learning the Factswith Card Games and the Short Multiplication Table",
+      "UPAYA MENUMBUHKAN MINAT BACA ANAK MELALUI PERMAINAN ABACA FLASH CARD DI RA AISYIAH KECAMATAN KRUI SELATAN KABUPATEN PESISIR BARAT",
+      "EFFECTIVE METHODS AND STRATEGIES FOR TEACHING ENGLISH TO ESP LEARNERS",
+      "Peningkatan Kemampuan Literasi Anak Melalui Permainan Flashcard di PAUDQu Nur Fadhilatul Qur’an Tahun Pelajaran 2025/2026",
+      "PENGARUH MEDIA FLASHCARD (KARTU BERGAMBAR) TERHADAP KEMAMPUAN KOMUNIKASI ANAK BERKEBUTUHAN KHUSUS (AUTIS) DI SDLB NEGERI KABUPATEN TANAH BUMBU TAHUN 2021",
+      "MENINGKATKAN KOMPETENSI GURU BAHASA INGGRIS DI SEKOLAH DASAR MELALUI PELATIHAN PENERAPAN TEKNIK BERMAIN, BERNYANYI, DAN BERCERITA DALAM PENGAJARAN BAHASA INGGRIS",
+      "Sosialisasi penggunaan Permainan Edukatif dalam Meningkatkan Penguasaan Kosakata Bahasa Inggris Siswa Kelas 2 Sekolah Dasar 01 Pandak Bandung, Tabanan",
+      "Teaching English to beginners: a philological perspective on language acquisition and pedagogical strategies",
+      "Permainan Edukatif Flashcard Meningkatkan Pengetahuan Anak tentang Kesehatan Gigi",
+      "STUDENTS' LEARNING EXPERIENCE ON THE IMPLEMENTATION OF 'STARLIGHT CADRE' ACTIVITY ON STUDENTS' SPEAKING SKILL AT SMAN 1 TUNTANG",
+      "PENYULUHAN GIZI DENGAN MEDIA FLASHCARD TERHADAP PENGETAHUAN PESAN UMUM GIZI SEIMBANG PADA SISWA SEKOLAH",
+      "Employing Digraph Approach in Reading Development of Primary Students in Assistance, Inclusion, Mentoring (Aim) Program",
+      "ADAPTIVE LEARNING OF SUNDANESE SCRIPT BASED ON ANDROID GAMES IN THE DIGITAL ERA",
+      "Design and Evaluation of a Gamification-Based Mobile Application for Mandarin Vocabulary Learning for Beginners",
+      "PENGARUH PERMAINAN FLASHCARD DALAM MENGEMBANGKAN KEMAMPUAN BERBICARA PADA ANAK",
+      "Analysis of Flashcard Game Activities on Early Reading Abilities of Children Aged 4-5 Years",
+      "LACK OF VOCABULARY AMONG STUDENTS AND WAYS TO IMPROVE IT",
+      "Rajang River Run: Improving Vocabulary Acquisition Among Young Learners through Gamified Storytelling",
+      "Permainan Kartu Gambar Dengan Metode Cantol Roudhoh Di Kelompok B TK Mahkota Selong",
+      "Living Language English, Complete Edition: Beginner through advanced course, including coursebooks, audio CDs, and online learning",
+      "Perceived Effectiveness of Teaching Aids in Basic Chinese Grammar Instruction: Evidence from Sabaragamuwa University of Sri Lanka",
+      "Efektivitas Flashcard Game Terhadap Minat dan Pengetahuan dalam Menjaga Kesehatan Gigi pada Anak Sekolah Dasar"
+    ]
+  },
+  {
+    "name": "zenodo.json",
+    "url": "https://zenodo.org/api/records?q=A402125+OR+A402446+OR+%220.399524667%22",
+    "utc": "2026-12-13T12:07:40.616190+00:00",
+    "error": "HTTP Error 403: Forbidden"
+  }
+]

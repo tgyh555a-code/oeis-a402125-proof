@@ -1,0 +1,134 @@
+[
+  {
+    "name": "dc-alper.json",
+    "url": "https://api.datacite.org/dois?query=creators.name%3A%22Ferudun%2C+Alper%22&page%5Bsize%5D=1000&fields%5Bdois%5D=titles%2Ccreated",
+    "utc": "2026-12-13T12:10:22.144639+00:00",
+    "status": 200,
+    "sha256": "33ae9e43c4a4f0cca3bf1b99b9d5a2d540f91e4976c0260595ac002c57908be8",
+    "server_date": "Sun, 13 Dec 2026 12:10:26 GMT",
+    "size": 218579
+  },
+  {
+    "name": "dc-alper-topic.json",
+    "url": "https://api.datacite.org/dois?query=creators.name%3A%22Ferudun%2C+Alper%22+AND+%28deck+OR+reinsertion+OR+%22Somos%22+OR+%22flashcard%22+OR+%22A402125%22+OR+%22throwback%22+OR+%22A402446%22%29&page%5Bsize%5D=50",
+    "utc": "2026-12-13T12:10:22.145827+00:00",
+    "status": 200,
+    "sha256": "05220085f9030173179a1483f44d976f362d42552f9fad9832c43dabd08a77da",
+    "server_date": "Sun, 13 Dec 2026 12:10:24 GMT",
+    "size": 23722
+  },
+  {
+    "name": "alex-alone.json",
+    "url": "https://api.openalex.org/works?search=A402125&per-page=10&select=id%2Cpublication_date%2Cdoi%2Ctitle",
+    "utc": "2026-12-13T12:10:22.146348+00:00",
+    "status": 200,
+    "sha256": "c18bc2d1fd0d0fcb77789082897e3efe32170d718c067a58d4e68613138ab543",
+    "server_date": "Sun, 13 Dec 2026 12:10:23 GMT",
+    "size": 1022
+  },
+  {
+    "name": "github-refresh.json",
+    "url": "https://api.github.com/search/commits?q=A402125&per_page=30",
+    "utc": "2026-12-13T12:10:22.699703+00:00",
+    "status": 200,
+    "sha256": "4af480b8ee5b87b369a76c49bd22c9a783908272ebffbe97898f8ab0f0772a5f",
+    "server_date": "Sun, 13 Dec 2026 12:10:24 GMT",
+    "size": 55
+  },
+  {
+    "name": "github-refresh2.json",
+    "url": "https://api.github.com/search/repositories?q=A402125+in%3Aname%2Cdescription%2Creadme&per_page=30",
+    "utc": "2026-12-13T12:10:23.476801+00:00",
+    "status": 200,
+    "sha256": "4af480b8ee5b87b369a76c49bd22c9a783908272ebffbe97898f8ab0f0772a5f",
+    "server_date": "Sun, 13 Dec 2026 12:10:25 GMT",
+    "size": 55
+  },
+  {
+    "name": "github-user.json",
+    "url": "https://api.github.com/search/repositories?q=Ferudun+OEIS+in%3Areadme&per_page=30",
+    "utc": "2026-12-13T12:10:23.840640+00:00",
+    "status": 200,
+    "sha256": "007582025c303375435a644e03195f7f10e775590203919c68af78e2f87ddcc1",
+    "server_date": "Sun, 13 Dec 2026 12:10:25 GMT",
+    "size": 27925
+  },
+  {
+    "name": "github-word.json",
+    "url": "https://api.github.com/search/commits?q=%220.399524667096%22&per_page=30",
+    "utc": "2026-12-13T12:10:24.128202+00:00",
+    "status": 200,
+    "sha256": "715c8ec822e91115573715cd88b7104d3f672a3dc7a97450663bfa88ef2ecc21",
+    "server_date": "Sun, 13 Dec 2026 12:10:25 GMT",
+    "size": 54
+  },
+  {
+    "name": "github-calendar.json",
+    "url": "https://api.github.com/search/commits?q=%22A402125%22+committer-date%3A2026-12-11..2026-12-13&per_page=30",
+    "utc": "2026-12-13T12:10:24.370379+00:00",
+    "status": 200,
+    "sha256": "4af480b8ee5b87b369a76c49bd22c9a783908272ebffbe97898f8ab0f0772a5f",
+    "server_date": "Sun, 13 Dec 2026 12:10:26 GMT",
+    "size": 55
+  },
+  {
+    "name": "github-lambda.json",
+    "url": "https://api.github.com/search/commits?q=%22Somos%22+%22deck%22&per_page=30",
+    "utc": "2026-12-13T12:10:24.706711+00:00",
+    "status": 200,
+    "sha256": "69a8b5d24d738c0e2513f59f18ad7654f2548130a798ac4999eecb0ac1e683bc",
+    "server_date": "Sun, 13 Dec 2026 12:10:27 GMT",
+    "size": 237240
+  },
+  {
+    "name": "github-extra.json",
+    "url": "https://api.github.com/search/commits?q=%22reinsertion%22+%22first-reading%22&per_page=30",
+    "utc": "2026-12-13T12:10:24.931482+00:00",
+    "status": 200,
+    "sha256": "9b6e745f3306ded1a716408d25ad1b94708762262c0a5ed3d3022bc802499960",
+    "server_date": "Sun, 13 Dec 2026 12:10:27 GMT",
+    "size": 18499
+  },
+  {
+    "name": "arxiv-latest.xml",
+    "url": "https://export.arxiv.org/api/query?search_query=all%3AA402125+OR+all%3AA402446+OR+all%3A%22throwback+sequences%22+OR+all%3A%220.399524667%22+OR+all%3A%22flashcard+games%22&sortBy=submittedDate&sortOrder=descending&max_results=40",
+    "utc": "2026-12-13T12:10:26.009874+00:00",
+    "error": "Remote end closed connection without response"
+  },
+  {
+    "name": "data-direct.json",
+    "url": "https://api.datacite.org/dois?query=A402125&page%5Bsize%5D=50",
+    "utc": "2026-12-13T12:10:26.038566+00:00",
+    "status": 200,
+    "sha256": "a10a6ed5ff48962992b89090d2bde6eafd8db123858335d39f2ab0f5340b8e58",
+    "server_date": "Sun, 13 Dec 2026 12:10:28 GMT",
+    "size": 140
+  },
+  {
+    "name": "oeis-recent.txt",
+    "url": "https://oeis.org/search?q=conjecture+A402125&fmt=text",
+    "utc": "2026-12-13T12:10:26.933921+00:00",
+    "status": 200,
+    "sha256": "a9d817c3de036f39d68ce5ba8edbe8015ac38d46f3ab07fb5b260e60c980f8ca",
+    "server_date": "Sun, 13 Dec 2026 12:10:28 GMT",
+    "size": 28254
+  },
+  {
+    "name": "oeis-fresh.txt",
+    "url": "https://oeis.org/A402125/a402125.txt",
+    "utc": "2026-12-13T12:10:27.341964+00:00",
+    "status": 200,
+    "sha256": "19a50a9f56045ba4d709e542d93b81862739058ed03793e800b6510e4c0a1ddf",
+    "server_date": "Sun, 13 Dec 2026 12:10:29 GMT",
+    "size": 38401
+  },
+  {
+    "name": "notes2-fresh.txt",
+    "url": "https://oeis.org/A402446/a402446.txt",
+    "utc": "2026-12-13T12:10:27.879867+00:00",
+    "status": 200,
+    "sha256": "e4f98c5713c2ed09caa95c2a0e4f60f9d73c98f22b69ea3af1584d947863b719",
+    "server_date": "Sun, 13 Dec 2026 12:10:29 GMT",
+    "size": 58310
+  }
+]

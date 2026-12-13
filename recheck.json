@@ -1,0 +1,182 @@
+[
+  {
+    "name": "final-history.html",
+    "url": "https://oeis.org/history?seq=A402125",
+    "utc": "2026-12-13T11:48:25.578925+00:00",
+    "status": 200,
+    "sha256": "a89a587f0d2b16a21921887a6e13c2ba89b32c2898562fd7e2cb581babcff0f0",
+    "server_date": "Sun, 13 Dec 2026 11:48:27 GMT",
+    "size": 36949
+  },
+  {
+    "name": "final-oeis.txt",
+    "url": "https://oeis.org/search?q=A402125+conjecture&fmt=text",
+    "utc": "2026-12-13T11:48:25.580004+00:00",
+    "status": 200,
+    "sha256": "af2eb9f8f0fe29f76c95ea2dd1c0d0c47cb6b65072bd81741a47f688a30b888f",
+    "server_date": "Sun, 13 Dec 2026 11:48:27 GMT",
+    "size": 28254
+  },
+  {
+    "name": "final-id.json",
+    "url": "https://api.github.com/search/commits?q=%22A402125%22&per_page=30",
+    "utc": "2026-12-13T11:48:25.580726+00:00",
+    "status": 200,
+    "sha256": "4af480b8ee5b87b369a76c49bd22c9a783908272ebffbe97898f8ab0f0772a5f",
+    "server_date": "Sun, 13 Dec 2026 11:48:27 GMT",
+    "size": 55
+  },
+  {
+    "name": "final-repos.json",
+    "url": "https://api.github.com/search/repositories?q=A402125+in%3Areadme%2Cname%2Cdescription+fork%3Atrue&per_page=30",
+    "utc": "2026-12-13T11:48:26.119286+00:00",
+    "status": 200,
+    "sha256": "4af480b8ee5b87b369a76c49bd22c9a783908272ebffbe97898f8ab0f0772a5f",
+    "server_date": "Sun, 13 Dec 2026 11:48:27 GMT",
+    "size": 55
+  },
+  {
+    "name": "final-issues.json",
+    "url": "https://api.github.com/search/issues?q=A402125&per_page=30",
+    "utc": "2026-12-13T11:48:26.510976+00:00",
+    "status": 200,
+    "sha256": "c9938edecb99d754b2d039ac9eec320a94c769b6a6417921e2dcbef9e2fe01a0",
+    "server_date": "Sun, 13 Dec 2026 11:48:28 GMT",
+    "size": 79
+  },
+  {
+    "name": "final-446.json",
+    "url": "https://api.github.com/search/repositories?q=A402446+in%3Areadme%2Cname%2Cdescription&per_page=30",
+    "utc": "2026-12-13T11:48:26.685139+00:00",
+    "status": 200,
+    "sha256": "4af480b8ee5b87b369a76c49bd22c9a783908272ebffbe97898f8ab0f0772a5f",
+    "server_date": "Sun, 13 Dec 2026 11:48:28 GMT",
+    "size": 55
+  },
+  {
+    "name": "final-alternative.json",
+    "url": "https://api.github.com/search/commits?q=%22age-based%22+%22deck%22+%22convergence%22&per_page=30",
+    "utc": "2026-12-13T11:48:26.686773+00:00",
+    "status": 200,
+    "sha256": "4af480b8ee5b87b369a76c49bd22c9a783908272ebffbe97898f8ab0f0772a5f",
+    "server_date": "Sun, 13 Dec 2026 11:48:28 GMT",
+    "size": 55
+  },
+  {
+    "name": "final-lambda.json",
+    "url": "https://api.github.com/search/repositories?q=%22A268107%22+in%3Areadme&per_page=30",
+    "utc": "2026-12-13T11:48:26.872579+00:00",
+    "status": 200,
+    "sha256": "2f119cf8ad82842d1bd01f4bffc69c3add3ad0fd3fe8e878f971a1110dd75733",
+    "server_date": "Sun, 13 Dec 2026 11:48:28 GMT",
+    "size": 6305
+  },
+  {
+    "name": "final-threshold.json",
+    "url": "https://api.github.com/search/commits?q=%220.399524667%22&per_page=30",
+    "utc": "2026-12-13T11:48:27.062845+00:00",
+    "status": 200,
+    "sha256": "4af480b8ee5b87b369a76c49bd22c9a783908272ebffbe97898f8ab0f0772a5f",
+    "server_date": "Sun, 13 Dec 2026 11:48:28 GMT",
+    "size": 55
+  },
+  {
+    "name": "final-title.json",
+    "url": "https://api.github.com/search/repositories?q=%22infinite+deck%22+%22reinsertion%22+in%3Areadme&per_page=30",
+    "utc": "2026-12-13T11:48:27.300383+00:00",
+    "status": 200,
+    "sha256": "4af480b8ee5b87b369a76c49bd22c9a783908272ebffbe97898f8ab0f0772a5f",
+    "server_date": "Sun, 13 Dec 2026 11:48:28 GMT",
+    "size": 55
+  },
+  {
+    "name": "final-reinsertion.json",
+    "url": "https://api.github.com/search/commits?q=%22flashcard%22+%22reinsertion%22&per_page=30",
+    "utc": "2026-12-13T11:48:27.419350+00:00",
+    "status": 200,
+    "sha256": "9a549887ba5ae59d2849d186824faf5665bb2409e2533328390e0066a694a4b6",
+    "server_date": "Sun, 13 Dec 2026 11:48:29 GMT",
+    "size": 104596
+  },
+  {
+    "name": "final-submit.json",
+    "url": "https://api.github.com/search/commits?q=%22A402125%22+committer-date%3A2026-12-11..2026-12-13&per_page=30",
+    "utc": "2026-12-13T11:48:27.569348+00:00",
+    "status": 200,
+    "sha256": "4af480b8ee5b87b369a76c49bd22c9a783908272ebffbe97898f8ab0f0772a5f",
+    "server_date": "Sun, 13 Dec 2026 11:48:29 GMT",
+    "size": 55
+  },
+  {
+    "name": "final-dc.json",
+    "url": "https://api.datacite.org/dois?query=%22A402125%22+OR+%22A402446%22+OR+%220.399524667%22&page%5Bsize%5D=50",
+    "utc": "2026-12-13T11:48:27.655782+00:00",
+    "error": "The read operation timed out"
+  },
+  {
+    "name": "final-dc2.json",
+    "url": "https://api.datacite.org/dois?query=creators.name%3A%22Ferudun%2C+Alper%22&page%5Bsize%5D=50",
+    "utc": "2026-12-13T11:48:28.126038+00:00",
+    "error": "The read operation timed out"
+  },
+  {
+    "name": "final-arxiv.xml",
+    "url": "https://export.arxiv.org/api/query?search_query=all%3A%22A402125%22+OR+all%3A%22A402446%22+OR+all%3A%220.399524667%22+OR+all%3A%22infinite+deck%22+OR+all%3A%22age-dependent+reinsertion%22+OR+all%3A%22Ferudun%22&sortBy=submittedDate&sortOrder=descending&max_results=40",
+    "utc": "2026-12-13T11:48:28.725244+00:00",
+    "error": "The read operation timed out"
+  },
+  {
+    "name": "final-arxiv2.xml",
+    "url": "https://export.arxiv.org/api/query?search_query=%28all%3A%22spaced+repetition%22+OR+all%3A%22card+shuffling%22+OR+all%3A%22card+game%22+OR+all%3Aflashcard%29+AND+%28cat%3Amath.CO+OR+cat%3Amath.DS+OR+cat%3Amath.PR%29&sortBy=submittedDate&sortOrder=descending&max_results=40",
+    "utc": "2026-12-13T11:48:51.533288+00:00",
+    "error": "The read operation timed out"
+  },
+  {
+    "name": "final-cross.json",
+    "url": "https://api.crossref.org/works?query.bibliographic=A402125&rows=15",
+    "utc": "2026-12-13T11:48:51.827107+00:00",
+    "error": "Remote end closed connection without response"
+  },
+  {
+    "name": "cards-model.pdf",
+    "url": "https://arxiv.org/pdf/1210.2419",
+    "utc": "2026-12-13T11:48:52.078225+00:00",
+    "error": "Remote end closed connection without response"
+  },
+  {
+    "name": "throwback.pdf",
+    "url": "https://cs.uwaterloo.ca/journals/JIS/VOL28/Dribus/dribus4.pdf",
+    "utc": "2026-12-13T11:49:11.414110+00:00",
+    "status": 200,
+    "sha256": "a4ca33538c2a44c845325dcf0da43ca3fb46a90a7d9374819e98c6f0ffba6078",
+    "server_date": "Sun, 13 Dec 2026 11:49:13 GMT",
+    "size": 211085
+  },
+  {
+    "name": "final-openaire.json",
+    "url": "https://api.openaire.eu/search/publications?keywords=A402125&format=json",
+    "utc": "2026-12-13T11:49:11.506535+00:00",
+    "error": "Remote end closed connection without response"
+  },
+  {
+    "name": "final-code.json",
+    "url": "https://api.github.com/search/code?q=%22A402125%22&per_page=30",
+    "utc": "2026-12-13T11:49:12.974001+00:00",
+    "error": "HTTP Error 401: Unauthorized"
+  },
+  {
+    "name": "mo-deck.json",
+    "url": "https://api.stackexchange.com/2.3/search/advanced?q=infinite+deck&site=mathoverflow",
+    "utc": "2026-12-13T11:49:13.521169+00:00",
+    "status": 200,
+    "sha256": "03c28c7a83eebc98b512202fa50a899604c3b4ed55a7a4538c86952e7af22e5f",
+    "server_date": "Sun, 13 Dec 2026 11:49:15 GMT",
+    "size": 13422
+  },
+  {
+    "name": "blake2.md",
+    "url": "https://raw.githubusercontent.com/blakestone-x/math/HEAD/Throwback-mixing/README.md",
+    "utc": "2026-12-13T11:49:13.954020+00:00",
+    "error": "Remote end closed connection without response"
+  }
+]

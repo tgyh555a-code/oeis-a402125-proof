@@ -1,0 +1,317 @@
+\documentclass[UTF8,11pt,a4paper,fontset=fandol]{ctexart}
+\usepackage[margin=22mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,fancyhdr,tikz,hyperref}
+\definecolor{ink}{HTML}{162F44}
+\definecolor{teal}{HTML}{00665E}
+\definecolor{muted}{HTML}{506780}
+\definecolor{mint}{HTML}{D5EEEA}
+\definecolor{amber}{HTML}{AD4818}
+\hypersetup{colorlinks,linkcolor=teal,urlcolor=teal,pdftitle={按间隔插回的无限牌堆中新牌的极限频率}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{teal}\sffamily\bfseries OEIS \quad A402125}
+\fancyhead[R]{\small\color{muted}离散动力系统\quad / \quad 极限频率}
+\fancyfoot[L]{\footnotesize\color{muted}证明稿\qquad 2026 年 12 月 13 日}
+\fancyfoot[R]{\small\color{teal}\thepage}
+\renewcommand{\headrule}{\color{mint}\hrule height 1pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4.5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\newcommand{\heading}[2]{\par{\LARGE\bfseries\color{ink}#1}\par{\color{teal}#2}\par\smallskip}
+\newcommand{\subhead}[1]{\par\smallskip{\large\bfseries\color{teal}#1}\par}
+\newcommand{\term}[1]{{\color{teal}\bfseries #1}\quad}
+\newcommand{\note}[1]{\par{\small\color{muted}#1}\par}
+\newcommand{\KL}{\mathcal L}
+\newcommand{\partn}{\mathcal P}
+\newcommand{\partq}{\mathcal Q}
+\newcommand{\rd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\llc}{\ll_d}
+\begin{document}\color{ink}
+\heading{按间隔插回的无限牌堆中新牌的极限频率}{对 Alper Ferudun 所提 A402125 收敛猜想的证明及推广}
+从上到下放置标号为 $1,2,3,\ldots$ 的牌。第 $t$ 步取顶牌，记上次读到它的时刻为 $s$，从未读过时令 $s=0$。将这张牌插回，使它的上方恰有 $d(t-s)$ 张牌。这里 $d$ 是固定正整数，原题取 $d=1$。
+
+令 $C_r(t)$ 为前 $t$ 步中至少读过 $r$ 次的牌数。它也等于前 $t$ 步中恰为某张牌第 $r$ 次被读到的步数。于是 $K(t)=C_1(t)$ 是不同牌的总数，$\sum_{r\ge1}C_r(t)=t$。
+\begin{center}
+\begin{tikzpicture}[x=8.8mm,y=7.3mm]
+\foreach \k/\v/\r in {1/1/1,2/2/1,3/1/2,4/3/1,5/2/2,6/1/3,7/4/1,8/5/1,9/2/3,10/1/4,11/3/2,12/6/1,13/7/1,14/2/4,15/1/5}{
+ \node[muted,font=\scriptsize] at (\k,1) {\k};
+ \ifnum\r=1 \fill[mint,rounded corners=1pt] (\k-.445,-.52) rectangle (\k+.445,.52);\fi
+ \node at (\k,0) {\v};
+ \node[teal,font=\small] at (\k,-1) {\r};}
+\node[anchor=east,muted,font=\small] at (.35,1) {步数};
+\node[anchor=east,font=\small] at (.35,0) {牌号};
+\node[anchor=east,teal,font=\small] at (.35,-1) {第几次};
+\end{tikzpicture}
+\end{center}
+\note{原题的前 15 步。底色标出每张牌的首次出现，此时 $C_1=7$，$C_2=3$，$C_3=2$，$C_4=2$，$C_5=1$。}
+\subhead{主定理}
+存在唯一的 $b_1>0$，使以下递推产生总和为 1 的正数列
+\begin{equation}
+ H_0=0,\qquad H_r=\sum_{i=1}^{r} b_i,\qquad b_{r+1}=b_r H_r/d. \tag{1}
+\end{equation}
+对每个固定正整数 $d$，整个读牌次数分布收敛，具体为
+\[
+ \boxed{\displaystyle \lim_{t\to\infty}\sum_{r\ge1}
+       \left|\,\frac{C_r(t)}{t}-b_r\,\right|=0.}
+\]
+特别地，$d=1$ 时 $H_{r+1}=H_r(1+H_r-H_{r-1})$，因而
+\[
+ \lim_{t\to\infty}K(t)/t=\lambda=0.39952466709679946\ldots
+ \qquad\text{（\href{https://oeis.org/A268107}{A268107}）}.
+\]
+若 $t_r(j)$ 是第 $r$ 次读到牌 $j$ 的时刻，则每个固定的 $r$ 满足 $j/t_r(j)\to b_r$。第 7 页还给出一个对所有充分大的 $t$ 成立的误差上界。
+
+\term{频率的尾部}在原题中，$b_r\sim 2/r^2$。作为对照，$d\ge2$ 时 $b_{r+1}/b_r\to1/d$。这里先对每个固定次数取时间极限，再让次数增长。
+\subhead{已知结果与证明路线}
+Ferudun 的原题笔记 [1] 已给出读牌顺序、计数恒等式和收敛时唯一可能的极限。其另一份笔记 [2] 用计算机辅助证明了 $d=2$ 的收敛性，第 10、14 节明确保留了 $d=1$ 的问题。
+
+下文先复述并推广离散恒等式。证明的关键有两步。先利用不同牌号的读牌时差，控制第 $R$ 次以后的总读数。再把不同时刻的读牌频率代入相对熵恒等式，通过逐层消去证明所有极限曲线都为直线。第 5 至 7 页给出独立于极限曲线论证的定量推导。
+\newpage
+\heading{1\quad 离散计数恒等式}{从一张牌的位置变化得到相邻两层的复合关系}
+以下将 [1, 命题 2.2、2.4 至 2.6、2.10] 与 [2, 第 2 节] 的论证写成任意 $d\ge1$ 的形式。
+记 $t_0(j)=0$，$g_r(j)=t_r(j)-t_{r-1}(j)$。每步中非顶牌的位置至多前进一位，故
+$g_{r+1}(j)\ge d g_r(j)+1$。每张牌都反复被读到。否则它的位置最终恒为某个 $p>1$，前方的 $p-1$ 张牌也就组成一个固定集合。集合中至少有一张无限次被读到，而它的插回深度严格递增，终将越过该牌，矛盾。
+\subhead{读牌顺序}
+记 $p_i$ 为牌 $i$ 从 1 开始的位置，$L_i$ 为其上次读到的时刻，$q_i$ 为累计读数，$E_i$ 为当前在它下方且标号比它小的牌数。称另一张牌从上方移到它下方为一次跨越，累计次数记为 $M_i$。
+
+归纳证明每次插回都会跨越所有标号更小的牌。假设此前各步满足该结论。自身各次后移距离相加为 $dL_i$。大牌每次读到均跨越 $i$。对于每个小牌，两牌之间的跨越交替发生，小牌起初在前，因而它跨越 $i$ 的次数为 $q_i$，若当前在下方则再加 1。由此
+\[
+ p_i=i+dL_i-M_i,\qquad
+ M_i=\sum_{h>i}q_h+(i-1)q_i+E_i.
+\]
+设现在是第 $t$ 步之前，顶牌 $j$ 即将第 $r$ 次被读到，$s=L_j$。每张小牌在 $j$ 第一次及相邻两次读到之前都必须先被读到，所以 $q_i\ge r$ 对 $i<j$ 成立。代入 $p_j=1$、$E_j=j-1$、$q_j=r-1$ 得
+\[
+ ds=\sum_{h>j}q_h+(j-1)(r-1).
+\]
+对 $i<j$，用这些下界得 $\sum_{h>i}q_h+(i-1)q_i\ge ds+j-2$。因 $L_i\le t-1$，故 $p_i\le d(t-s)+i-j+2-d\le d(t-s)$。移去顶牌后所有小牌都在插回点前，归纳完成。于是每一层的读牌顺序均为 $1,2,\ldots$，并有 $q_1(t)\ge q_2(t)\ge\cdots$。
+
+\subhead{两种等价计数}
+记 $S_r(t)=\sum_{h=1}^r C_h(t)=\sum_i\min(q_i(t),r)$。在 $u=t_{r+1}(j)$，标号至多 $j$ 的牌均已读过至少 $r+1$ 次，更大的牌至多读过 $r$ 次。用上式得
+\begin{equation}
+ S_r(u)=rj+\sum_{h>j}q_h(u)=d\,t_r(j)+r. \tag{2}
+\end{equation}
+由 $S_r$ 单调，$t_r(j)\le (S_r(t)-r-1)/d$ 推出 $u<t$，而 $u\le t$ 推出 $t_r(j)\le (S_r(t)-r)/d$。将所有计数函数在整数之间线性插值，负数处取零。$C_r,S_r$ 均为 1-Lipschitz，先在整数时刻计数，再向相邻实数时刻延拓可得
+\begin{equation}
+ |C_{r+1}(t)-C_r(S_r(t)/d)|\le r+4. \tag{3}
+\end{equation}
+当 $d=1$，在 $t=t_r(j)$ 用总读数 $t=\sum_i q_i(t)$ 减去上面的 $s$ 式，得到
+\begin{equation}
+ g_r(j)=r+j-1+\sum_{i<j}\big(q_i(t_r(j))-r\big). \tag{4}
+\end{equation}
+右端和式的每一项非负。固定 $r$，由于 $t_r(j)$ 随 $j$ 递增，有 $g_r(j)-g_r(i)\ge j-i$ 对一切 $i<j$ 成立。
+
+\newpage
+\heading{2\quad 高次读牌不会占据正比例的步数}{对所有时刻同时有效的估计}
+\term{尾部引理}对 $t\ge1$、$R\ge2$，有
+\begin{equation}
+ \frac{t-S_R(t)}{t}\ \ll_d\
+ \begin{cases}
+ (1+\log R)/R,&d=1,\\
+ d^{-R},&d\ge2 .
+ \end{cases} \tag{5}
+\end{equation}
+记号 $\ll_d$ 表示存在只依赖 $d$ 的常数倍上界。若 $d\ge2$，由 (2) 得 $t_r(j)\ge d^{r-1}j$，故 $C_r(t)\le t/d^{r-1}$，求和即得。以下专论 $d=1$。
+
+\subhead{比较两张牌的读牌时差}
+取整数 $m\ge1$、$r\ge2$，令
+\[
+ i=3m,\quad j=4m,\quad G=g_{2r}(j),\qquad D_s=t_s(j)-t_s(i).
+\]
+我们证明 $G\ge m(r-1)/(4\log r)$。若 $G\ge mr$，下界显然。以下设 $G<mr$。
+
+对 $1\le s\le r$ 和 $2m<k\le3m$，在 $v=t_s(j)$ 处有 $q_k(v)<2r$。否则所有前 $k$ 张牌都已读过至少 $2r$ 次，由 (4) 得 $G\ge g_s(j)\ge k(2r-s)>mr$，矛盾。
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[muted,->] (0,0)--(13.5,0);
+\fill[mint] (2,.1) rectangle (10.3,.47);
+\foreach \x in {.8,3.3,6.4,9.2,12.1}{\draw[teal,thick] (\x,-.12)--(\x,.57);\fill[teal] (\x,0) circle(1.7pt);}
+\draw[ink,dashed] (2,-.2)--(2,1.15) (10.3,-.2)--(10.3,1.15);
+\draw[ink,<->] (2,.88)--node[fill=white] {$D_s$} (10.3,.88);
+\node[below] at (2,-.18) {$u=t_s(i)$};\node[below] at (10.3,-.18) {$v=t_s(j)$};
+\node[above,muted] at (12.15,.53) {\small 下一次};
+\end{tikzpicture}
+\end{center}
+\note{刻度示意牌 $k$ 的读牌时刻。即使只计 $(u,v]$ 内的读数，至多再加一个间隔就足以覆盖整个时间段。}
+
+具体地，令 $a=q_k(u)$、$b=q_k(v)$。从 $t_a(k)$ 到 $t_{b+1}(k)$ 的 $b-a+1$ 个间隔均至多为 $G$，因为 $b+1\le2r$，且间隔对次数和标号均单调。故
+\[
+ q_k(v)-q_k(u)\ \ge\ D_s/G-1 .
+\]
+在 (4) 中将 $j$ 的式子减去 $i$ 的式子。常数部分相差 $m$，共有的各牌贡献非负，新增的牌也贡献非负。可保留 $2m<k\le3m$ 这 $m$ 项，其中 $k=i$ 时用 $q_i(u)=s$。于是
+\[
+ D_s-D_{s-1}=g_s(j)-g_s(i)\ \ge\ m+m(D_s/G-1)=mD_s/G .
+\]
+由于 $D_s\ge D_{s-1}$，有 $D_s\ge(1+m/G)D_{s-1}$。由 $D_1\ge m$ 得 $rG\ge D_r\ge m(1+m/G)^{r-1}$。除以 $m$ 后取对数，用 $G<mr$ 和
+$\log(1+m/G)\ge m/(2G)$（$G\ge m$），即得所需下界。
+
+\subhead{从间隔到总数}
+对任意 $j\ge4$ 取 $m=\lfloor j/4\rfloor\ge j/7$，由单调性
+$t_{4r}(j)\ge 2r\,g_{2r}(4m)\gg jr^2/\log r$。对 $j<4$ 用 $g_s(j)\ge s$ 即可。对任意次数 $h\ge8$ 取 $r=\lfloor h/4\rfloor$，得到
+\[
+ t_h(j)\gg jh^2/(1+\log h),\qquad C_h(t)\ll t(1+\log h)/h^2 .
+\]
+将最后一个估计对 $h>R$ 求和即得 (5)。整数时刻的界通过线性插值自动延伸到实数时刻。
+\newpage
+\heading{3\quad 相对熵恒等式与收敛性}{以极限曲线为对象，证明所有可能的斜率都相同}
+\term{常数的存在性}以 $x>0$ 为 $b_1$ 迭代 (1)。使所有 $H_r\le1$ 的 $x$ 构成非空初始区间，因 $x\le1/4$ 时可用公比 $1/2$ 的几何级数控制。区间上端点由连续性仍满足各不等式。若该处 $H_\infty<q<1$，取充分大的 $R$ 有 $H_R+b_{R+1}/(1-q)<q$。稍增 $x$ 仍成立，随后各项以至多 $q$ 的比率衰减，矛盾。故端点处总和为 1。各项随 $x$ 增加，唯一性随即成立。
+
+\term{取极限}沿任意趋于无穷的整数序列 $N$，由等度连续性和对角选取，可取子列使所有 $C_r(Nu)/N$ 在 $0\le u\le1$ 上分别一致收敛到 $c_r(u)$。令 $s_r=\sum_{i\le r}c_i$。由 (3)、(5) 及 1-Lipschitz 性得
+\[
+ c_{r+1}(u)=c_r(s_r(u)/d),\qquad s_r(u)\uparrow u .
+\]
+令 $p_r=c_r'$、$P_r=s_r'$，几乎处处有 $0\le P_r\uparrow 1$。事实上 $P_r$ 单调且不超过 1，而 $\int_0^1P_r=s_r(1)\to1$。
+
+\term{代数恒等式}写 $\KL(v,w)=v\log(v/w)-v+w$，约定 $\KL(0,w)=w$，$\KL(v,0)=+\infty$（$v>0$）。此函数非负且仅在两参数相等时为零。对 $x>0,z\ge0$，置 $a_r=1+b_r/d=H_{r+1}/H_r$。展开对数并用 $b_{r+1}=H_rb_r/d$ 得
+\begin{align}
+ \frac{x}{d}\KL(dz/x,b_r)
+ &=\KL(z,b_{r+1})+\KL(x,H_r)-\KL(x+z,H_{r+1})\notag\\
+ &\quad+\KL(x+z,a_rx). \tag{6}
+\end{align}
+$x=z=0$ 时左端定义为零，等式仍成立。
+\subhead{消去各层}
+令 $I_r=\int_0^1\KL(p_r,b_r)$，$J_r=\int_0^1\KL(P_r,H_r)$，$D_r^*=\int_0^1\KL(P_{r+1},a_rP_r)$。
+在 (6) 中取 $x=P_r(u)$、$z=p_{r+1}(u)$。由复合关系和单调绝对连续换元，左端积分为
+\[
+ \int_0^1 \frac{P_r(u)}d\,\KL(p_r(s_r(u)/d),b_r)\,\rd u
+ = \int_0^{s_r(1)/d} \KL(p_r(v),b_r)\,\rd v\ \le I_r .
+\]
+这里 $P_r=0$ 处由复合的 Lipschitz 界知 $p_{r+1}=0$。$c_r$ 不可导的零测集在 $P_r>0$ 处的原像也为零测集，这由同一换元公式应用于指标函数得到。
+因此 $I_{r+1}+J_r-J_{r+1}+D_r^*\le I_r$。从 1 到 $R$ 相加，用 $I_1=J_1$ 得
+\begin{equation}
+ I_{R+1}+\sum_{r=1}^{R}D_r^*\le J_{R+1}\longrightarrow0 . \tag{7}
+\end{equation}
+最后一步用有界收敛，因 $H_r\ge b_1>0$。所有 $D_r^*=0$，故 $P_{r+1}=a_rP_r$ 几乎处处。比值 $P_r/H_r$ 与 $r$ 无关且趋于 1，故 $c_r(u)=b_ru$，这里用到了 $c_r(0)=0$。所有子列极限相同，结合 (5) 得主定理。再取 $t=t_r(j)$，由 $C_r(t)=j$ 得读牌时刻的极限。$\hfill\square$
+
+\term{可复用的结论}此处极限论证只用到计数函数及其部分和从零开始、单调且为 1-Lipschitz 函数，每个固定层的复合误差为 $o(t)$，以及 $\lim_{R\to\infty}\limsup_{t\to\infty}(t-S_R(t))/t=0$。在总和等于 $t$ 的前提下，这些条件足以推出同样的频率分布，不需要额外的牌堆结构。
+
+
+\newpage
+\heading{4\quad 有限区间上的熵估计}{用分割的细化代替求导，得到定量证明}
+第 4 至 6 节仅用 (1) 至 (6)，不依赖极限曲线论证。对任意 $T\ge1$，取 $[0,T]$ 的有限分割 $\partn$，区间数为 $M$。在每个长度 $\ell>0$ 的区间内，以
+\[
+ p_r=\Delta C_r/\ell,\qquad P_r=\Delta S_r/\ell
+\]
+代替导数。用权重 $\ell/T$ 作平均，记为 $\mathbb E_{\partn}$。本节的 $I_r(\partn),J_r(\partn)$ 分别是 $\KL(p_r,b_r),\KL(P_r,H_r)$ 的这种平均。写 $E_R(\partn)=\sum_{r=1}^R I_r(\partn)$。
+
+\term{两个统一界}令 $u_R=(1+\log R)/R$（$d=1$），或 $u_R=d^{-R}$（$d\ge2$）。则
+\begin{equation}
+ E_R(\partn)\llc 1,\qquad J_{R+1}(\partn)\llc u_R. \tag{8}
+\end{equation}
+先验证常数的估计。当 $d=1$，置 $w_r=1-H_r$。用 $b_k-b_{k+1}=b_kw_k$ 求和，得
+\[
+ b_{r+1}=\tfrac12\left(w_r^2-\sum_{k>r}b_k^2\right),\qquad
+ w_r^2/3\le b_{r+1}\le w_r^2/2 .
+\]
+下界用 $\sum_{k>r} b_k^2\le b_{r+1}w_r$。故 $1/3\le 1/w_{r+1}-1/w_r\le1$，从而 $w_r\ll 1/r$、$b_r\gg r^{-2}$。更精确地，$\sum_{k>r}b_k^2\le b_{r+1}w_r=O(w_r^3)$，故 $b_{r+1}/w_r^2\to1/2$，相邻倒数之差趋于 $1/2$。取平均得 $w_r\sim2/r$，即 $b_r\sim2/r^2$。当 $d\ge2$ 时 $b_1/d\le b_{r+1}/b_r\le1/d$，故 $1-H_R\llc d^{-R}$。
+
+由 $\KL(p,b)\le p\log(1/b)+b$ 对 $0\le p\le1$ 成立，及 $\mathbb E_{\partn}p_r=C_r(T)/T$，第 2 节的单层界保证 $\sum_r(C_r(T)/T)\log(1/b_r)$ 一致有界。又 $\KL(P,H)\le 1-P+\log(1/H)$，结合 (5) 得 (8)。
+
+\subhead{第 $r$ 层的分割如何送到较早的时刻}
+在 $[0,T/d]$ 上取分割 $\partq$，包含 $0,T/d$ 及 $\partn$ 中每个分点在 $S_r/d$ 下的像。允许再增加分点。在 $\partn$ 的每个区间上置
+\[
+ x=P_r,\qquad y=p_{r+1},\qquad z=\Delta(C_r\circ(S_r/d))/\ell.
+\]
+于是 $0\le z\le x/d$，由 (3) 得 $|y-z|\le 2(r+4)/\ell$。对 (6) 的左端求平均，各像区间内部不交。用 $\KL$ 对第一参数的凸性细分像区间，得到
+\[
+ \mathbb E_{\partn}\left[\frac{x}{d}\KL(dz/x,b_r)\right]
+ \le d^{-1}I_r(\partq).
+\]
+这里 $d^{-1}$ 来自两个区间总长度的比。像只覆盖 $[0,S_r(T)/d]$，其余区间的贡献非负。
+\subhead{替换误差}
+写 $\delta=|y-z|\le 1$。对 $0<w\le1$、$v,v'\in[0,2]$ 且 $|v-v'|=\delta$，积分导数 $\log(v/w)$ 可得
+\[
+ |\KL(v,w)-\KL(v',w)|\le
+ \delta(1+\log 2+|\log w|+\log(1/\delta)).
+\]
+$\delta=0$ 时右端取零。这里 $\log(1/v)$ 的正部在长度为 $\delta$ 的区间上的积分以从 0 开始时最大。因 $|\log b_{r+1}|\llc r+1$，且 $\delta\log(1/\delta)\le\delta\log T+1/(eT)$，在 (6) 右侧第一、第三项用 $y$ 替代 $z$ 时，平均损失为
+\[
+ O_d\big((r+1)(r+1+\log T)M/T\big),\qquad
+ \mathbb E_{\partn}\delta\le 2(r+4)M/T.
+\]
+最后一项用 $\KL(v,w)\ge(v-w)^2/4$（$0\le v,w\le2$，由二阶导数得），再用
+$(x+z-a_rx)^2\ge (x+y-a_rx)^2/2-\delta^2$。因 $\delta^2\le\delta$，仍适用上述损失界。
+\newpage
+\heading{5\quad 嵌套分割与累积误差}{不同层使用不同分割，使迭代的区间数保持可控}
+令 $B_r(\partn)=\mathbb E_{\partn}(P_{r+1}-a_rP_r)^2$。上一页在第 $r$ 层给出
+\begin{align}
+ I_{r+1}(\partn)+J_r(\partn)-J_{r+1}(\partn)+\tfrac18 B_r(\partn)
+ &\le d^{-1}I_r(\partq)\notag\\
+ &\quad +O_d\big((r+1)(r+1+\log T)M/T\big).
+ \tag{9}
+\end{align}
+\subhead{怎样安排分割}
+在 $[0,T]$ 上取分割族 $\mathbb P=(\partn_1,\ldots,\partn_R)$，要求 $\partn_{r+1}$ 细化 $\partn_r$，允许相等。置 $\partn_0=\partn_1$。第 $r$ 层的 (9) 使用 $\partn_r$，记其区间数为 $M_r$。定义
+\[
+ \mathcal E(\mathbb P)=\sum_{r=1}^R I_r(\partn_{r-1}),\qquad
+ \mathcal B(\mathbb P)=\sum_{r=1}^R B_r(\partn_r).
+\]
+(8) 的证明仍给出 $\mathcal E(\mathbb P)\llc 1$，因为各层的平均读数与分割无关。
+
+在 $[0,T/d]$ 上构造新分割族 $\mathbb Q$。对 $1\le j\le R$，令 $\partq_j$ 的分点为两端点和以下所有点的并集
+\[
+ S_r(u)/d,\qquad 1\le r\le\min(j+1,R),\qquad u\text{ 是 }\partn_r\text{ 的分点}.
+\]
+重复分点只取一次。置 $\partq_0=\partq_1$。于是 $\mathbb Q$ 也嵌套，且 (9) 中第 $r$ 层可用 $\partq_{r-1}$。若 $M_r\le A\,2^r$ 且 $A\ge1$，则 $\partq_j$ 的区间数至多
+\[
+ 1+\sum_{r\le\min(j+1,R)} M_r\le 4A\,2^j.
+\]
+这里每个分割的左端点像都是 0。这个估计使每轮的增长因子与总层数 $R$ 无关。
+
+\subhead{逐层求和}
+由凸性，$J_r(\partn_r)\ge J_r(\partn_{r-1})$。将 (9) 求和后，所有中间项
+$J_r(\partn_r)-J_r(\partn_{r-1})$ 均可舍去。首项为 $J_1(\partn_1)=I_1(\partn_0)$，末项 $J_{R+1}(\partn_R)$ 由 (8) 控制。舍去非负的 $I_{R+1}(\partn_R)$，得到
+\begin{equation}
+ \mathcal E(\mathbb P)+\tfrac18\mathcal B(\mathbb P)
+ \le d^{-1}\mathcal E(\mathbb Q)
+ +O_d\!\left(u_R+R(R+\log T)\frac{A\,2^R}{T}\right).
+ \tag{10}
+\end{equation}
+
+\subhead{从单区间出发}
+给定充分大的 $N$，取 $R=\lfloor\log(N/(\log N)^2)/\log(8d)\rfloor$。初始族 $\mathbb P^{(0)}$ 各层均为单区间 $[0,N]$。按上述方法迭代 $R$ 次，第 $i$ 轮的总长为 $T_i=N/d^i\ge1$，可取 $A_i=4^i$。将第 $i$ 轮的 (10) 乘以 $d^{-i}$，从 $i=0$ 加至 $R-1$。利用 $\mathcal E(\mathbb P^{(R)})\llc1$，以及
+\[
+ \sum_{i=0}^{R-1} d^{-i} R(R+\log T_i)\frac{4^i\,2^R}{T_i}
+ \ll \frac{(\log N)^2 8^R}{N}\le d^{-R},
+\]
+得到同时适用于所有倍数的估计
+\begin{equation}
+ \mathcal E(\mathbb P^{(0)})+\tfrac18\sum_{i=0}^{R-1}d^{-i}\mathcal B(\mathbb P^{(i)})
+ \llc d^{-R}+u_R\sum_{i=0}^{R-1}d^{-i}.
+ \tag{11}
+\end{equation}
+\newpage
+\heading{6\quad 频率分布的误差界}{原题的对数上界与加深插回时的幂次上界}
+写 $F_r=C_r(N)/N$、$U_r=S_r(N)/N$。沿用第 5 节所取的 $R$，它与 $\log N$ 同阶。
+\subhead{临界情形 $d=1$}
+各轮的分割都覆盖 $[0,N]$。平均的平方不小于平均值的平方，故
+$\mathcal B(\mathbb P^{(i)})\ge\sum_{r=1}^R(U_{r+1}-a_rU_r)^2$。由 (11) 得
+\[
+ \sum_{r=1}^R(U_{r+1}-a_rU_r)^2
+ \ll 1/R+u_R\ll\frac{\log\log N}{\log N}.
+\]
+将括号内差值除以 $H_{r+1}\ge b_1$，即为 $U_{r+1}/H_{r+1}-U_r/H_r$。对任意 $2\le J\le R$，
+由 (5) 及第 4 节有 $|U_J-H_J|\ll u_J$。从 $J$ 向前求和，用柯西不等式得
+\[
+ \max_{1\le r\le J}|U_r-H_r|\ll
+ u_J+\sqrt{J\log\log N/\log N}.
+\]
+取 $J=\lceil(\log N\log\log N)^{1/3}\rceil$。由 $F_{r+1}-b_{r+1}=U_{r+1}-a_rU_r+b_r(U_r-H_r)$，对 $r<J$ 求绝对值之和，第一部分再用柯西不等式，第二部分用 $\sum b_r=1$。首项 $F_1-b_1=U_1-H_1$ 也满足上界。两列在 $J$ 之后的总和均为 $O(u_J)$。故
+\[
+ \boxed{\displaystyle \sum_{r\ge1}|F_r-b_r|
+ \ll \frac{(\log\log N)^{2/3}}{(\log N)^{1/3}} .}
+\]
+\subhead{加深插回位置的情形 $d\ge2$}
+此时 (11) 右侧为 $O_d(d^{-R})$，左侧的首项便是 $\sum_{r=1}^R\KL(F_r,b_r)$。由 $\KL$ 对第一参数的二阶导数为 $1/v$，在两参数之间取下界可得
+\[
+ \KL(v,w)\ge\frac{(v-w)^2}{2\max(v,w)}\qquad (v\ge0,\ w>0).
+\]
+零端点由连续性处理。因为 $\sum_{r=1}^R\max(F_r,b_r)\le 2$，柯西不等式给出
+$\sum_{r=1}^R|F_r-b_r|\le2\sqrt{\mathcal E(\mathbb P^{(0)})}$。两列尾部由 (5) 及第 4 节控制。代入 $R$ 得
+\[
+ \boxed{\displaystyle \sum_{r\ge1}|F_r-b_r|
+ \llc\left(\frac{(\log N)^2}{N}\right)^{\!\frac{\log d}{2\log(8d)}} .}
+\]
+特别地，$d=2$ 时有 $|K(N)-b_1N|\ll N^{7/8}(\log N)^{1/4}$。这一界也适用于每个 $|C_r(N)-b_rN|$，常数可与 $r$ 无关。由此给出了 [2, 第 14 节] 所问的一个定量估计。以上均对充分大的 $N$ 成立，未断言最优。$\hfill\square$
+\note{[1] Alper Ferudun，\href{https://oeis.org/A402125/a402125.txt}{A402125: Notes, proofs and sources}，2026 年 11 月 13 日。原题见 \href{https://oeis.org/A402125}{OEIS A402125}。\\
+{}[2] Alper Ferudun，\href{https://oeis.org/A402446/a402446.txt}{Notes, proofs and sources for A402446 and A402447}，特别见第 2、7、10、14 节。}
+\end{document}

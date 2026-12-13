@@ -1,0 +1,888 @@
+A402125: Notes, proofs and sources
+
+Alper Ferudun, Nov 13 2026
+
+1. Definition and conventions
+
+Start with an infinite deck labeled 1, 2, 3, ... in that order, with card 1 on
+top. At step t >= 1, read the top card j, remove it, and put it back below
+exactly g = t - L_j cards of the remaining deck. Here L_j is the step at which
+j was last read, or 0 if j has never been read. Then set L_j = t. The recorded
+label is a(t). Thus "below g cards" means that exactly g of the other cards
+lie above the reinserted card.
+
+The age is this elapsed number g of steps. The initial convention treats each
+unread card as last read at step 0; its first reinsertion depth is therefore
+the current step t. Depth counts cards above the new position, so depth g
+means position g+1 after reinsertion. The sequence has offset 1.
+
+Every finite stage is well-defined. To obtain the first N terms it suffices to
+keep the first N+1 cards. At any of these moves the depth is at most N, so
+removing the top and reinserting it within this prefix produces exactly the
+first N+1 cards of the infinite deck again. Induction over the moves therefore
+justifies both the infinite definition and its finite simulation.
+
+The first eight moves, top of the deck at the left, are as follows. L is the
+previous reading step and g = t-L. Each displayed tail continues in increasing
+order.
+
+ t  a(t)  L  g   deck after the move
+ 1    1   0  1   2,1,3,4,5,6,7,8,9,10,...
+ 2    2   0  2   1,3,2,4,5,6,7,8,9,10,...
+ 3    1   1  2   3,2,1,4,5,6,7,8,9,10,...
+ 4    3   0  4   2,1,4,5,3,6,7,8,9,10,...
+ 5    2   2  3   1,4,5,2,3,6,7,8,9,10,...
+ 6    1   3  3   4,5,2,1,3,6,7,8,9,10,...
+ 7    4   0  7   5,2,1,3,6,7,8,4,9,10,...
+ 8    5   0  8   2,1,3,6,7,8,4,9,5,10,...
+
+For example, at step 5 card 2 was last read at step 2. Removing it leaves
+1,4,5,3,6,... . Reinserting it below the first 5-2=3 remaining cards gives
+1,4,5,2,3,6,... . The first eight terms are 1,2,1,3,2,1,4,5.
+
+All times below are integers unless a limit is being taken. The state at time
+t is the state after move t. Let p_j(t) be the position of card j, with
+position 1 at the top, q_j(t) its number of readings through time t, and
+L_j(t) its last reading time, initially 0. Let t_r(j) denote its r-th reading
+time, and put t_0(j)=0. These times all exist by Proposition 2.2.
+
+For r >= 1 put
+
+    C_r(t) = number of cards read at least r times by time t,
+    S_r(t) = Sum_{h=1..r} C_h(t) = Sum_{j>=1} min(q_j(t),r).
+
+Set C_r(u)=0 for u<=0, and S_0(t)=0. Only finitely many summands are nonzero
+at finite time. Each C_r increases by at most one per step. S_r is the number
+of steps through time t that were among the first r readings of the card
+shown, so S_r also increases by zero or one per step. K(t)=C_1(t) is the
+number of distinct cards read through time t, with K(0)=0. The density of a
+fixed card j, if it exists, is the limit of q_j(t)/t: the proportion of the
+first t steps at which card j is read. K(t)/t is the proportion of those steps
+that introduce a new card.
+
+For limits, f(t)~g(t) means f(t)/g(t)->1. The notation O(g(t)) denotes a
+quantity bounded in absolute value by a fixed multiple of g(t), for all
+sufficiently large t; o(g(t)) denotes a quantity whose ratio to g(t) tends to
+zero. Constants in statements about a fixed label may depend on that label. A
+polynomial coefficient [x^n]P is the coefficient of x^n.
+
+2. Statements and proofs
+
+Lemma 2.1 (increasing gaps).
+
+While a particular card is not being read, its position either stays the same
+or decreases by one on each move. It decreases exactly when the top card is
+reinserted below it. In particular, a card reinserted after g remaining cards
+cannot return for at least g+1 moves.
+
+For successive reading times t_1,t_2,... of any one card, put t_0=0 and
+d_r=t_r-t_{r-1}. Whenever both sides are defined, d_{r+1} >= d_r+1.
+Consequently d_r >= r and t_r >= r(r+1)/2. Conversely, if the age at a reading
+time t is g, the ages at this and all previous readings of that card are
+distinct positive integers at most g, and their sum is t. Therefore
+
+    t <= g(g+1)/2.                                      (1)
+
+These observations require no ordering theorem and no asymptotic argument.
+
+Proposition 2.2 (every card returns infinitely often).
+
+Suppose a card j has no further reading after some finite time. Its position
+thereafter is a nonincreasing positive integer, so it eventually has a
+constant value p. This value is at least 2, since a top card is read on the
+next move. The p-1 cards ahead of j then form a fixed finite set: no card
+behind j can be read, and no card ahead can be moved behind j without
+decreasing j's position.
+
+Infinitely many subsequent readings therefore come from that fixed set. One of
+its cards must be read infinitely often. To remain ahead of j, each such
+reading must have reinsertion depth at most p-2. But the successive depths for
+that card are strictly increasing positive integers. This is impossible. Thus
+no card has a last reading.
+
+Proposition 2.3 (the first two reading-time sequences).
+
+Let T_r=r(r+1)/2. Card 1 is first read at time 1. Suppose its r-th reading is
+at T_r, with age r. It is then in position r+1. At every intervening time
+t>T_r, (1) implies that the card being read has age at least r+1. After that
+top card is removed, card 1 has position at most r, so the reinsertion is
+below card 1. Its position therefore decreases on every move until it is read
+again, exactly r+1 moves later. This proves
+
+    t_r(1)=T_r  for every r>=1.
+
+Card 2 is first read at time 2=T_2-1. Suppose its r-th reading is at
+T_{r+1}-1, with age r+1. It is then in position r+2. The next reading is card
+1 at T_{r+1}, with age r+1; this places card 1 below card 2, whose position
+after removal of the top card is at most r+1. At each later intervening time,
+(1) gives age at least r+2, again placing the top card below card 2. Thus card
+2 returns exactly r+2 moves later, proving
+
+    t_r(2)=T_{r+1}-1  for every r>=1.
+
+These are all readings of cards 1 and 2, respectively.
+
+Proposition 2.4 (crossing and reading order).
+
+Say that a move crosses card i when the top card is moved from above i to
+below i. Write M_i for the number of such crossings up to the current state.
+Reading card i itself increases its position by its age. The sum of its ages
+telescopes to L_i. All other position changes are crossings, so, without any
+hypothesis,
+
+    p_i = i + L_i - M_i.                                (2)
+
+Induct on the next move number t. Assume that every earlier reading of a card
+placed it below all smaller labels. Let
+
+    B_i = #{k<i : p_k>p_i}.
+
+Every earlier reading of k>i crossed i. For k<i, the relative order of the
+pair changes only when one of the two is read and put back below the other.
+The card read is on top, hence above the other before the move, and each
+crossing reverses their order. The two directions of crossing must therefore
+alternate. The pair starts with k above i, so its first crossing is k passing
+below i; all q_i readings of i crossed k. Therefore the number of crossings of
+i by k is q_i+1 if k is currently below i, and q_i otherwise. Summing over
+labels gives
+
+    M_i = Sum_{k>i} q_k + (i-1)q_i + B_i.               (3)
+
+Let the next top card be j, about to receive its r-th reading, and put s=L_j.
+Before this move q_j=r-1. Every smaller label has been read at least r times:
+it started ahead of j, and each earlier reading of j placed it ahead of j
+again. Since p_j=1 and B_j=j-1, (2)-(3) give
+
+    s = Sum_{k>j}q_k + (j-1)(r-1).                     (4)
+
+For i<j, the facts q_i>=r and q_k>=r for i<k<j imply
+
+    Sum_{k>i}q_k + (i-1)q_i >= s+j-2.
+
+Using L_i<=t-1 and B_i>=0 in (2)-(3), we obtain
+
+    p_i <= i+t-1-(s+j-2) = (t-s)+i-j+1 <= t-s.
+
+After j is removed, every smaller card is therefore within the first t-s
+remaining cards. Reinsertion after exactly t-s cards places j below every
+smaller card. The induction starts vacuously at the initial state; the
+assertion for j=1 is vacuous as well.
+
+At a reading of j, every i<j has already received that reading number. Thus
+q_1(t)>=q_2(t)>=... for every t, and, using Proposition 2.2, the r-th readings
+occur in the complete order 1,2,3,... for each r. In particular, new cards
+appear in label order, and K(t)=max(a(1),...,a(t)) for t>=1.
+
+Proposition 2.5 (the exact count identity).
+
+Take u=t_{r+1}(j). Just before this move, (4) with reading number r+1 says
+
+    t_r(j) = Sum_{k>j}q_k(u-1) + (j-1)r.
+
+At time u all labels <=j have at least r+1 readings, and all labels >j have at
+most r readings, by Proposition 2.4. Hence
+
+    S_r(u) = jr + Sum_{k>j}q_k(u)
+           = t_r(j)+r.                                  (5)
+
+The larger-label counts do not change during this move, which justifies using
+u rather than u-1 in the displayed sum.
+
+Proposition 2.6 (composition bounds).
+
+The following bounds hold for every r>=1 and t>=0.
+
+Each S_r is nondecreasing and increases by zero or one at a move. If
+t_{r+1}(j)<=t, then (5) gives t_r(j)<=S_r(t)-r. Counting these labels yields
+the upper bound
+
+    C_{r+1}(t) <= C_r(S_r(t)-r).
+
+If t_r(j)<=S_r(t)-r-1, then (5) gives S_r(t_{r+1}(j))<S_r(t). Monotonicity
+implies t_{r+1}(j)<t, which proves the lower bound
+
+    C_r(S_r(t)-r-1) <= C_{r+1}(t).
+
+The negative-argument convention covers small t. In particular, because C_r
+changes by at most one per move,
+
+    -(r+1) <= C_{r+1}(t)-C_r(S_r(t)) <= 0.
+
+Proposition 2.7 (an equivalent queue rule).
+
+A queue here serves its earliest waiting member first. One queue holds each
+positive reading-count class, with the earliest last reading at its head. The
+unread labels form the additional class r=0.
+
+At a state following t moves, take a card j with q_j=r. The ordering in
+Proposition 2.4 gives S_r(t)=jr+Sum_{i>j}q_i. Combining this with (2)-(3)
+yields
+
+    L_j+r-S_r(t) = p_j+B_j-j
+                = #{i>j : p_i<p_j}.                    (6)
+
+The last equality counts the larger labels ahead of j: of the p_j-1 cards
+ahead, exactly j-1-B_j have smaller labels. The formula also holds for an
+unread card with r=0 and S_0=L_j=0.
+
+Call a card eligible if L_j+r=S_r(t). By (6), this means precisely that no
+larger label is ahead of it. The top card is eligible. Conversely, if an
+eligible card is not at the top, the actual top has a smaller label and is
+eligible too. The top card is therefore the smallest eligible label.
+
+Within a fixed positive reading-count class r, labels and their r-th reading
+times have the same strictly increasing order, by Proposition 2.4. The right
+side of (6) is a count, so L_j+r-S_r(t)>=0 for every card in that class. Since
+L_j increases strictly with the label, equality can hold only for the first
+card in the class. The labels of a higher count class are smaller than those
+of a lower count class. Consequently select the head of the highest nonempty
+eligible class; if there is none, select the next unread label. On move t+1,
+remove it from class r, append it to class r+1 with last reading time t+1, and
+increase C_{r+1} by one. This increases S_h by one exactly for h>=r+1. Classes
+remain in first-in-first-out order because arrivals are the ordered (r+1)-st
+readings. This specifies an exact generator and proves its equality to the
+deck at every move.
+
+Proposition 2.8 (each fixed card has density zero).
+
+The preliminary inequality t_r(j)>=r(r+1)/2 implies
+
+    0 <= q_j(t) <= (sqrt(8t+1)-1)/2 <= sqrt(2t).
+
+Since q_j(t) is an integer, the sharper integer bound is
+floor((sqrt(8t+1)-1)/2), with equality for j=1 by Proposition 2.3. Dividing by
+t and taking t to infinity proves q_j(t)/t->0 for every fixed label j. This
+bound is uniform in j, although it does not imply any interchange of limits
+involving an increasing set of labels.
+
+Proposition 2.9 (a quadratic threshold and the new-card proportion).
+
+For x>=0 define H_0=0, H_1=x and
+
+    H_{r+1}=H_r*(1+H_r-H_{r-1})  for r>=1.
+
+There is a unique lambda such that H_r tends to a limit less than 1 for
+0<=x<lambda, to 1 for x=lambda, and to infinity for x>lambda. Moreover,
+
+    liminf_{t->infinity} K(t)/t <= lambda
+                              <= limsup_{t->infinity} K(t)/t.
+
+Here liminf and limsup are the lower and upper limiting values of the
+proportion, respectively. Thus, if K(t)/t has a limit, it equals lambda. The
+existence of this limit remains open. The restriction x>=0 is essential: x=-2
+gives H_1=-2, H_2=2, followed by a divergent positive orbit.
+
+Proof. For x>0 define b_1=x, H_r=Sum_{h=1..r}b_h, and b_{r+1}=b_r H_r. We
+first establish the threshold property directly. Every b_r and H_r is a
+polynomial in x with nonnegative coefficients. The coefficient of x in H_r
+equals one. For fixed x, the H_r increase. If H_R>1 at some finite R,
+subsequent positive increments b_r grow at least geometrically, so
+H_r->infinity. Otherwise H_r increases to a limit at most 1.
+
+An orbit is the sequence generated from a fixed starting value x. Here is a
+useful finite criterion for a bounded orbit. If 0<q<1 and
+
+    H_R + b_{R+1}/(1-q) < q,                            (7)
+
+then induction gives H_{R+k}<q: while these partial sums stay below q, the
+increments satisfy b_{R+k}<=b_{R+1}q^{k-1}, and their sum is bounded by the
+geometric series in (7).
+
+The set of x for which H_r<=1 for every r is a nonempty initial interval. For
+example, x=1/4 has H_2=5/16 and b_3=5/256, which satisfy (7) with q=1/2. It is
+bounded above, since x=1/2 has H_4=285/256>1. Denote its supremum by lambda.
+Continuity of each finite polynomial H_r implies H_r(lambda)<=1. Its limit
+must be 1: if it were h<1, choose h<q<1 and then R large enough that (7)
+holds. The strict finite inequality persists for x slightly above lambda,
+contradicting the definition of lambda.
+
+For 0<x<lambda, positivity of the coefficients gives
+H_r(lambda)-H_r(x)>=lambda-x. Thus H_r(x) tends to a value at most
+1-lambda+x<1. For x>lambda, some H_r(x)>1, so the orbit diverges. This proves
+all three parts of the threshold description for x>=0, including the trivial
+zero orbit at x=0.
+
+We now show that the deck's lower and upper limiting first-reading rates
+straddle lambda. Suppose first that, for some 0<x<lambda and M>0,
+
+    K(t) <= xt+M  for every t>=0.                       (8)
+
+Use the orbit b_r,H_r with starting value x. Define E_1=M, F_r=Sum_{h=1..r}E_h
+and E_{r+1}=E_r+b_r F_r. Induction using Proposition 2.6 proves
+
+    C_r(t) <= b_r t+E_r  for every r>=1 and t>=0.
+
+Indeed C_{r+1}(t)<=C_r(S_r(t))<=b_r S_r(t)+E_r and S_r(t)<=H_r t+F_r. The E_r
+are nondecreasing, so E_{r+1}<=E_r(1+r b_r). If h=lim H_r<1, then b_r<=x
+h^{r-1}; hence Sum_{r>=1} r*b_r is finite and the products of 1+r b_r are
+bounded. There is therefore a finite constant B bounding every E_r.
+
+At time t, at most sqrt(2t) of the quantities C_r(t), r>=1, are nonzero, by
+the preliminary bound. Since every reading contributes one to precisely one
+C_r,
+
+    t = Sum_{r>=1} C_r(t) <= h t+B sqrt(2t),
+
+which is impossible for large t. If limsup K(t)/t were less than lambda, an
+intermediate x would supply (8), after absorbing the finite initial segment
+into M. Thus limsup K(t)/t>=lambda.
+
+Conversely suppose that, for some x>lambda and M>=0,
+
+    K(t) >= xt-M  for every t>=0.                       (9)
+
+Define E_1=M, F_r=Sum_{h=1..r}E_h and
+
+    E_{r+1}=E_r+b_r(F_r+r+1).
+
+The lower bound in Proposition 2.6 gives by induction C_r(t)>=b_r t-E_r. For a
+negative argument u the same inequality is valid because C_r(u)=0 and b_r
+u-E_r<=0. For a nonnegative time t,
+
+    C_{r+1}(t) >= C_r(S_r(t)-r-1)
+                >= b_r(H_r t-F_r-r-1)-E_r.
+
+Choose a finite R with H_R>1, which exists for x>lambda. Summing just these
+finitely many inequalities gives
+
+    t >= S_R(t) >= H_R t-F_R,
+
+again impossible for large t. An intermediate x in (lambda,liminf K/t) would
+imply (9), so liminf K(t)/t<=lambda. We have proved
+
+    liminf K(t)/t <= lambda <= limsup K(t)/t.             (10)
+
+If K(t)/t has a limit, (10) forces it to equal lambda. In that case
+Proposition 2.6 also proves by induction that every C_r(t)/t has a limit b_r.
+If the first r limits are known, then S_r(t)/t->H_r>0, so the arguments
+S_r(t)-r and S_r(t)-r-1 tend to infinity and composing with C_r gives the next
+limit b_r H_r=b_{r+1}. The critical orbit has H_r->1, whence Sum_{r>=1} b_r=1.
+No infinite sum and limit were interchanged in this proof.
+
+Conditional consequence (the rays in a plot). If K(t)/t converges, put
+b_1=lambda, H_r=Sum_{h=1..r} b_h and b_{r+1}=b_r*H_r. The preceding proof
+gives C_r(t)/t->b_r>0 for each fixed r. Since r-th readings occur in label
+order, C_r(t_r(j))=j; letting j tend to infinity gives
+
+    t_r(j)/j -> 1/b_r  for every fixed r>=1.
+
+Equivalently, the points (t_r(j),j) approach the line of slope b_r in the
+sense that j/t_r(j)->b_r. This implication is proved; the existence of the
+first-reading density, and hence this unconditional explanation of the rays,
+is not proved here.
+
+Proposition 2.10 (fixed-card square-root asymptotics).
+
+For every fixed j>=1, the limit c_j=lim_{t->infinity} q_j(t)/sqrt(2t) exists
+and is a positive rational number. The sequence c_j is nonincreasing,
+c_1=c_2=c_3=1, and, for j>=3,
+
+    c_j is either c_{j-1} or 1/((j-2)c_{j-1}).
+
+In addition, c_4=c_5=c_6=1/2. This last assertion uses the two exact finite
+reading times displayed in its proof below. They were reproduced by
+independent exact calculations; they are induction bases, not extrapolations
+from ratios.
+
+Proof. First obtain an exact recurrence using only smaller labels.
+
+Fix a label j and write v_r=t_r(j), v_0=0, and g_r=v_r-v_(r-1). Immediately
+before its r-th reading, the top-card identity gives
+
+    v_(r-1) = Sum_{k>j} q_k(v_r-1) + (j-1)(r-1).
+
+Subtract this from v_r-1=Sum_k q_k(v_r-1), using q_j(v_r-1)=r-1. Since the
+event at v_r does not change any smaller label's count,
+
+    g_r = Sum_{i<j} q_i(v_r) - (j-2)r + j-1.              (1)
+
+This includes r=1. Reinsertion after g_r cards implies g_(r+1)>=g_r+1. Thus
+v_r>=r(r+1)/2.
+
+Existence and rationality for every fixed label.
+
+The explicit reading-time formulas for cards 1 and 2 give c_1=c_2=1. Suppose
+inductively that q_i(t)/sqrt(2t) tends to c_i>0 for i<j, where j>=3, and put
+A=Sum_{i<j}c_i. Set
+
+    u_r=sqrt(2v_r),       y_r=r/u_r.
+
+The lower bound on v_r gives u_r>=r. Equation (1) gives
+
+    0<g_r=A u_r-(j-2)r+o(u_r)+j-1.
+
+In particular, u_r-u_(r-1)=2g_r/(u_r+u_(r-1)) is bounded above. Consequently
+u_r=O(r), and y_r lies in a fixed compact subinterval of (0,1]. Also
+u_r/u_(r-1) tends to 1. Dividing (1) by u_r now gives
+
+    u_r-u_(r-1) = A-(j-2)y_r+o(1).
+
+An exact subtraction, followed by this estimate, yields
+
+    y_r-y_(r-1)
+      = [1-y_r(u_r-u_(r-1))]/u_(r-1)
+      = [F(y_r)+o(1)]/u_(r-1),
+
+    F(y)=1-Ay+(j-2)y^2.                                 (2)
+
+Here u_r is bounded above and below by positive multiples of r. Thus the
+increments of y_r are O(1/r), and Sum_r 1/u_r diverges.
+
+Here is why (2) forces convergence. If liminf y_r<limsup y_r, choose a closed
+interval strictly between them that contains no zero of F, and enlarge it
+slightly without including a zero. On the enlarged interval, F has one sign
+and its absolute value has a positive lower bound. For all sufficiently large
+r the error in (2) cannot change that sign, and the increments are too small
+to jump across the enlarged interval. The original interval therefore cannot
+be crossed in both directions. The distinct lower and upper limits would force
+infinitely many crossings in both directions, a contradiction. Hence y_r tends
+to some c>0. If F(c) were nonzero, all late increments would have the same
+sign and magnitude at least a positive multiple of 1/r, contradicting
+boundedness. Therefore
+
+    1-Ac+(j-2)c^2=0.                                    (3)
+
+For v_r<=t<v_(r+1), q_j(t)=r and u_(r+1)/u_r tends to 1. It follows that
+q_j(t)/sqrt(2t) tends to the same c; denote it by c_j.
+
+For j=3, equation (3) is (1-c_3)^2=0, so c_3=1. The corresponding equation for
+the preceding label implies, for j>=4,
+
+    A = 1/c_(j-1) + (j-2)c_(j-1).
+
+The same identity holds directly for j=3. Therefore
+
+    F(y)=(1-y/c_(j-1))(1-(j-2)c_(j-1)y),
+
+and
+
+    c_j is either c_(j-1) or 1/((j-2)c_(j-1)).           (4)
+
+Both roots are positive rational numbers whenever c_(j-1) is rational.
+Induction proves that every c_j is positive and rational. Moreover,
+q_j(t)<=q_(j-1)(t) implies c_j<=c_(j-1).
+
+This does not prove a general rule selecting the smaller root, any rate of
+convergence, or a result uniform in j.
+
+Certification of the first six coefficients.
+
+Let T_n=n(n+1)/2. At a reading time t of any label j>=3 there is an n with
+T_n<t<T_(n+1)-1, and q_1(t)=n, q_2(t)=n-1. With u=sqrt(2t), this implies
+
+    2u-4 < q_1(t)+q_2(t) < 2u-2.                        (5)
+
+For example, the upper inequality follows from 2t>=n(n+1)+2>(n+1/2)^2. The
+lower follows from 2t<(n+1)(n+2)<(n+3/2)^2.
+
+First fix j=3. Equations (1) and (5) give g_r<=2u_r-r, hence
+
+    (u_r-2)^2 <= u_(r-1)^2-2r+4.
+
+Put a=25/21. If u_(r-1)<=a(r-1) and r>=20, then u_r<=ar, because u_r-2 and
+ar-2 are positive and
+
+    (ar-2)^2-[a^2(r-1)^2-2r+4]
+       = (32r-625)/441 >=0.
+
+The finite checkpoint t_1188(3)=998290 gives
+
+    625*1188^2 - 882*998290 = 1598220 >0.
+
+It is therefore an induction base for u_r<=25r/21 for every r>=1188.
+Interpolating between successive readings gives
+
+    q_3(t)>=(21/25)sqrt(2t)-1  for all t>=998290.         (6)
+
+Next fix j=4 and retain u_r=sqrt(2t_r(4)). For reading times at least 998290,
+(1), (5), and (6) give
+
+    g_r >= (71/25)u_r-2r-2.
+
+Put A=71/25 and b=18/25. Then
+
+    (u_r-A)^2 >= u_(r-1)^2-4r-4+A^2.
+
+If u_(r-1)>=(r-1)/b and r>=68, the right side is at least (r/b-A)^2, since
+
+    [(r-1)^2/b^2-4r-4+A^2]-(r/b-A)^2
+       = (10r-671)/324 >=0.
+
+The quantities whose squares are compared are positive in this range. The
+checkpoint t_912(4)=999210 gives
+
+    648*999210 - 625*912^2 = 127648080 >0.
+
+It starts the induction u_r>=r/b for r>=912. Thus c_4<=18/25<1. Equation (4)
+allows only 1 and 1/2, so c_4=1/2. For j=5, the possible roots are 1/2 and
+2/3; monotonicity forces c_5=1/2. For j=6 both roots are 1/2. Consequently
+
+    c_1,c_2,c_3,c_4,c_5,c_6 = 1,1,1,1/2,1/2,1/2.
+
+The two finite bases are
+
+    t_1188(3)=998290,     t_912(4)=999210.
+
+They were reproduced by direct deck evolution, the queue rule of Proposition
+2.7, and an independent calculation using only smaller labels. That third
+method is justified as follows. Given the reading times for labels less than
+j, set
+
+    R_j(t)=t-Sum_{i=1..j-1} q_i(t).
+
+It is nondecreasing with increments zero or one. The exact gap formula (1)
+says
+
+    R_j(t_r(j))=t_{r-1}(j)-(j-2)r+j-1.
+
+At t_r(j), a card not less than j is read, so R_j increases by one at that
+time. Consequently t_r(j) is the first time R_j reaches the integer on the
+right. This determines all the reading times of j from those of smaller
+labels. It provides a finite certificate for the two bases without assumptions
+about any limiting value.
+
+The general theorem and c_1=c_2=c_3=1 do not use finite computation. The
+argument does not give a rule choosing between the roots for all later labels,
+a rate of convergence, or a result uniform in j. In particular, for j=7 it
+leaves the alternatives 1/2 and 2/5. Finite ratios can remain far from their
+limits; the data in Section 3 must not be read as estimates with a proved
+error bound.
+
+Proposition 2.11 (the coefficient series has radius lambda).
+
+The radius of convergence of a power series is the number rho such that the
+series converges absolutely when |x|<rho and diverges when |x|>rho. The
+behavior at |x|=rho is a separate question.
+
+A045761 [B] gives the stabilized coefficients of polynomials obtained by
+alternating addition and multiplication, starting P_0=0 and P_1=x. Set
+H_r=P_(2r), b_r=P_(2r-1). Then H_0=0, b_1=H_1=x and
+
+    b_(r+1)=b_r H_r,       H_(r+1)=H_r+b_(r+1).
+
+These are precisely the polynomials used in Proposition 2.9. Every coefficient
+is nonnegative, and the least degree in b_r is r. Thus, writing d_n for the
+stabilized coefficient of x^n, coefficients of H_r through degree n have
+stabilized when r>=n. For each x>=0, summing the nonnegative terms in either
+order gives, with infinity allowed,
+
+    Sum_{n>=0}d_n x^n = Sum_{r>=1}b_r(x) = lim_r H_r(x).
+
+The threshold proof in Proposition 2.9 shows that this series converges for
+0<=x<lambda and diverges for x>lambda. Its radius of convergence is therefore
+exactly lambda. At x=lambda the series converges to 1. The equality of the
+radius with lambda is marked as a conjecture in A268107 [A] and A045761 [B];
+the argument above proves this equality directly. It does not prove the
+coefficient asymptotic also displayed in A045761 and makes no claim of
+priority.
+
+Proposition 2.12 (certified enclosure of the threshold).
+
+    0.39952466709679946 < lambda < 0.39952466709679947.
+
+Proof. The following two invariant polynomial bounds reduce the claim to
+finite rational inequalities. Their exact interval certificates are given at
+the end of the proof.
+
+For the recurrence b'=bH, H'=H+b', put d=1-H. Its equivalent form is
+
+    b'=(1-d)b,       d'=d-(1-d)b.                       (1)
+
+Let
+
+    f_0(d)=d^2/2+5d^3/12+19d^4/48+63d^5/160,
+    e=1/10000000000,       D=1/20000,
+    f_s(d)=f_0(d)+s d^2,       -e<=s<=e,
+    R_s(d)=f_s(d-(1-d)f_s(d))-(1-d)f_s(d).
+
+Direct expansion with the displayed rational coefficients gives zero
+coefficients through degree 6 for R_0. The cubic coefficient of R_s is
+
+    -s-2s^2.                                           (2)
+
+The following explicit estimates prove, throughout 0<d<=D,
+
+    R_(-e)(d)>0,       R_e(d)<0.                       (3)
+
+Here are details that avoid relying on a numerical sign plot. For a real
+polynomial P, write ||P||_r=Sum_k |[d^k]P| r^k; products and composition obey
+the usual triangle bounds. Take r=1/10. All four coefficients of f_s are
+positive and less than 2. Consequently
+
+    ||f_s||_r < 1/45,
+    ||d-(1-d)f_s(d)||_r < 1/10+(11/10)/45 < 1/8.
+
+For z=d-(1-d)f_s(d),
+
+    ||f_s(z)||_r < 2 Sum_{k>=2}(1/8)^k = 1/28,
+    ||R_0||_r < 1/28+11/450 < 1/10.
+
+Because R_0 has no term below degree 7, it follows that
+
+    |R_0(d)| <= 10^6 d^7       for 0<=d<=1/10.          (4)
+
+Differentiate with respect to s. Since partial_s z=-(1-d)d^2,
+
+    partial_s R_s = z^2-(1-d)d^2 f_s'(z)-(1-d)d^2.
+
+The coefficient norm of f_s'(z) is at most 2 Sum_{k>=2} k(1/8)^(k-1)=30/49.
+Hence
+
+    ||partial_s R_s||_r
+       <= 1/64+(11/1000)(30/49)+11/1000 < 1/25.
+
+There are no terms of degree below 3. After removing its cubic term, whose
+coefficient is -1-4s and has absolute value less than 2, the norm is less than
+1/25+2/1000<1/20. Integrating this bound in s yields
+
+    |R_s(d)-R_0(d)-(-s-2s^2)d^3| <= 500 |s| d^4.       (5)
+
+For s=+e or -e, equations (4)-(5) bound the error relative to e d^3 by
+
+    500D+10^6 D^4/e = 1/40+1/16 = 7/80.
+
+The main coefficient in (2) has absolute value at least e(1-2e). As 1-2e>7/80,
+both signs in (3) follow strictly.
+
+Why the two bounds classify an orbit.
+
+Both f_(-e) and f_e are positive and increasing on (0,D], and are less than d
+there. If 0<b<=f_(-e)(d), equation (1) keeps d'>0. For fixed d, the function
+
+    b |-> (1-d)b-f_(-e)(d-(1-d)b)
+
+is strictly increasing wherever its argument is nonnegative. Its value at
+b=f_(-e)(d) is -R_(-e)(d)<0. Thus the lower region is invariant:
+
+    0<b<=f_(-e)(d), 0<d<=D  implies  0<b'<f_(-e)(d').
+
+An orbit reaching this region remains H<1 forever and is therefore at or below
+the critical parameter. A strict inequality at a finite state, with d<D,
+persists for a sufficiently small increase of the initial x, so the particular
+certified lower endpoint is strictly below lambda.
+
+Likewise, by R_e<0, the region b>=f_e(d) is invariant as long as d'>0. We
+prove that an orbit entering it must eventually exceed H=1. Otherwise d
+decreases to a nonnegative limit and b tends to zero. The inequality b>=f_e(d)
+forces that limit of d to be zero.
+
+Any positive orbit for which d tends to zero satisfies
+
+    b/d^2 -> 1/2.                                      (6)
+
+To see this, telescope (1):
+
+    b_n = Sum_{k>=n} [d_k/(1-d_k)](d_k-d_(k+1)).        (7)
+
+First, (7) gives b_n<=d_n^2/(1-d_n). Hence the largest mesh interval in the
+partition d_n>d_(n+1)>...>0 is O(d_n^2). The sum in (7) differs from the
+integral of z/(1-z) over [0,d_n] by O(d_n^3), since that function has bounded
+derivative on [0,D]. The integral is d_n^2/2+O(d_n^3), proving (6). The
+invariant upper inequality would instead give
+
+    liminf b_n/d_n^2 >= 1/2+e,
+
+a contradiction. Therefore this orbit eventually has H>1 and diverges.
+Continuity at that finite crossing also proves that its initial x is strictly
+above lambda.
+
+Exact finite interval certificate. Put Q=2^112. An interval [l,h] below means
+[l/Q,h/Q]. Initialize both H and b at step r=1 with
+
+    [floor(Q*x), ceiling(Q*x)].
+
+For nonnegative intervals, addition adds endpoints, and multiplication uses
+[floor(l_1*l_2/Q), ceiling(h_1*h_2/Q)]. Repeat b'=b*H, H'=H+b', using the old
+H for the product. Subtraction from 1 gives the interval for d. The
+coefficients of f_s are enclosed by the same floor/ceiling rule; evaluate it
+by nested multiplication, with the same outward rounding. These rules use
+integers only.
+
+For x=39952466709679946/10^17, at r=39992 the endpoint integers are:
+
+    H lower = 5192037247591413903418151648320941
+    H upper = 5192037247591413903418152048618286
+    b lower = 6490446479483589803535489
+    b upper = 6490446479483589803555502
+    d lower = 259610943413725112344280601810
+    d upper = 259610943413725112344680899155
+    f_(-e) lower = 6490446530471636546826023
+    f_(-e) upper = 6490446530471636546846039
+
+Here 0<d<D and the lower endpoint of f_(-e) exceeds the upper endpoint of b by
+50988046743270521 units. Thus this x is strictly below lambda.
+
+For x=39952466709679947/10^17, at r=39992 the endpoint integers are:
+
+    H lower = 5192037247592675647024568271873615
+    H upper = 5192037247592675647024568671434710
+    b lower = 6490446511028283310157323
+    b upper = 6490446511028283310177316
+    d lower = 259610942151981505927657785386
+    d upper = 259610942151981505928057346481
+    f_e lower = 6490446469977531319528255
+    f_e upper = 6490446469977531319548235
+
+Here 0<d<D and the lower endpoint of b exceeds the upper endpoint of f_e by
+41050751990609088 units. Thus this x is strictly above lambda. All endpoint
+computations have 39991 updates after initialization; the listed state is
+indexed by r=39992. Together with the polynomial bounds this proves the
+enclosure. Digits beyond this enclosure are not certified here.
+
+3. Computed data
+
+Computed. Two independent exact generators agree term by term for
+1<=t<=100000000. One follows the deck positions; the other uses Proposition
+2.7. A third calculation from smaller-label reading times reproduces the
+first-twelve-card counts at t=10^k, 0<=k<=8, and both finite bases of
+Proposition 2.10. No conclusion about an infinite limit is inferred from this
+finite agreement.
+
+Computed. First-reading counts at powers of ten:
+
+          t       K(t)       K(t)/t
+          1          1   1.000000000000
+         10          5   0.500000000000
+        100         42   0.420000000000
+       1000        401   0.401000000000
+      10000       3993   0.399300000000
+     100000      39961   0.399610000000
+    1000000     399523   0.399523000000
+   10000000    3995258   0.399525800000
+  100000000   39952473   0.399524730000
+
+In particular K(100000000)=39952473 and K(100000000)/100000000=0.39952473.
+These finite proportions do not prove that K(t)/t converges.
+
+Computed. First twelve reading times of cards 1 through 8:
+
+ r        1       2       3       4       5       6       7       8
+ 1        1       2       4       7       8      12      13      16
+ 2        3       5      11      17      22      29      33      40
+ 3        6       9      19      31      39      51      59      71
+ 4       10      14      30      48      60      79      93     108
+ 5       15      20      42      68      84     110     130     154
+ 6       21      27      57      89     111     147     174     204
+ 7       28      35      73     114     143     188     223     262
+ 8       36      44      92     142     178     234     278     327
+ 9       45      54     112     173     217     285     338     396
+10       55      65     133     205     259     340     402     475
+11       66      77     157     241     305     398     474     558
+12       78      90     182     280     354     461     550     649
+
+Here the column heading is the card label j, and the row heading is the
+reading number r. In particular, the first row gives first reading times.
+
+Computed. First 24 first-reading times, indexed by card label j=1..24:
+
+    1,2,4,7,8,12,13,16,18,23,24,25,26,32,34,37,38,41,43,47,49,50,52,53.
+
+Computed. Counts q_j(t) at larger powers of ten (j=1..12):
+
+      t      1     2     3     4     5     6
+     1000     44    43    31    24    21    18
+    10000    140   139   108    86    75    64
+   100000    446   445   362   285   244   207
+  1000000   1413  1412  1189   912   772   654
+ 10000000   4471  4470  3858  2860  2404  2042
+100000000  14141 14140 12440  8877  7464  6390
+
+      t      7     8     9    10    11    12
+     1000     16    15    13    12    12    11
+    10000     58    53    48    44    42    40
+   100000    188   171   157   145   139   133
+  1000000    593   543   498   463   445   428
+ 10000000   1861  1711  1579  1476  1421  1370
+100000000   5863  5413  5018  4711  4544  4380
+
+At t=1000000 the ratios q_3(t)/sqrt(2t) and q_4(t)/sqrt(2t), rounded to six
+decimal places, are 0.840750 and 0.644881, although their proved limits are 1
+and 1/2. The finite tables illustrate why these ratios should not be used to
+choose among the roots in Proposition 2.10.
+
+4. Related work
+
+The reinsertion framework is known. Novikoff, Kleinberg and Strogatz [N] study
+learning schedules made by reading the top card of an infinite deck and
+choosing its new position from the number of times it has been read. Lewis and
+Li [L] study this construction combinatorially. In their notation a card on
+its k-th reading goes to position p_k. Their slow flashcard game uses p_k=k+1,
+so k remaining cards lie above it. The rule of A402125 instead uses the time
+elapsed since that card's previous reading, with time 0 for an unread card. It
+is not a count-dependent flashcard game in the sense of [L].
+
+A355080 [S] starts 1,1,2,2,1,2,3,3,... . It is the related deck rule in which
+the depth is the number of earlier readings of the card. A first reading
+therefore has depth zero and is immediately repeated. The entry itself does
+not cite [L] or [N]; it should not be attributed to those papers. The present
+sequence starts 1,2,1,3,2,1,4,5,... because depth is elapsed time rather than
+the number of readings.
+
+Darnell and Dribus [D] study throwback sequences: remove the first term and
+move it back as many places as its value. Starting from 1,2,3,..., the
+sequence of top cards is A001511, the ruler function: its n-th term is one
+more than the exponent of 2 dividing n. Thus its depth is the card label.
+Their Section 7 identifies this example. This is a different rule from the
+elapsed-time depth in A402125.
+
+A000217 lists the triangular numbers 0,1,3,6,10,...; its positive terms are
+exactly the reading times of card 1 here. A000096 lists n*(n+3)/2 for n>=0,
+starting 0,2,5,9,14,...; its positive terms are exactly the reading times of
+card 2. These assertions follow from Proposition 2.3, independently of the
+published definitions.
+
+A268107 [A] gives the decimal expansion of the threshold lambda for H_0=0,
+H_1=x, H_{r+1}=H_r*(1+H_r-H_{r-1}), citing Steven R. Finch's Mathematical
+Constants (2003), Section 6.10, page 446. That book passage is used only
+through the quotation in the entry, not as an independently checked proof. The
+entry's longer digits are described there as a heuristic evaluation by Jon E.
+Schoenfield. The enclosure in Proposition 2.12 is established separately; no
+further digits are certified here.
+
+A045761 [B], introduced by James Boudinot, is the sequence of stabilized
+coefficients of the alternating-sum-and-product polynomials described in
+Proposition 2.11. It begins 0,1,1,1,2,3,6,12,... . It is a coefficient
+sequence, not the sequence of values H_r and not the decimal expansion of
+lambda. Both A045761 and A268107 state the equality of its power series radius
+of convergence with lambda as a conjecture. Proposition 2.11 supplies the
+proof used here. The coefficient asymptotic stated in A045761 is not used or
+proved in these notes.
+
+A001696 lists H_r at x=1: 0,1,2,4,12,108,10476,... for r>=0. A001697 lists
+b_r=H_r-H_{r-1} at x=1: 1,1,2,8,96,10368,... for r>=1. Thus these two entries
+give the recurrence and its increments at one particular parameter. The
+parameter in the conditional density theorem is the threshold lambda, rather
+than 1.
+
+5. References
+
+[A] Jean-Francois Alcover, A268107, The On-Line Encyclopedia of Integer
+Sequences, 2016. Decimal expansion of the quadratic threshold lambda.
+https://oeis.org/A268107
+
+[B] James Boudinot, A045761, The On-Line Encyclopedia of Integer Sequences.
+Stabilized coefficients of alternating addition and multiplication of
+polynomials. https://oeis.org/A045761
+
+[D] Jesiah Darnell and Benjamin F. Dribus, Throwback Sequences of Positive
+Integers, Journal of Integer Sequences 28 (2025), Article 25.5.1.
+https://cs.uwaterloo.ca/journals/JIS/VOL28/Dribus/dribus4.html
+
+[L] Joel Brewster Lewis and Nan Li, Combinatorial aspects of flashcard games,
+Annals of Combinatorics 18 (2014), no. 3, 459-472. DOI:
+10.1007/s00026-014-0234-9. Preprint arXiv:1210.2419, titled Flashcard games,
+version 2, July 6, 2013. https://arxiv.org/abs/1210.2419
+
+[N] Timothy P. Novikoff, Jon M. Kleinberg and Steven H. Strogatz, Education of
+a model student, Proceedings of the National Academy of Sciences of the United
+States of America 109 (2012), no. 6, 1868-1873. DOI: 10.1073/pnas.1109863109.
+https://pmc.ncbi.nlm.nih.gov/articles/PMC3277570/
+
+[O] OEIS Foundation Inc., The On-Line Encyclopedia of Integer Sequences,
+entries A000096, A000217, A001511, A001696 and A001697, consulted November 13,
+2026. https://oeis.org/A000096 https://oeis.org/A000217
+https://oeis.org/A001511 https://oeis.org/A001696 https://oeis.org/A001697
+
+[S] Thomas Scheuerle, A355080, The On-Line Encyclopedia of Integer Sequences,
+June 18, 2022. Reinsertion depth equal to the number of earlier readings.
+https://oeis.org/A355080

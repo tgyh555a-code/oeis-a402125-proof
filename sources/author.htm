@@ -1,0 +1,546 @@
+# Greetings from The On-Line Encyclopedia of Integer Sequences! http://oeis.org/
+
+Search: author:ferudun
+Showing 1-10 of 76
+
+%I A401735 #11 Nov 06 2026 11:22:29
+%S A401735 0,0,0,0,1,0,0,0,0,0,0,1,1,1,0,0,0,1,1,0,0,0,1,0,2,0,1,0,0,0,0,0,0,0,
+%T A401735 0,0,0,1,1,1,1,1,1,1,0,0,0,1,1,1,1,1,1,0,0,0,1,0,2,2,2,2,2,0,1,0,0,0,
+%U A401735 0,0,1,2,2,1,0,0,0,0,0,1,1,1,0,2,3,2,0,1,1,1,0
+%N A401735 Lexicographically earliest square array of nonnegative integers, read by antidiagonals, with no axis-parallel square whose four corners are equal.
+%C A401735 Equivalently, T(x,y) is the least nonnegative color c such that no square with corners (x,y), (x-d,y), (x,y-d), (x-d,y-d), 1 <= d <= min(x,y), has all four corners colored c. The other three corners have smaller coordinate sum, so this defines T uniquely, whatever the reading order within each antidiagonal.
+%C A401735 The array is symmetric: T(x,y) = T(y,x). Thus each antidiagonal is a palindrome. Row n means the sequence x -> T(x,n).
+%C A401735 T(x,y) = 0 if and only if x AND y = 0 (bitwise AND, A004198), i.e., if and only if binomial(x+y,x) is odd; so the color-0 cells form the Sierpinski triangle A047999 rotated by 45 degrees. They are also the greedy squarefree set: a cell gets color 0 unless it completes a square whose other three corners have color 0. That the greedy algorithm gives this rotated triangle, with A064194(n) points in the n X n corner, was observed by N. J. A. Sloane in his comment of Jan 18 2016 in A047999.
+%C A401735 Proof of the zero set (induction on x+y): if e = x AND y > 0, the other three corners (x-e,y), (x,y-e), (x-e,y-e) of the square of side e have AND 0, hence color 0, so T(x,y) > 0. If x AND y = 0, then for every side d one of the other three corners has bit v2(d) set in both coordinates, hence a nonzero color, so T(x,y) = 0.
+%C A401735 For n >= 1 the n X n corner contains A064194(n) zeros (3^k for n = 2^k).
+%C A401735 Row n is eventually periodic, with least eventual period A399521(n) and least preperiod A401738(n). Its zero set is purely periodic with least period A062383(n) = 2^bitlength(n) (period word A268229(n)), which therefore divides A399521(n).
+%C A401735 Every nonnegative integer occurs. By the Gallai-Witt theorem, for each k every large enough square block contains a color >= k, and a cell of color c >= 1 at (x,y) has a cell of color c-1 at some (x-d,y-d). The maxima of the periodic parts of the rows are also unbounded: apply the theorem to a block beyond the preperiods of all rows meeting it.
+%C A401735 Conjecture: T(x,y) <= max{T(k,k): 0 <= k < x} for 0 <= y < x. This implies that A401736 is unbounded, since T is unbounded, and that each color c first appears in the squares [0,m]^2 at m = A401737(c), at the single cell (m,m). Verified for x <= 32769 (for x >= 16384 by one computation only).
+%C A401735 A one-dimensional analog, the greedy coloring of the nonnegative integers with no monochromatic 3-term arithmetic progression, is A006997; its color-0 class is A005836.
+%D A401735 R. L. Graham, B. L. Rothschild and J. H. Spencer, Ramsey Theory, 2nd ed., Wiley, New York, 1990.
+%H A401735 Alper Ferudun, <a href="/A401735/b401735.txt">Table of n, a(n) for n = 0..10010</a> (antidiagonals 0..140, flattened)
+%H A401735 Joseph Gerver, James Propp and Jamie Simpson, <a href="https://doi.org/10.1090/S0002-9939-1988-0929018-1">Greedily partitioning the natural numbers into sets free of arithmetic progressions</a>, Proc. Amer. Math. Soc. 102 (1988), no. 3, 765-772.
+%H A401735 R. Rado, <a href="https://doi.org/10.1112/plms/s2-48.1.122">Note on combinatorial analysis</a>, Proc. London Math. Soc. (2) 48 (1945), 122-160.
+%H A401735 E. Witt, <a href="https://doi.org/10.1002/mana.19520060502">Ein kombinatorischer Satz der Elementargeometrie</a>, Math. Nachr. 6 (1952), 261-262.
+%F A401735 T(x,y) = mex{c: T(x-d,y) = T(x,y-d) = T(x-d,y-d) = c for some 1 <= d <= min(x,y)}, where mex denotes the least nonnegative integer absent from the set; mex({}) = 0.
+%F A401735 a(s*(s+1)/2+x) = T(x,s-x) for 0 <= x <= s.
+%F A401735 0 <= T(x,y) <= min(x,y).
+%F A401735 T(x,s-x) = 0 if and only if binomial(s,x) is odd (equivalently, A047999(s,x) = 1).
+%e A401735 The corner of the array, with y indexing rows and x indexing columns, begins:
+%e A401735   0 0 0 0 0 0 0 0
+%e A401735   0 1 0 1 0 1 0 1
+%e A401735   0 0 1 1 0 0 1 1
+%e A401735   0 1 1 2 0 1 1 2
+%e A401735   0 0 0 0 1 1 2 1
+%e A401735   0 1 0 1 1 2 2 2
+%e A401735   0 0 1 1 2 2 3 2
+%e A401735   0 1 1 2 1 2 2 3
+%e A401735 At (3,3), sides d = 1 and 2 each exclude color 1, and side d = 3 excludes color 0; hence T(3,3) = 2.
+%o A401735 (Python)
+%o A401735 from functools import cache
+%o A401735 @cache
+%o A401735 def T(x, y):  # least c such that no d in 1..min(x,y) has T(x-d,y) = T(x,y-d) = T(x-d,y-d) = c
+%o A401735     s = {T(x-d, y) for d in range(1, min(x, y)+1) if T(x-d, y) == T(x, y-d) == T(x-d, y-d)}
+%o A401735     return min(set(range(len(s)+1)) - s)
+%o A401735 print([T(k, n-k) for n in range(13) for k in range(n+1)])  # antidiagonal order: shallow recursion
+%Y A401735 Row periods: A399521; row preperiods: A401738; diagonal: A401736; first diagonal occurrences: A401737; periods of the color-1 indicators: A401739.
+%Y A401735 Cf. A004198, A005836, A006997, A047999, A062383, A064194, A227133, A268229.
+%K A401735 nonn,tabl
+%O A401735 0,25
+%A A401735 _Alper Ferudun_, Nov 03 2026
+
+%I A401736 #10 Nov 10 2026 13:47:46
+%S A401736 0,1,1,2,1,2,3,3,1,2,3,3,4,4,4,4,1,2,3,3,4,4,5,4,2,5,4,5,6,6,6,5,1,2,
+%T A401736 3,3,4,4,5,4,2,5,4,6,5,6,6,7,4,4,5,5,6,6,6,7,5,6,7,6,6,7,7,6,1,2,3,3,
+%U A401736 4,4,5,4,5,5,6,5,6,6,6,6,4,4,5,4,7,5,7,6,6,7,7,7,6,7,7,7,5,6,6,5
+%N A401736 Main diagonal of A401735.
+%C A401736 a(n) = T(n,n), where T(x,y), x,y >= 0, is the least nonnegative color c such that no square with corners (x,y), (x-d,y), (x,y-d), (x-d,y-d), 1 <= d <= min(x,y), has all four corners colored c (the array A401735).
+%C A401736 T is symmetric, and T(x,y) <= min(x,y), since each smaller color needs its own side d.
+%C A401736 a(0) = 0, and for n >= 1, a(n) = 1 if and only if n is a power of 2. Hence liminf a(n) = 1.
+%C A401736 Every value less than a(n) occurs earlier on the diagonal: each excluded color has an earlier diagonal corner as a witness. Thus successive record values increase by 1, and their positions are A401737.
+%C A401736 Conjecture: limsup a(n) = infinity. This would follow from the conjecture in A401735 that every color first appears on the diagonal (verified for x <= 32769, for x >= 16384 by one computation only).
+%C A401736 a(n) >= 3 for n == 3 (mod 4), n >= 7 (use k = 0, 1, 3 in the recursion in the formula section). Computer-assisted: rows 0..130 of A401735 are 245760-periodic from column 1935036 (certified, see A399521 and A401738), and for n = 2163834 the terms with k <= 130 of that recursion already exclude colors 0..8. Hence a(n) >= 9 for all n = 2163834 + 245760*j, j >= 0, so a(n) >= 9 infinitely often.
+%C A401736 The maximum for 0 <= n <= 32769 is 33. All terms for n <= 32769 were computed by two separate programs, and terms through n = 16383 also by a third that does not use the symmetry.
+%H A401736 Alper Ferudun, <a href="/A401736/b401736.txt">Table of n, a(n) for n = 0..9999</a>
+%F A401736 T(x,y) = mex{c : T(x-d,y) = T(x,y-d) = T(x-d,y-d) = c for some 1 <= d <= min(x,y)}, where mex is the least missing nonnegative integer.
+%F A401736 a(n) = mex{a(k): 0 <= k < n, T(n,k) = a(k)}.
+%F A401736 a(n) <= 1 + max{a(k): 0 <= k < n} for n >= 1.
+%e A401736 a(3) = 2: the square of side 3 excludes color 0, while the squares of sides 2 and 1 each exclude color 1. No square excludes color 2.
+%o A401736 (Python)
+%o A401736 def A(N):  # [a(0), ..., a(N-1)], a(n) = T(n,n)
+%o A401736     T = [[0]*N for _ in range(N)]  # T[y][x] = T(x,y), filled row by row
+%o A401736     for y in range(N):
+%o A401736         for x in range(N):
+%o A401736             s = {T[y][x-d] for d in range(1, min(x, y)+1) if T[y][x-d] == T[y-d][x] == T[y-d][x-d]}
+%o A401736             T[y][x] = min(set(range(len(s)+1)) - s)
+%o A401736     return [T[n][n] for n in range(N)]
+%o A401736 print(A(130))
+%o A401736 (Python)
+%o A401736 def A(N):  # [a(0), ..., a(N-1)], a(n) = T(n,n)
+%o A401736     # Masks hold colors c >= 1 only; color-0 slots stay empty.
+%o A401736     R = [[0] for _ in range(N)]  # Bit N-1-j in R[i][c] means T(i,j)=c.
+%o A401736     S = [[0] for _ in range(2*N-1)]  # Bit j in S[s][c] means T(s-j,j)=c.
+%o A401736     a = [0]*N
+%o A401736     for x in range(1, N):
+%o A401736         r, bx, rx = R[x], 1 << x, 1 << (N-1-x)
+%o A401736         # T(x,y)=0 iff x & y == 0; see the proof in A401735.
+%o A401736         zero, bit = 1, 1
+%o A401736         while bit <= x:
+%o A401736             if not x & bit:
+%o A401736                 zero |= zero << bit
+%o A401736             bit <<= 1
+%o A401736         left = ((1 << (x+1))-1) ^ zero
+%o A401736         c = 1
+%o A401736         # Process colors in order, leftmost admissible cell first.
+%o A401736         # All smaller colors are excluded at cells left: hence mex.
+%o A401736         while left:
+%o A401736             if c == len(r):
+%o A401736                 for v in R+S:
+%o A401736                     v.append(0)
+%o A401736             available = left
+%o A401736             while available:
+%o A401736                 bit = available & -available
+%o A401736                 y = bit.bit_length()-1
+%o A401736                 left ^= bit
+%o A401736                 r[c] |= 1 << (N-1-y)
+%o A401736                 # Symmetry: T(y,x)=T(x,y); transpose the recurrence.
+%o A401736                 R[y][c] |= rx
+%o A401736                 s = S[x+y]
+%o A401736                 s[c] |= bit | bx
+%o A401736                 e = N-1-x-y
+%o A401736                 q = R[y][c]
+%o A401736                 # Remove this cell and later cells making a square of color c.
+%o A401736                 available &= ~(s[c] & (q >> e if e >= 0 else q << -e))
+%o A401736                 if y == x:
+%o A401736                     a[x] = c
+%o A401736             c += 1
+%o A401736     return a
+%o A401736 print(A(130))
+%Y A401736 Cf. A399521 (row periods), A401735 (array), A401737 (first occurrences), A401738 (row preperiods), A401739 (periods of the color-1 indicators).
+%K A401736 nonn
+%O A401736 0,4
+%A A401736 _Alper Ferudun_, Nov 03 2026
+
+%I A399521 #32 Nov 10 2026 14:05:04
+%S A399521 1,2,4,4,8,8,8,8,16,16,16,16,16,16,16,16,32,32,32,32,32,32,32,32,32,
+%T A399521 32,32,32,32,32,32,32,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,
+%U A399521 64,128,128,128,256,256,256,512,512,512,512,512,512,512,512
+%N A399521 Least eventual period of row n of the array T(x,y) = mex{c: T(x-d,y) = T(x,y-d) = T(x-d,y-d) = c for some 1 <= d <= min(x,y)}, x,y >= 0.
+%C A399521 T(x,y) is the least nonnegative color c such that no square with corners (x,y), (x-d,y), (x,y-d), (x-d,y-d), 1 <= d <= min(x,y), has all four corners colored c. Equivalently, T read by antidiagonals is the lexicographically earliest array of nonnegative integers with no axis-parallel square whose four corners are equal (A401735). Row n is x -> T(x,n).
+%C A399521 a(n) is the least p >= 1 such that T(x+p,n) = T(x,n) for all sufficiently large x.
+%C A399521 T is symmetric and 0 <= T(x,y) <= min(x,y), since each smaller color needs its own side d. Every row is eventually periodic: the periodic phases of the lower rows together with the preceding n entries of row n form a finite deterministic state. This gives the bound in the formula section.
+%C A399521 T(x,y) = 0 if and only if x AND y = 0 (bitwise AND, A004198), i.e., if and only if binomial(x+y,x) is odd; so the color-0 cells form the Sierpinski triangle A047999 rotated by 45 degrees. They are also the greedy squarefree set: a cell gets color 0 unless it completes a square whose other three corners have color 0. That the greedy algorithm gives this rotated triangle was observed by N. J. A. Sloane in his comment of Jan 18 2016 in A047999.
+%C A399521 Proof of the zero set (induction on x+y): if e = x AND y > 0, the other three corners (x-e,y), (x,y-e), (x-e,y-e) of the square of side e have AND 0, hence color 0, so T(x,y) > 0. If x AND y = 0, then for every side d one of the other three corners has bit v2(d) (the 2-adic valuation of d, A007814) set in both coordinates, hence a nonzero color, so T(x,y) = 0.
+%C A399521 Consequently the zero set of row n is purely periodic with least period A062383(n) = 2^bitlength(n) (period word A268229(n)), which divides a(n); bitlength(0) = 0.
+%C A399521 Every nonnegative integer occurs in T: by the Gallai-Witt theorem, for each k every large enough square block contains a color >= k, and a cell of color c >= 1 at (x,y) has a cell of color c-1 at some (x-d,y-d). Applying the theorem to a block beyond the preperiods of all rows meeting it shows that the maxima of the periodic parts of the rows are also unbounded.
+%C A399521 Certification lemma: if rows 0,...,n-1 are M-periodic from column u and T(x+M,n) = T(x,n) for u <= x < u+n, then row n is M-periodic from u (induction on x: for x >= u+n the definition reads row n only on [x-n,x) and rows < n only on [x-n,x]). The least period of row n is then the least divisor q of M with T(x+q,n) = T(x,n) for u <= x < u+M.
+%C A399521 Every term n <= 211 was certified by a program using this lemma and finite minimality tests. A second, independently written program recomputed rows 0..203 and verified each certificate; for n <= 202 it also found a(n) without the certificates, by exact cycle detection on the joint state of rows 0..n. Terms 204..211 rest on the first program only.
+%C A399521 Computation gives a(n) = A062383(n) for 0 <= n <= 48, with first failure a(49) = 128. Among 0 <= n <= 211, equality holds precisely for n = 0..48 and n = 64.
+%C A399521 a(n) = A296613(n+1) for 0 <= n <= 48, but a(49) = 128 while A296613(50) = 64. Also a(79) = 6144 = 2^11*3, whereas no term of A296613 has a prime factor other than 2 and 5.
+%C A399521 For all 0 <= n <= 210 except n = 63, computation gives a(n) | a(n+1). At the exception, a(63) = 2048 and a(64) = 128; a(65) = 2048. Conjecture: a(n) | a(n+1) for every n >= 64.
+%C A399521 The first occurrences of factors 3, 5, 5^2 and 3^2 are at n = 79, 94, 131 and 203, respectively: a(79) = 6144, a(94) = 30720, a(131) = 1228800, a(203) = 15099494400. The only prime factors occurring for 0 <= n <= 211 are 2, 3 and 5.
+%C A399521 For n = 2^k, each block [2bn,2(b+1)n), b >= 0, of row n starts with n zeros, and its second half is a function of the lower rows on that second half alone: a square reaching into the first half has a corner of color 0 there, so it can only exclude color 0, which is excluded anyway since x AND n != 0. Hence a(n) divides lcm(2n, a(0), ..., a(n-1)).
+%D A399521 R. L. Graham, B. L. Rothschild and J. H. Spencer, Ramsey Theory, 2nd ed., Wiley, New York, 1990.
+%H A399521 Alper Ferudun, <a href="/A399521/b399521.txt">Table of n, a(n) for n = 0..211</a>
+%H A399521 Alper Ferudun, <a href="/A399521/a399521.png">Plot of log_2(a(n)) for n = 0..211</a>
+%H A399521 Alper Ferudun, <a href="/A399521/a399521_1.png">The array T(x,y) for 0 <= x,y < 1024</a> (color 0 is the Sierpinski set)
+%H A399521 Alper Ferudun, <a href="/A399521/a399521_2.png">Rows 40..100 of T for 0 <= x < 8192, showing preperiods and periods</a>
+%H A399521 R. Rado, <a href="https://doi.org/10.1112/plms/s2-48.1.122">Note on combinatorial analysis</a>, Proc. London Math. Soc. (2) 48 (1943), 122-160.
+%H A399521 E. Witt, <a href="https://doi.org/10.1002/mana.19520060502">Ein kombinatorischer Satz der Elementargeometrie</a>, Math. Nachr. 6 (1952), 261-262.
+%F A399521 A062383(n) | a(n).
+%F A399521 lcm(a(0),...,a(n))/lcm(a(0),...,a(n-1)) <= (n+1)^n for n >= 1; hence a(n) <= Product_{i=1..n} (i+1)^i.
+%e A399521 The corner of the array T, with y indexing rows and x indexing columns, begins:
+%e A399521   0 0 0 0 0 0 0 0
+%e A399521   0 1 0 1 0 1 0 1
+%e A399521   0 0 1 1 0 0 1 1
+%e A399521   0 1 1 2 0 1 1 2
+%e A399521   0 0 0 0 1 1 2 1
+%e A399521   0 1 0 1 1 2 2 2
+%e A399521   0 0 1 1 2 2 3 2
+%e A399521   0 1 1 2 1 2 2 3
+%e A399521 Rows 0, 1, 2 and 3 repeat the blocks (0), (0,1), (0,0,1,1) and (0,1,1,2), respectively, so a(0..3) = 1,2,4,4.
+%o A399521 (Python)
+%o A399521 from math import lcm
+%o A399521 def periods(N):  # P(0..N) = least eventual periods, U(0..N) = least preperiods of the rows x -> T(x,y)
+%o A399521     R, P, U, Q, S = [], [], [], 1, 0  # stored rows; rows < y are Q-periodic from column S
+%o A399521     def grow(y, L):  # row y on [0,L) by the definition, rows < y extended by periodicity
+%o A399521         r = R[y]
+%o A399521         for x in range(len(r), L):
+%o A399521             for z in range(y):
+%o A399521                 while len(R[z]) <= x: R[z].append(R[z][-P[z]])
+%o A399521             s = {r[x-d] for d in range(1, min(x, y)+1) if r[x-d] == R[y-d][x] == R[y-d][x-d]}
+%o A399521             r.append(min(set(range(len(s)+1)) - s))
+%o A399521     for y in range(N+1):
+%o A399521         R.append([]); r = R[y]; x = S+y; M = 0
+%o A399521         while not M:  # least M = j*Q with row y equal on [u,u+y) and [u+M,u+M+y) for some u >= S
+%o A399521             x += 1; grow(y, x)
+%o A399521             M = next((m for m in range(Q, x-y-S+1, Q) if r[x-y-m:x-m] == r[x-y:x]), 0)
+%o A399521         u = x-y-M; grow(y, u+2*M)  # so row y is M-periodic from u
+%o A399521         p = min(q for q in range(1, M+1) if M % q == 0 and r[u+q:u+q+M] == r[u:u+M])
+%o A399521         P.append(p); U.append(max([i+1 for i in range(u) if r[i] != r[i+p]], default=0))
+%o A399521         Q, S = lcm(Q, p), max(S, U[y])
+%o A399521     return P, U, R
+%o A399521 print(periods(75)[0])
+%Y A399521 Cf. A401735, A401738, A401736, A401737, A401739.
+%Y A399521 Cf. A004198, A006997, A046875, A047999, A062383, A268229, A296613.
+%K A399521 nonn,hard
+%O A399521 0,2
+%A A399521 _Alper Ferudun_, Nov 01 2026
+
+%I A401737 #4 Nov 10 2026 13:49:48
+%S A401737 0,1,3,6,12,22,28,47,102,118,239,455,742,983,1263,1779,2398,2866,3501,
+%T A401737 4088,5335,6010,7071,9035,10183,11609,13204,15026,17919,19409,22102,
+%U A401737 24297,27410,30279
+%N A401737 Least k such that A401736(k) = n.
+%C A401737 Also the positions of successive records of A401736. Each new record exceeds the preceding record by 1, since every smaller color has an earlier diagonal witness. Thus a(n) is strictly increasing on its domain.
+%C A401737 Conjecture: a(n) exists for every n. By the preceding no-skips property, this is equivalent to the conjecture that A401736 is unbounded.
+%C A401737 Conjecture: a(n) is also the least m such that color n occurs in the square [0,m]^2 of A401735, and (a(n),a(n)) is the only cell of color n in [0,a(n)]^2. This follows from the conjecture in A401735 and holds for n <= 33 (for n >= 28 by one computation only).
+%C A401737 All terms come from the diagonal through n = 32769, computed by two separate programs. If a(34) exists, then a(34) > 32769.
+%e A401737 a(3) = 6 because A401736(0)..A401736(6) = 0,1,1,2,1,2,3.
+%o A401737 (Python)
+%o A401737 def A(N):  # [A401736(0), ..., A401736(N-1)], A401736(n) = T(n,n)
+%o A401737     T = [[0]*N for _ in range(N)]  # T[y][x] = T(x,y), filled row by row
+%o A401737     for y in range(N):
+%o A401737         for x in range(N):
+%o A401737             s = {T[y][x-d] for d in range(1, min(x, y)+1) if T[y][x-d] == T[y-d][x] == T[y-d][x-d]}
+%o A401737             T[y][x] = min(set(range(len(s)+1)) - s)
+%o A401737     return [T[n][n] for n in range(N)]
+%o A401737 d = A(130); print([d.index(c) for c in range(max(d)+1)])
+%o A401737 (Python)
+%o A401737 def A(N):  # [A401736(0), ..., A401736(N-1)], A401736(n) = T(n,n)
+%o A401737     # Masks hold colors c >= 1 only; color-0 slots stay empty.
+%o A401737     R = [[0] for _ in range(N)]  # Bit N-1-j in R[i][c] means T(i,j)=c.
+%o A401737     S = [[0] for _ in range(2*N-1)]  # Bit j in S[s][c] means T(s-j,j)=c.
+%o A401737     a = [0]*N
+%o A401737     for x in range(1, N):
+%o A401737         r, bx, rx = R[x], 1 << x, 1 << (N-1-x)
+%o A401737         # T(x,y)=0 iff x & y == 0; see the proof in A401735.
+%o A401737         zero, bit = 1, 1
+%o A401737         while bit <= x:
+%o A401737             if not x & bit:
+%o A401737                 zero |= zero << bit
+%o A401737             bit <<= 1
+%o A401737         left = ((1 << (x+1))-1) ^ zero
+%o A401737         c = 1
+%o A401737         # Process colors in order, leftmost admissible cell first.
+%o A401737         # All smaller colors are excluded at cells left: hence mex.
+%o A401737         while left:
+%o A401737             if c == len(r):
+%o A401737                 for v in R+S:
+%o A401737                     v.append(0)
+%o A401737             available = left
+%o A401737             while available:
+%o A401737                 bit = available & -available
+%o A401737                 y = bit.bit_length()-1
+%o A401737                 left ^= bit
+%o A401737                 r[c] |= 1 << (N-1-y)
+%o A401737                 # Symmetry: T(y,x)=T(x,y); transpose the recurrence.
+%o A401737                 R[y][c] |= rx
+%o A401737                 s = S[x+y]
+%o A401737                 s[c] |= bit | bx
+%o A401737                 e = N-1-x-y
+%o A401737                 q = R[y][c]
+%o A401737                 # Remove this cell and later cells making a square of color c.
+%o A401737                 available &= ~(s[c] & (q >> e if e >= 0 else q << -e))
+%o A401737                 if y == x:
+%o A401737                     a[x] = c
+%o A401737             c += 1
+%o A401737     return a
+%o A401737 # Prints a(0), ..., a(15), the first 16 DATA terms.
+%o A401737 d = A(2000); print([d.index(c) for c in range(max(d)+1)])
+%Y A401737 Cf. A401735 (array), A401736 (diagonal).
+%K A401737 nonn,hard,more
+%O A401737 0,3
+%A A401737 _Alper Ferudun_, Nov 03 2026
+
+%I A401738 #10 Nov 10 2026 14:05:37
+%S A401738 0,0,0,0,0,0,0,0,0,0,0,0,16,0,0,14,0,0,0,0,96,95,0,82,60,96,90,109,
+%T A401738 108,94,91,31,61,0,63,60,64,63,128,127,118,123,128,113,142,189,237,
+%U A401738 240,119,184,190,456,446,446,430,658,794,638,985,829,828,1087,1167,1180,621,1100,1019,1440,3410
+%N A401738 Least preperiod of row n of A401735.
+%C A401738 Row n is x -> T(x,n), where T is the array A401735. If P(n) = A399521(n) is its least eventual period, a(n) is the least u >= 0 such that T(x+P(n),n) = T(x,n) for every x >= u. Thus a(n) counts entries before the periodic tail, with columns indexed from 0.
+%C A401738 Every row is eventually periodic, so a(n) is well defined. The certification lemma in A399521 certifies a periodic tail; the last mismatch between columns x and x+P(n) determines the least preperiod exactly.
+%C A401738 Every term n <= 211 was certified by a program using the lemma in A399521. A second, independently written program recomputed rows 0..203 and verified each certificate, including the exact preperiod. Terms 204..211 rest on the first program only.
+%C A401738 Among 0 <= n <= 211, row n is purely periodic (a(n) = 0) exactly for n = 0..11, 13, 14, 16..19, 22 and 33.
+%H A401738 Alper Ferudun, <a href="/A401738/b401738.txt">Table of n, a(n) for n = 0..211</a>
+%e A401738 Rows 0..11 are purely periodic, so a(0..11) = 0.
+%e A401738 Row 12 begins 0,0,0,0,1,1,2,1,2,2,1,3,4,3,3,2 (x = 0..15) and then repeats 0,0,0,0,1,1,3,1,2,2,1,3,4,2,2,3 with period A399521(12) = 16. The last x with T(x,12) != T(x+16,12) is x = 15 (T(15,12) = 2, T(31,12) = 3), so a(12) = 16.
+%o A401738 (Python)
+%o A401738 from math import lcm
+%o A401738 def periods(N):  # P(0..N) = least eventual periods, U(0..N) = least preperiods of the rows x -> T(x,y)
+%o A401738     R, P, U, Q, S = [], [], [], 1, 0  # stored rows; rows < y are Q-periodic from column S
+%o A401738     def grow(y, L):  # row y on [0,L) by the definition, rows < y extended by periodicity
+%o A401738         r = R[y]
+%o A401738         for x in range(len(r), L):
+%o A401738             for z in range(y):
+%o A401738                 while len(R[z]) <= x: R[z].append(R[z][-P[z]])
+%o A401738             s = {r[x-d] for d in range(1, min(x, y)+1) if r[x-d] == R[y-d][x] == R[y-d][x-d]}
+%o A401738             r.append(min(set(range(len(s)+1)) - s))
+%o A401738     for y in range(N+1):
+%o A401738         R.append([]); r = R[y]; x = S+y; M = 0
+%o A401738         while not M:  # least M = j*Q with row y equal on [u,u+y) and [u+M,u+M+y) for some u >= S
+%o A401738             x += 1; grow(y, x)
+%o A401738             M = next((m for m in range(Q, x-y-S+1, Q) if r[x-y-m:x-m] == r[x-y:x]), 0)
+%o A401738         u = x-y-M; grow(y, u+2*M)  # so row y is M-periodic from u
+%o A401738         p = min(q for q in range(1, M+1) if M % q == 0 and r[u+q:u+q+M] == r[u:u+M])
+%o A401738         P.append(p); U.append(max([i+1 for i in range(u) if r[i] != r[i+p]], default=0))
+%o A401738         Q, S = lcm(Q, p), max(S, U[y])
+%o A401738     return P, U, R
+%o A401738 print(periods(74)[1])
+%Y A401738 Cf. A401735, A399521, A401736, A401737, A401739.
+%Y A401738 Cf. A046874.
+%K A401738 nonn,hard
+%O A401738 0,13
+%A A401738 _Alper Ferudun_, Nov 03 2026
+
+%I A401739 #12 Nov 15 2026 22:18:46
+%S A401739 1,2,4,4,8,8,8,8,16,16,16,16,16,16,16,16,32,32,32,32,32,32,32,32,32,
+%T A401739 32,32,32,32,32,32,32,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,
+%U A401739 64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,128,128,128,128,128,128,128,128,128,128,128,128,128,128,256
+%N A401739 Least eventual period of the positions of the 1's in row n of A401735.
+%C A401739 T(x,y), x,y >= 0, denotes the array A401735: T(x,y) is the least nonnegative integer absent from {T(x-d,y): 1 <= d <= min(x,y), T(x-d,y) = T(x,y-d) = T(x-d,y-d)}. Let B(x,y) = 1 if T(x,y) = 1 and B(x,y) = 0 otherwise; a(n) is the least eventual period of x -> B(x,n).
+%C A401739 Every row of T is eventually periodic, so x -> B(x,n) is eventually periodic and a(n) divides A399521(n).
+%C A401739 All terms n <= 177 are certified: periodicity by the binary certification lemma below, applied to the recurrence for B in the formula section, and least periods by divisor tests with mismatch witnesses.
+%C A401739 Binary certification lemma: if 2^bitlength(n) divides M, rows 0,...,n-1 of B are M-periodic from u, and B(x+M,n) = B(x,n) for u <= x < u+n, then row n of B is M-periodic from u. Here bitlength(0) = 0.
+%C A401739 Proof of the lemma, by induction on x >= u+n: in the formula for B(x+M,n), the factor [((x+M) AND n) > 0] equals [(x AND n) > 0], since 2^bitlength(n) divides M and n < 2^bitlength(n); the factors from rows below n agree by their M-periodicity, and the factors B(x+M-d,n) agree by induction.
+%C A401739 For n <= 177, a(n) = A062383(n) exactly when n is in 0..77, 79..80, 82..84, or n = 87; A062383(n) divides a(n) throughout this range.
+%C A401739 For n <= 177, a(n) = A399521(n) exactly when n is in 0..48, n = 64, or n is in 110..177.
+%C A401739 For 0 <= n <= 176, a(n) divides a(n+1) except at n = 78, 81, 86, where a(n) = 256 and a(n+1) = 128.
+%C A401739 The first factors 5, 3, and 5^2 occur at n = 94, 108, and 131, respectively.
+%H A401739 Alper Ferudun, <a href="/A401739/b401739.txt">Table of n, a(n) for n = 0..177</a>
+%F A401739 B(x,y) = [(x AND y) > 0] * Product_{d=1..min(x,y)} (1 - B(x-d,y)*B(x,y-d)*B(x-d,y-d)), where AND is bitwise AND and [] is the Iverson bracket. This follows from the zero set in A401735: T(x,y) = 0 if and only if x AND y = 0.
+%e A401739 B(x,0) is identically 0, hence a(0) = 1. Row 1 is 0,1,0,1,..., hence a(1) = 2.
+%e A401739 a(49) = 64 whereas A399521(49) = 128; a(78) = 256 and a(79) = 128.
+%o A401739 (Python)
+%o A401739 from math import lcm
+%o A401739 def binary_periods(N):  # [a(0), ..., a(N)]
+%o A401739     R, P, Q, S = [bytearray([0])], [1], 1, 0
+%o A401739     for y in range(1, N + 1):
+%o A401739         # Lower binary rows are Q-periodic from S; include the AND phase.
+%o A401739         Q = lcm(Q, 1 << y.bit_length())
+%o A401739         r = bytearray()
+%o A401739         R.append(r)
+%o A401739         seen, L = {}, S + y
+%o A401739         while True:
+%o A401739             for row, p in zip(R[:-1], P):
+%o A401739                 if len(row) < L:
+%o A401739                     q, t = divmod(L - len(row), p)
+%o A401739                     w = row[-p:]
+%o A401739                     row.extend(w * q + w[:t])
+%o A401739             # Self-contained %F recurrence for B(x,y) = [T(x,y) = 1].
+%o A401739             # T(x,y) = 0 iff x AND y = 0 (proved in A401735).
+%o A401739             for x in range(len(r), L):
+%o A401739                 b = int(bool(x & y))
+%o A401739                 if b:
+%o A401739                     for d in range(1, min(x, y) + 1):
+%o A401739                         row = R[y - d]
+%o A401739                         if r[x - d] and row[x] and row[x - d]:
+%o A401739                             b = 0
+%o A401739                             break
+%o A401739                 r.append(b)
+%o A401739             # Length-y windows start at S+j*Q, with 2^bitlength(y) | Q.
+%o A401739             state = bytes(r[-y:])
+%o A401739             if state in seen:
+%o A401739                 # Equal windows certify M-periodicity from u.
+%o A401739                 u, M = seen[state], L - y - seen[state]
+%o A401739                 break
+%o A401739             seen[state] = L - y
+%o A401739             L += Q
+%o A401739         w = bytes(r[u:u + M])
+%o A401739         p = (w + w).find(w, 1)  # Least period of the certified tail.
+%o A401739         v = next((x + 1 for x in range(u - 1, -1, -1)
+%o A401739                   if r[x] != r[x + p]), 0)  # Least preperiod.
+%o A401739         P.append(p)
+%o A401739         Q, S = lcm(Q, p), max(S, v)
+%o A401739     return P
+%o A401739 print(binary_periods(82))
+%Y A401739 Cf. A062383, A399521, A401735, A401736, A401737, A401738.
+%K A401739 nonn,hard
+%O A401739 0,2
+%A A401739 _Alper Ferudun_, Nov 03 2026
+
+%I A402229 #13 Nov 24 2026 19:36:21
+%S A402229 9,88,877,8766,87655,876544,8765433,87654322,876543211,8765432100,
+%T A402229 87654320010,876543200001,8765432000000,87654311200000,
+%U A402229 876543111120001,8765431111120000,87654311111112010,876543111111112001,8765431111111112000,87654311111111111210,876543111111111111201
+%N A402229 a(n) is the largest n-digit number from which no earlier term can be obtained by deleting digits.
+%C A402229 Deleting digits means removing some digits, adjacent or not; the remaining digits keep their order. For example, 877 can be obtained from 8767 by deleting the 6, but 88 cannot. In this entry, "x contains y" means that y can be obtained from x by deleting digits (or symbols, for strings), possibly none, so that every string contains itself. Thus a(n) is the largest n-digit number that contains none of a(1), ..., a(n-1), and the sequence stops at the first n for which every n-digit number contains an earlier term, so that a(n-1) is its last term.
+%C A402229 The sequence is finite: by Higman's lemma (1952), every infinite sequence of strings over a finite set of symbols has a term that is contained in a later term, and the rule forbids this (the notes file also gives a direct proof). To say how long it is, let H_1(t) = 2^t and, for r >= 2, let H_r(t) be the result of applying H_(r-1) t times, starting from 1. So H_2(t) is a tower of t 2's, H_2(4) = 2^(2^(2^2)) = 65536 and H_3(4) = H_2(65536); in Knuth's up-arrow notation, H_r(t) is 2 followed by r arrows and t. The number N of terms satisfies H_7(10^127265) < N < H_8(12) (proved in the notes file; see the Formula section).
+%C A402229 The same rule applies to strings over the b symbols 0, 1, ..., b-1, which may begin with 0: for k = 1, 2, 3, ..., the k-th string w_b(k) is the largest string of length k, in dictionary (lexicographic) order, that contains no earlier one, as long as there is such a string. Let L(b) be the number of strings obtained; for b <= 9, it is also the number of terms that begin with the first 10-b digits of 876543210 (see the Formula section). Here L(1) = 1, L(2) = 2 and L(3) = 6 (see the Example section), and L(4) = 5573661952...3106868300 has 127266 digits (computed; see the Links section).
+%C A402229 L(b) grows very fast. Let M_b be the number of strings over 0, 1, ..., b-1, the empty string included, that contain none of w_b(1), ..., w_b(L(b)). Already L(5) > H_2(X) (proved), a tower of X 2's, where X = L(4) + M_4 + 1 has 254532 digits (computed); this is the case b = 5 of the bound with M_(b-1) in the Formula section. In general, L(b) eventually exceeds every primitive recursive function of b (proved), that is, every function built from 0, x+1 and the functions that return one of their arguments by composition and by recursion, in which f(0, y) = g(y) and f(x+1, y) = h(x, y, f(x, y)) for functions g and h already built. The Formula section compares L(b) with Ackermann's function.
+%C A402229 Primitive recursive arithmetic is the formal system with the primitive recursive functions and induction only for statements without quantifiers. The single statement "for every b, the rule on b symbols stops" is true but cannot be proved in this system: a proof would carry over to a stronger system, where a theorem of Parsons (1970; see Buss) would give a primitive recursive f with f(b) > L(b) for every b, which is impossible. For each fixed b, including the decimal case, finiteness can be proved even in Robinson arithmetic, a very weak system, because the run of the rule is a finite computation, though for b >= 4 far too long to be carried out. Both statements are proved in the notes file.
+%C A402229 The rule always takes the largest available string (a greedy rule), but this does not always give the longest list. Among all lists of strings over b symbols in which the i-th string has length i and no string contains an earlier one, the rule gives a longest one for b = 2 and b = 3 but not for b = 4, where another list has more than 2*10^180224 strings, and hence more than L(4) (proved in the notes file). By contrast, in an analogous problem for monomials (products of powers of variables) of prescribed consecutive degrees, where divisibility replaces containment, a greedy choice does give a longest sequence (Moreno Socías, 1991; see León Sánchez and Ovchinnikov, 2016, Proposition 2.3).
+%C A402229 Long lists of strings in which no string contains an earlier one are classical: Friedman (2001) studied the longest ones when the i-th string has at most i+c symbols (c fixed), and Schmitz and Schnoebelen (2011) bounded their lengths when the length of the i-th string is limited by a given function of i. In A071062, the 26 minimal primes of Shallit, the same containment is applied to primes rather than to earlier terms: every prime contains one of them. A093382 and A094091 concern a related problem of Friedman on overlapping blocks of one binary string. The present rule was not found in the literature consulted. See the notes file in the Links section for proofs, sources and further data.
+%H A402229 Alper Ferudun, <a href="/A402229/b402229.txt">Table of n, a(n) for n = 1..500</a>
+%H A402229 Samuel R. Buss, <a href="https://mathweb.ucsd.edu/~sbuss/ResearchWeb/handbookII/ChapterII.pdf">First-Order Proof Theory of Arithmetic</a>, in Samuel R. Buss (editor), Handbook of Proof Theory, Studies in Logic and the Foundations of Mathematics 137, Elsevier, 1998, 79-147; see Theorem 3.1.1, p. 123.
+%H A402229 Alper Ferudun, <a href="/A402229/a402229_3.txt">Notes, proofs and sources</a>.
+%H A402229 Alper Ferudun, <a href="/A402229/a402229_1.txt">Rust program</a>.
+%H A402229 Alper Ferudun, <a href="/A402229/a402229_2.txt">The number of terms that begin with 876543 (127266 digits)</a>.
+%H A402229 Harvey M. Friedman, <a href="https://bpb-us-w2.wpmucdn.com/u.osu.edu/dist/1/1952/files/2014/01/LongFinSeq98-2f0wmq3.pdf">Long finite sequences</a>, J. Combin. Theory Ser. A 95 (2001), 102-144; author preprint, 1998.
+%H A402229 Graham Higman, <a href="https://doi.org/10.1112/plms/s3-2.1.326">Ordering by divisibility in abstract algebras</a>, Proc. London Math. Soc. (3) 2 (1952), 326-336.
+%H A402229 Omar León Sánchez and Alexey Ovchinnikov, <a href="https://doi.org/10.1016/j.jalgebra.2015.10.009">On bounds for the effective differential Nullstellensatz</a>, J. Algebra 449 (2016), 1-21; arXiv:1508.07508 [math.AC], 2015.
+%H A402229 Guillermo Moreno Socías, <a href="https://doi.org/10.1007/3-540-54522-0_116">An Ackermannian polynomial ideal</a>, in Applied Algebra, Algebraic Algorithms and Error-Correcting Codes (AAECC-9), Lecture Notes in Comput. Sci. 539, Springer, 1991, 269-280.
+%H A402229 Guillermo Moreno Socías, <a href="https://doi.org/10.7146/math.scand.a-12421">Length of Polynomial Ascending Chains and Primitive Recursiveness</a>, Math. Scand. 71 (1992), 181-205.
+%H A402229 Charles Parsons, <a href="https://doi.org/10.1016/S0049-237X(08)70771-7">On a number-theoretic choice schema and its relation to induction</a>, in A. Kino, J. Myhill and R. E. Vesley (editors), Intuitionism and Proof Theory, North-Holland, 1970, 459-473.
+%H A402229 Sylvain Schmitz and Philippe Schnoebelen, <a href="https://arxiv.org/abs/1103.4399v2">Multiply-Recursive Upper Bounds with Higman's Lemma</a>, arXiv:1103.4399 [cs.LO], 2011; extended version of the paper in ICALP 2011, Lecture Notes in Comput. Sci. 6756, 441-452.
+%H A402229 Jeffrey Shallit, <a href="https://cs.uwaterloo.ca/~shallit/Papers/minimal5.pdf">Minimal primes</a>, J. Recreational Math. 30 (1999-2000), 113-117; author copy, 2001.
+%F A402229 Notation as in the Comments section; P_j is the first j digits of 876543210 (1 <= j <= 9). All statements of this section are proved in the notes file.
+%F A402229 For b >= 2, w_b(1) is the single symbol b-1, and w_b(k+1) is the symbol b-2 followed by w_(b-1)(k) for 1 <= k <= L(b-1); hence L(b) > L(b-1). This gives the first L(b-1)+1 strings; the others (for b = 3: 0010, 00001, 000000) are given by an exact recursion in the notes file.
+%F A402229 a(n) is P_j followed by w_(10-j)(n-j) for j+1 <= n <= j+L(10-j), and no other term begins with P_j; the last of these terms is P_j followed by L(10-j) zeros. For j <= 8, the range for j+1 lies inside the range for j, and on it the two descriptions agree by the formula for w_b(k+1) with b = 10-j. Every term after a(L(9)+1) begins with one of the digits 1, ..., 7.
+%F A402229 a(n) is the string w_10(n), read as a number, and w_10(N+1) begins with 0; hence N < L(10).
+%F A402229 a(N) = 10^(N-1).
+%F A402229 For b >= 4, L(b) > H_(b-3)(L(b-1) + M_(b-1) + 1) > H_(b-3)(2*L(b-1)). For example, M_3 = 12 (the twelve strings in the Example section), so L(4) > H_1(19) = 2^19.
+%F A402229 N > H_7(L(9) + M_9 + 1), because the proof of the bound with M_(b-1), for b = 10, counts only strings that come before w_10(N+1). As L(9) > L(5) > H_2(6) = 2^(2^65536) > 10^127265, this gives the lower bound for N in the Comments section.
+%F A402229 L(4) < H_2(16), and L(b) < H_(b-2)(12) for b >= 5.
+%F A402229 H_(b-3)(b-3) < L(b) for b >= 4, and L(b) < H_(b-2)(b-2) for b >= 14; so for b >= 14, L(b) lies between consecutive values of r -> H_r(r), a version of Ackermann's function. The upper inequality is false for b = 4, 5 and 6; whether it holds for 7 <= b <= 13 is not decided by the bounds given here.
+%e A402229 a(1) = 9, the largest 1-digit number. a(2) = 88: each of 99, 98, ..., 89 contains 9, and 88 does not.
+%e A402229 a(3) = 877: a 3-digit number greater than 877 either contains 9 or is one of 878, 880, 881, ..., 888, which contain 88 (in 878, delete the 7). The number 877 contains neither 9 nor 88.
+%e A402229 a(4) = 8766: a 4-digit number greater than 8766 that contains neither 9 nor 88 is one of 8767, 8770, 8771, ..., 8777, which contain 877 (in 8767, delete the 6). The number 8766 contains none of 9, 88, 877.
+%e A402229 For strings over b = 1 symbol the rule gives the single string 0 (the string 00 contains 0), and for b = 2 it gives 1, 00 (every string of length 3 over the symbols 0, 1 contains 1 or 00). So L(1) = 1 and L(2) = 2.
+%e A402229 For b = 3 the rule gives 2, 11, 100, 0010, 00001, 000000, so L(3) = 6. After 2 and 11, a string may have no 2 and at most one 1, and 100 is the largest such string of length 3. Because of 100, a 1 may not be followed by two 0's, which leaves 0010 as the largest string of length 4; because of 0010, a 1 with two 0's before it may not have a 0 after it, which leaves 00001 at length 5; because of 00001, a 1 may not have four 0's before it, which leaves only 000000 at length 6.
+%e A402229 At length 7, a string with one 1 has at least two 0's after the 1 (so it contains 100), or one 0 after it and five before it (so it contains 0010), or six 0's before it (so it contains 00001), and 0000000 contains 000000. So the rule stops.
+%e A402229 The terms a(7), ..., a(14): the digits after the prefix 876543 are the strings w_4(1), ..., w_4(8), and for n = 8..13 the digits after the prefix 8765432 are the six strings w_3(1), ..., w_3(6), so that w_4(k+1) is 2 followed by w_3(k).
+%e A402229    n   a(n)             after 876543   after 8765432
+%e A402229    7   8765433          3
+%e A402229    8   87654322         22             2
+%e A402229    9   876543211        211            11
+%e A402229   10   8765432100       2100           100
+%e A402229   11   87654320010      20010          0010
+%e A402229   12   876543200001     200001         00001
+%e A402229   13   8765432000000    2000000        000000
+%e A402229   14   87654311200000   11200000
+%e A402229 The strings over 0, 1, 2 that contain none of 2, 11, 100, 0010, 00001, 000000 are the twelve strings 00000, 0001, 0000, 010, 001, 000, 10, 01, 00, 1, 0 and the empty string, listed longest first and, for equal lengths, in decreasing order. For n > 13, if a(n) begins with 876543, whatever follows a digit 2 after the prefix must be one of them, since otherwise a(n) would contain an earlier term.
+%e A402229 For 14 <= n <= 25, a(n) is 876543, then a run of 1's, then 2, then the (n-13)-th of the twelve strings, the run of 1's being as long as needed for n digits (proved in the notes file): a(14) = 87654311200000 (876543, then 11, then 2, then 00000), ..., a(25) = 8765431111111111111111112. Then a(26) is 876543 followed by twenty 1's.
+%o A402229 (Python)
+%o A402229 # Descending depth-first search; reject a prefix containing an earlier term.
+%o A402229 terms = []
+%o A402229 def inside(u, v):
+%o A402229     letters = iter(v)
+%o A402229     return all(c in letters for c in u)
+%o A402229 def largest(n, prefix=""):
+%o A402229     if any(inside(t, prefix) for t in terms):
+%o A402229         return None
+%o A402229     if len(prefix) == n:
+%o A402229         return prefix
+%o A402229     for d in "9876543210":
+%o A402229         if prefix or d != "0":
+%o A402229             word = largest(n, prefix + d)
+%o A402229             if word is not None:
+%o A402229                 return word
+%o A402229 for n in range(1, 31):
+%o A402229     term = largest(n)
+%o A402229     if term is None: break
+%o A402229     terms.append(term)
+%o A402229     print(term)
+%o A402229 (Rust) // See Links section.
+%Y A402229 Cf. A071062, A093382, A094091.
+%K A402229 nonn,base,fini
+%O A402229 1,1
+%A A402229 _Alper Ferudun_, Nov 15 2026
+
+%I A402125 #7 Nov 18 2026 20:50:42
+%S A402125 1,2,1,3,2,1,4,5,2,1,3,6,7,2,1,8,4,9,3,2,1,5,10,11,12,13,2,1,6,3,4,14,
+%T A402125 7,15,2,1,16,17,5,8,18,3,19,2,1,9,20,4,21,22,6,23,24,2,1,10,3,25,7,5,
+%U A402125 11,26,12,27,2,1,13,4,28,29,8,30,3,31,32,33,2,1,6,14,34,9,35,5,15,36,37,38
+%N A402125 Card read at step n if, at each step, the top card of the deck 1, 2, 3, ... is read, removed and put back below n - k of the remaining cards, where k is the last earlier step at which this card was read (k = 0 if there is none).
+%C A402125 Start with an infinite deck of cards labeled 1, 2, 3, ..., with card 1 on top. At step n = 1, 2, 3, ..., read the top card, remove it, and put it back so that exactly n - k of the remaining cards are above it, where k is the last earlier step at which this card was read (k = 0 if it was not read before). So a card goes back as deep as its age n - k, the number of steps since it was last read. a(n) is the label of the card read at step n. The first eight steps are worked out in the Example section.
+%C A402125 Every card is read infinitely often, but the gaps between its readings keep growing, and for each fixed card the proportion of steps at which it is read tends to 0: card 1 is read exactly at the steps 1, 3, 6, 10, 15, ... (the triangular numbers, A000217), card 2 exactly at the steps 2, 5, 9, 14, 20, ... (A000096), and no card is read more than (sqrt(8*t+1) - 1)/2 times in the first t steps. On the other hand, 39952473 of the first 10^8 steps show a card that was not read before.
+%C A402125 Cards are read for the first time in the order 1, 2, 3, ..., so the number of distinct cards read in the first t steps is K(t) = max(a(1), ..., a(t)) for t >= 1. The only possible limit of the proportion K(t)/t of steps that show a new card is the constant lambda = 0.39952466709679946... (A268107), which is defined as follows. For real x >= 0 let H_0 = 0, H_1 = x and H_(r+1) = H_r*(1 + H_r - H_(r-1)) for r >= 1. If x < lambda, the numbers H_r converge to a limit less than 1; if x = lambda, they converge to 1; if x > lambda, they tend to infinity. It is proved that liminf K(t)/t <= lambda <= limsup K(t)/t as t -> oo, so if K(t)/t converges, its limit is lambda. Conjecture: K(t)/t converges.
+%C A402125 A consequence of the rule: when a card is put back, all cards with smaller labels are above it. Hence, for each r >= 1, the cards are read for the r-th time in the order 1, 2, 3, ... of their labels. In the graph of the sequence the first readings, the second readings, the third readings, ... form a fan of bands that look like lines through the origin (see the plot in the Links section). If K(t)/t converges, then for each r >= 1 the ratio a(n)/n tends to b_r along the steps n at which a card is read for the r-th time, where b_r = H_r - H_(r-1) at x = lambda, that is, b_1 = lambda and b_(r+1) = b_r*(b_1 + ... + b_r); the numbers b_r add up to 1.
+%C A402125 Other rules for putting the top card back give known sequences: below as many cards as its label, which gives the ruler function 1, 2, 1, 3, 1, 2, 1, 4, ... (A001511; see Darnell and Dribus), or below as many cards as the number of earlier readings of this card (A355080). In the flashcard games of Novikoff, Kleinberg and Strogatz and of Lewis and Li the depth also depends on the number of readings. Here the depth is the time since the previous reading.
+%C A402125 For each m >= 0, the coefficient of x^m in H_r becomes constant as r grows; these constants are A045761(m), and the values of H_r at x = 1 are A001696(r). See the notes file in the Links section for proofs, sources and further data.
+%H A402125 Alper Ferudun, <a href="/A402125/b402125.txt">Table of n, a(n) for n = 1..10000</a>
+%H A402125 Jesiah Darnell and Benjamin F. Dribus, <a href="https://cs.uwaterloo.ca/journals/JIS/VOL28/Dribus/dribus4.html">Throwback sequences of positive integers</a>, J. Integer Seq. 28 (2025), Article 25.5.1.
+%H A402125 Alper Ferudun, <a href="/A402125/a402125.txt">Notes, proofs and sources</a>.
+%H A402125 Alper Ferudun, <a href="/A402125/a402125.png">Plot of a(n) for n = 1..30000</a>.
+%H A402125 Alper Ferudun, <a href="/A402125/a402125_1.txt">Rust program</a>.
+%H A402125 Joel Brewster Lewis and Nan Li, <a href="https://arxiv.org/abs/1210.2419">Flashcard games</a>, arXiv:1210.2419 [math.CO], 2012-2013; published as Combinatorial aspects of flashcard games, Ann. Comb. 18 (2014), 459-472.
+%H A402125 Timothy P. Novikoff, Jon M. Kleinberg and Steven H. Strogatz, <a href="https://doi.org/10.1073/pnas.1109863109">Education of a model student</a>, Proc. Natl. Acad. Sci. USA 109 (2012), 1868-1873.
+%F A402125 a(n) = 1 if and only if n = r*(r+1)/2 for some r >= 1; a(n) = 2 if and only if n = r*(r+3)/2 for some r >= 1.
+%F A402125 For j >= 1 and t >= 0, the number of m <= t with a(m) = j is at most floor((sqrt(8*t+1) - 1)/2), with equality for j = 1.
+%F A402125 Let t_r(j) be the step at which card j is read for the r-th time (for example, t_1(1) = 1, t_2(1) = 3, t_3(1) = 6), and let S_r(t) be the number of steps m <= t at which the card read is being read for one of its first r times. Then S_r(t_(r+1)(j)) = t_r(j) + r for all r, j >= 1. For r = 1 this says: when card j is read for the second time, exactly t_1(j) + 1 distinct cards have been read.
+%F A402125 liminf_{t->oo} K(t)/t <= lambda <= limsup_{t->oo} K(t)/t.
+%F A402125 If K(t)/t converges, then lim_{j->oo} j/t_r(j) = b_r for every r >= 1, and Sum_{r>=1} b_r = 1.
+%F A402125 For every fixed j >= 1, (number of m <= t with a(m) = j)/sqrt(2*t) tends to a positive rational number c_j as t -> oo; c_1 = c_2 = c_3 = 1 and c_4 = c_5 = c_6 = 1/2.
+%e A402125 The deck after each of the first eight steps (the leftmost card is the top; k is the last earlier step at which the card was read, and g = n - k is the number of cards below which it is put back):
+%e A402125   n  card  k  g  deck after step n
+%e A402125   1    1   0  1  2,1,3,4,5,6,7,8,9,10,...
+%e A402125   2    2   0  2  1,3,2,4,5,6,7,8,9,10,...
+%e A402125   3    1   1  2  3,2,1,4,5,6,7,8,9,10,...
+%e A402125   4    3   0  4  2,1,4,5,3,6,7,8,9,10,...
+%e A402125   5    2   2  3  1,4,5,2,3,6,7,8,9,10,...
+%e A402125   6    1   3  3  4,5,2,1,3,6,7,8,9,10,...
+%e A402125   7    4   0  7  5,2,1,3,6,7,8,4,9,10,...
+%e A402125   8    5   0  8  2,1,3,6,7,8,4,9,5,10,...
+%e A402125 At step 5 the top card is 2. It was last read at step 2, so g = 5 - 2 = 3: removing it leaves 1,4,5,3,6,..., and putting it back below the first three of these cards gives 1,4,5,2,3,6,... . So a(1..8) = 1, 2, 1, 3, 2, 1, 4, 5.
+%o A402125 (Python)
+%o A402125 # A402125: reinsert the top card after its elapsed age in remaining cards.
+%o A402125 import sys
+%o A402125 n = int(sys.argv[1]) if len(sys.argv) > 1 else 10000
+%o A402125 deck = list(range(1, n + 2))
+%o A402125 last = [0] * (n + 2)
+%o A402125 for t in range(1, n + 1):
+%o A402125     x = deck.pop(0)
+%o A402125     deck.insert(t - last[x], x)
+%o A402125     last[x] = t
+%o A402125     print(x)
+%o A402125 (Rust) // See Links section.
+%Y A402125 Cf. A000096, A000217, A001511, A001696, A045761, A268107, A355080.
+%K A402125 nonn,easy
+%O A402125 1,2
+%A A402125 _Alper Ferudun_, Nov 13 2026
+
+%I A401756 #26 Nov 09 2026 23:36:32
+%S A401756 6,3742,3742,42,50,62,74,86,98,3742,3742,3742,142,154,166,178,190,198,
+%T A401756 210,222,234,246,2757494,2757494,2757494,290,302,314,326,338,10362,
+%U A401756 10362,10362,382,394,2757494,2757494,430,438,450,462,474,486,2757494,2757494,2757494,530,542,554,566,578,586
+%N A401756 Least period of the outer billiards orbit of (2n-1,1) relative to the Penrose kite with vertices (-1,0), (0,-1), (sqrt(5)-2,0), (0,1).
+%C A401756 Let K be the kite in the name. For a point p outside K that is not on a line through an edge of K, let v be the vertex of K such that K lies to the right of the directed line from p to v, i.e., det(p-v,w-v) > 0 for each of the other three vertices w, where det((x1,y1),(x2,y2)) = x1*y2-x2*y1. The outer billiards map is T(p) = 2*v-p, and a(n) is the least m >= 1 such that T^m(2n-1,1) = (2n-1,1). The opposite orientation gives the inverse map, so a(n) does not depend on the orientation.
+%C A401756 Following Schwartz, K is called the Penrose kite: it is affinely equivalent to the kite of the Penrose kite-and-dart tiling. Schwartz (2007) proved that outer billiards relative to K has unbounded orbits; this answered the question, going back to B. H. Neumann and J. Moser, of whether outer billiards relative to some convex planar shape can have an unbounded orbit.
+%C A401756 For every n the orbit of (2n-1,1) is periodic, so a(n) is well defined. Indeed, the orbit stays in (1+2*Z[sqrt(5)]) X (1+2*Z), a set that contains no point on a line through an edge of K. By Schwartz's results, such an orbit is either periodic or unbounded, and an unbounded one would meet [0,2] X {-1}, but only in points of a certain Cantor set (Comet Theorem). This Cantor set has no point with first coordinate in 1+2*Z[sqrt(5)], so the orbit is periodic; see the Proof link.
+%C A401756 All terms are even. Indeed, T^m(p) = (-1)^m*p + 2*(v_m - v_(m-1) + ... +- v_1), where v_i is the vertex used in the i-th step. If T^m(p) = p with m odd, this gives p = v_1 - v_2 + v_3 - ... + v_m. For p = (2n-1,1), reducing first coordinates modulo 2*Z[sqrt(5)] and second coordinates modulo 2 shows that (-1,0) occurs an odd number of times, (sqrt(5)-2,0) an even number of times, and (0,-1) and (0,1) an odd number of times in total, so m is even, a contradiction.
+%C A401756 a(n) == 2 (mod 4).
+%C A401756 The reflection (x,y) -> (x,-y) maps K onto itself and conjugates T to its inverse, so it maps each orbit onto an orbit with the same period. Thus a(i) = a(j) whenever (2i-1,1) and (2j-1,1) lie on the same orbit or on mirror-image orbits; such repeated values form the horizontal dashes in the plot.
+%C A401756 For every n either (6*sqrt(5)-2)*n - 8 < a(n) < (6*sqrt(5)-2)*n - 3 or a(n) > 311*n, and the first case occurs for a set of n of density (5-sqrt(5))/4 = 0.6909830...; these terms form the lowest curve in the plot.
+%C A401756 The records occur exactly at n = (Fibonacci(6*k-1)+3)/4, k >= 0, with Fibonacci(-1) = 1 (A401810), and the record values are A401809; for each such n, the orbit of (2n-1,1) contains exactly A107839(k) points (2j-1,1) with j >= 1. This, the congruence a(n) == 2 (mod 4), and the two period regimes with their density were proved with computer assistance, using Schwartz's compactification and renormalization of outer billiards on the Penrose kite (2011); see the Ferudun links. - _Alper Ferudun_, Nov 08 2026
+%H A401756 Alper Ferudun, <a href="/A401756/b401756.txt">Table of n, a(n) for n = 1..10000</a>
+%H A401756 Alper Ferudun, <a href="/A401756/a401756.png">Plot of log_10(a(n)) for n = 1..100000</a>.
+%H A401756 Alper Ferudun, <a href="/A401756/a401756.txt">Proof of periodicity and description of the algorithm</a>.
+%H A401756 Alper Ferudun, <a href="/A401756/a401756_3.txt">Rust program</a>.
+%H A401756 Alper Ferudun, <a href="/A401756/a401756_4.txt">Proof of the record law, the period regimes and the congruence mod 4 (computer-assisted)</a>.
+%H A401756 Alper Ferudun, <a href="/A401756/a401756_5.txt">Rust certificate programs for the proof</a>.
+%H A401756 Richard Evan Schwartz, <a href="https://doi.org/10.3934/jmd.2007.1.371">Unbounded orbits for outer billiards I</a>, J. Mod. Dyn. 1 (2007), no. 3, 371-424; <a href="https://arxiv.org/abs/math/0702073">arXiv:math/0702073</a> [math.DS], 2007.
+%H A401756 Richard Evan Schwartz, <a href="https://doi.org/10.1515/9781400831975">Outer Billiards on Kites</a>, Ann. Math. Studies 171, Princeton Univ. Press, 2009 (see Theorems 1.1 and 1.6 and equation (1.10), as numbered in the book); <a href="https://arxiv.org/abs/0709.1229">arXiv:0709.1229</a> [math.DS], 2007-2008.
+%H A401756 Richard Evan Schwartz, <a href="https://doi.org/10.3934/jmd.2011.5.473">Outer billiards on the Penrose kite: Compactification and renormalization</a>, J. Mod. Dyn. 5(3) (2011), 473-581; <a href="https://arxiv.org/abs/1102.4635">arXiv:1102.4635</a> [math.DS], 2011.
+%H A401756 Wikipedia, <a href="https://en.wikipedia.org/wiki/Outer_billiards">Outer billiards</a>.
+%e A401756 For n = 1, start at p = (1,1). For v = (0,-1), det(p-v,w-v) = det((1,2),w-v) equals 3, 5-2*sqrt(5) = 0.5278..., and 2 for w = (-1,0), (sqrt(5)-2,0), and (0,1), respectively. All three are positive, so T(1,1) = 2*(0,-1)-(1,1) = (-1,-3).
+%e A401756 Continuing in this way, the orbit is (1,1) -> (-1,-3) -> (-1,3) -> (1,-1) -> (-1,-1) -> (-1,1) -> (1,1), with reflections through (0,-1), (-1,0), (0,1), (0,-1), (-1,0), (0,1) in turn. The first return takes 6 steps, so a(1) = 6.
+%e A401756 The orbit of (3,1) also contains (5,1), (19,1), (21,1), and (23,1), so a(2) = a(3) = a(10) = a(11) = a(12) = 3742. The orbit of (61,1) also contains (65,1), and the orbit of (63,1) is its mirror image, so a(31) = a(32) = a(33) = 10362, although (63,1) is not on the orbit of (61,1).
+%o A401756 (Rust) // See the Ferudun link "Rust program".
+%Y A401756 Cf. A000045, A107839, A401809 (records), A401810 (indices of records).
+%K A401756 nonn
+%O A401756 1,1
+%A A401756 _Alper Ferudun_, Nov 04 2026
+
+%I A401809 #18 Nov 09 2026 23:32:31
+%S A401809 6,3742,2757494,2066642062,1549540169190,1161836242010494,
+%T A401809 871138300267908950,653174617280994823534,489746668915690733627334,
+%U A401809 367209308765363482986958942,275331482585663243641015559990,206442003220725439232218327900750,154789057515521429247316991676102054
+%N A401809 Records of A401756.
+%C A401809 A401810 gives the indices of the records.
+%C A401809 The formulas were proved with computer assistance; see the Ferudun proof link. - _Alper Ferudun_, Nov 08 2026
+%H A401809 Alper Ferudun, <a href="/A401809/b401809.txt">Table of n, a(n) for n = 1..100</a>
+%H A401809 Alper Ferudun, <a href="/A401756/a401756_4.txt">Proof of the record law, the period regimes and the congruence mod 4 of A401756 (computer-assisted)</a>.
+%H A401809 <a href="/index/Rec#order_08">Index entries for linear recurrences with constant coefficients</a>, signature (784,-26020,281152,-1206414,2103696,-1227636,75168,-729).
+%F A401809 a(k) = (Fibonacci(6*k-4)*(5*J(k-1)+48) + 9*Fibonacci(6*k-7) - 2*9^(k-1) - 30)/15, where Fibonacci(-1) = 1, J(0) = 13, J(1) = 525, and J(m) = 42*J(m-1) - 9*J(m-2) for m >= 2.
+%F A401809 a(k) = 784*a(k-1) - 26020*a(k-2) + 281152*a(k-3) - 1206414*a(k-4) + 2103696*a(k-5) - 1227636*a(k-6) + 75168*a(k-7) - 729*a(k-8) for k >= 9.
+%F A401809 G.f.: x*(6-962*x-20114*x^2+446694*x^3-2045838*x^4+2644698*x^5-308070*x^6+4482*x^7)/((1-x)*(1-9*x)*(1-18*x+x^2)*(1-756*x+4662*x^2-6804*x^3+81*x^4)).
+%F A401809 Limit_{k->oo} a(k+1)/a(k) = (9+4*sqrt(5))*(21+12*sqrt(3)) = 749.794397945377...
+%e A401809 a(3) = 2757494 = A401756(23) is the first term of A401756 larger than a(2) = 3742.
+%t A401809 Rest@ CoefficientList[Series[x*(6 - 962*x - 20114*x^2 + 446694*x^3 - 2045838*x^4 + 2644698*x^5 - 308070*x^6 + 4482*x^7)/((1 - x)*(1 - 9*x)*(1 - 18*x + x^2)*(1 - 756*x + 4662*x^2 - 6804*x^3 + 81*x^4)), {x, 0, 13}], x] (* _Michael De Vlieger_, Nov 09 2026 *)
+%Y A401809 Cf. A401756, A401810.
+%K A401809 nonn,easy
+%O A401809 1,1
+%A A401809 _Alper Ferudun_, Nov 06 2026
+
+# Content is available under The OEIS End-User License Agreement: http://oeis.org/LICENSE

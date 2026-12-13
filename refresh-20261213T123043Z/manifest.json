@@ -1,0 +1,537 @@
+[
+  {
+    "name": "entry.txt",
+    "url": "https://oeis.org/search?q=id%3AA402125&fmt=text",
+    "utc": "2026-12-13T12:30:43.872327+00:00",
+    "status": 200,
+    "server_date": "Sun, 13 Dec 2026 12:30:46 GMT",
+    "sha256": "b9734a10e4141d92e32855389633e3c0470cccdff0874e104e5bebf3ecbcf996",
+    "size": 7374,
+    "summary": [
+      "%I A402125 #7 Nov 18 2026 20:50:42",
+      "%C A402125 Cards are read for the first time in the order 1, 2, 3, ..., so the number of distinct cards read in the first t steps is K(t) = max(a(1), ..., a(t)) for t >= 1. The only possible limit of the proportion K(t)/t of steps that show a new card is the constant lambda = 0.39952466709679946... (A268107), which is defined as follows. For real x >= 0 let H_0 = 0, H_1 = x and H_(r+1) = H_r*(1 + H_r - H_(r-1)) for r >= 1. If x < lambda, the numbers H_r converge to a limit less than 1; if x = lambda, they converge to 1; if x > lambda, they tend to infinity. It is proved that liminf K(t)/t <= lambda <= limsup K(t)/t as t -> oo, so if K(t)/t converges, its limit is lambda. Conjecture: K(t)/t converges."
+    ]
+  },
+  {
+    "name": "history.html",
+    "url": "https://oeis.org/history?seq=A402125",
+    "utc": "2026-12-13T12:30:43.873407+00:00",
+    "status": 200,
+    "server_date": "Sun, 13 Dec 2026 12:30:46 GMT",
+    "sha256": "6146d914cee5c335d578fa4876a00593f3c90dcfbb383dd70fc5ed828d11cdf6",
+    "size": 37316,
+    "summary": null
+  },
+  {
+    "name": "notes.txt",
+    "url": "https://oeis.org/A402125/a402125.txt",
+    "utc": "2026-12-13T12:30:43.873990+00:00",
+    "status": 200,
+    "server_date": "Sun, 13 Dec 2026 12:30:46 GMT",
+    "sha256": "19a50a9f56045ba4d709e542d93b81862739058ed03793e800b6510e4c0a1ddf",
+    "size": 38401,
+    "summary": null
+  },
+  {
+    "name": "notes2.txt",
+    "url": "https://oeis.org/A402446/a402446.txt",
+    "utc": "2026-12-13T12:30:44.895949+00:00",
+    "status": 200,
+    "server_date": "Sun, 13 Dec 2026 12:30:46 GMT",
+    "sha256": "e4f98c5713c2ed09caa95c2a0e4f60f9d73c98f22b69ea3af1584d947863b719",
+    "size": 58310,
+    "summary": null
+  },
+  {
+    "name": "gh-id.json",
+    "url": "https://api.github.com/search/commits?q=A402125&per_page=50",
+    "utc": "2026-12-13T12:30:44.903097+00:00",
+    "status": 200,
+    "server_date": "Sun, 13 Dec 2026 12:30:46 GMT",
+    "sha256": "4af480b8ee5b87b369a76c49bd22c9a783908272ebffbe97898f8ab0f0772a5f",
+    "size": 55,
+    "summary": {
+      "total": 0,
+      "incomplete": false,
+      "links": []
+    }
+  },
+  {
+    "name": "gh-recent.json",
+    "url": "https://api.github.com/search/commits?q=A402125+committer-date%3A2026-12-10..2026-12-14&per_page=50",
+    "utc": "2026-12-13T12:30:45.109009+00:00",
+    "status": 200,
+    "server_date": "Sun, 13 Dec 2026 12:30:46 GMT",
+    "sha256": "4af480b8ee5b87b369a76c49bd22c9a783908272ebffbe97898f8ab0f0772a5f",
+    "size": 55,
+    "summary": {
+      "total": 0,
+      "incomplete": false,
+      "links": []
+    }
+  },
+  {
+    "name": "gh-repo.json",
+    "url": "https://api.github.com/search/repositories?q=A402125+in%3Aname%2Cdescription%2Creadme+fork%3Atrue&per_page=50",
+    "utc": "2026-12-13T12:30:45.356543+00:00",
+    "status": 200,
+    "server_date": "Sun, 13 Dec 2026 12:30:46 GMT",
+    "sha256": "4af480b8ee5b87b369a76c49bd22c9a783908272ebffbe97898f8ab0f0772a5f",
+    "size": 55,
+    "summary": {
+      "total": 0,
+      "incomplete": false,
+      "links": []
+    }
+  },
+  {
+    "name": "gh-issues.json",
+    "url": "https://api.github.com/search/issues?q=%22A402125%22&per_page=50",
+    "utc": "2026-12-13T12:30:45.393682+00:00",
+    "status": 200,
+    "server_date": "Sun, 13 Dec 2026 12:30:46 GMT",
+    "sha256": "c9938edecb99d754b2d039ac9eec320a94c769b6a6417921e2dcbef9e2fe01a0",
+    "size": 79,
+    "summary": {
+      "total": 0,
+      "incomplete": false,
+      "links": []
+    }
+  },
+  {
+    "name": "gh-subject.json",
+    "url": "https://api.github.com/search/repositories?q=%22infinite+deck%22+%22age%22+%22OEIS%22+in%3Areadme&per_page=50",
+    "utc": "2026-12-13T12:30:45.701998+00:00",
+    "status": 200,
+    "server_date": "Sun, 13 Dec 2026 12:30:47 GMT",
+    "sha256": "4af480b8ee5b87b369a76c49bd22c9a783908272ebffbe97898f8ab0f0772a5f",
+    "size": 55,
+    "summary": {
+      "total": 0,
+      "incomplete": false,
+      "links": []
+    }
+  },
+  {
+    "name": "gh-constant.json",
+    "url": "https://api.github.com/search/commits?q=%220.399524667%22&per_page=50",
+    "utc": "2026-12-13T12:30:45.718965+00:00",
+    "status": 200,
+    "server_date": "Sun, 13 Dec 2026 12:30:47 GMT",
+    "sha256": "4af480b8ee5b87b369a76c49bd22c9a783908272ebffbe97898f8ab0f0772a5f",
+    "size": 55,
+    "summary": {
+      "total": 0,
+      "incomplete": false,
+      "links": []
+    }
+  },
+  {
+    "name": "gh-title.json",
+    "url": "https://api.github.com/search/commits?q=%22throwback%22+%22OEIS%22+committer-date%3A2026-12-10..2026-12-14&per_page=50",
+    "utc": "2026-12-13T12:30:45.803842+00:00",
+    "status": 200,
+    "server_date": "Sun, 13 Dec 2026 12:30:47 GMT",
+    "sha256": "4af480b8ee5b87b369a76c49bd22c9a783908272ebffbe97898f8ab0f0772a5f",
+    "size": 55,
+    "summary": {
+      "total": 0,
+      "incomplete": false,
+      "links": []
+    }
+  },
+  {
+    "name": "gh-related.json",
+    "url": "https://api.github.com/search/commits?q=%22A402446%22&per_page=50",
+    "utc": "2026-12-13T12:30:46.047016+00:00",
+    "error": "Remote end closed connection without response"
+  },
+  {
+    "name": "gh-related2.json",
+    "url": "https://api.github.com/search/commits?q=%22A402447%22&per_page=50",
+    "utc": "2026-12-13T12:30:46.226817+00:00",
+    "status": 200,
+    "server_date": "Sun, 13 Dec 2026 12:30:48 GMT",
+    "sha256": "4af480b8ee5b87b369a76c49bd22c9a783908272ebffbe97898f8ab0f0772a5f",
+    "size": 55,
+    "summary": {
+      "total": 0,
+      "incomplete": false,
+      "links": []
+    }
+  },
+  {
+    "name": "gh-twice.json",
+    "url": "https://api.github.com/search/repositories?q=A402446+OR+A402447+in%3Aname%2Cdescription%2Creadme+fork%3Atrue&per_page=50",
+    "utc": "2026-12-13T12:30:46.406413+00:00",
+    "status": 200,
+    "server_date": "Sun, 13 Dec 2026 12:30:47 GMT",
+    "sha256": "4af480b8ee5b87b369a76c49bd22c9a783908272ebffbe97898f8ab0f0772a5f",
+    "size": 55,
+    "summary": {
+      "total": 0,
+      "incomplete": false,
+      "links": []
+    }
+  },
+  {
+    "name": "gh-twice-age.json",
+    "url": "https://api.github.com/search/commits?q=%220.636251398%22&per_page=50",
+    "utc": "2026-12-13T12:30:46.804399+00:00",
+    "status": 200,
+    "server_date": "Sun, 13 Dec 2026 12:30:48 GMT",
+    "sha256": "4af480b8ee5b87b369a76c49bd22c9a783908272ebffbe97898f8ab0f0772a5f",
+    "size": 55,
+    "summary": {
+      "total": 0,
+      "incomplete": false,
+      "links": []
+    }
+  },
+  {
+    "name": "gh-paper.json",
+    "url": "https://api.github.com/search/commits?q=%22first-reading%22+%22deck%22&per_page=50",
+    "utc": "2026-12-13T12:30:46.888333+00:00",
+    "status": 200,
+    "server_date": "Sun, 13 Dec 2026 12:30:50 GMT",
+    "sha256": "532875b433682382dae35b98c621b638669e19902324de8c0ae42f4e8120bb04",
+    "size": 400524,
+    "summary": {
+      "total": 551,
+      "incomplete": true,
+      "links": [
+        "https://github.com/cenetex/cosyworld/commit/3ee4aa5eeff1609dac6313ac80700a4132344cac",
+        "https://github.com/chrs-005/finalpresentationscriptandslidecontent/commit/5ebafd282919316ea2f1ae86f656651467c0cf4e",
+        "https://github.com/beetlebugorg/printdeck/commit/4e2edab639cf5a58cbbea8c4101f15e047403dd6",
+        "https://github.com/JaimeHW/RSpice/commit/e52dcd5d05c2b8cdc4bd4bedbe08f212f71c7795",
+        "https://github.com/VolcanicMG/mccitybuilder/commit/cb5b7fd8f13eba845a7dfc3ccfa8a3a84302b039",
+        "https://github.com/fourlastor/ygo-training/commit/b43a26fe5d50fddbbe132fa222af3dd4202db6cc",
+        "https://github.com/HRussellZFAC023/yomu-reader/commit/b855b069f497679d7e67bd12f3bcc6856a90d81e",
+        "https://github.com/fourlastor/ygo-training/commit/09211e7a3437396b78e20bacde4e93987db63a3b",
+        "https://github.com/wr/beonos/commit/3ef1839a728bf98ea7198ff7a58bc968eb29531f",
+        "https://github.com/Arrosam/dsh-fishball/commit/34dbd1528e5b858cd884a943e5d72683349bf1fe",
+        "https://github.com/davidgallagher-max/radical/commit/d7d1a061bb67848acc734dff2044b951041657a8",
+        "https://github.com/mcvickideas-web/expertluma-preseed/commit/6d5cdc78079267899c264cc8d21519f235faf030",
+        "https://github.com/bearborne/bearcana/commit/af56dbf14f205f240513f32f0cfc9edcdd571e9c",
+        "https://github.com/GemZombie/GZJam/commit/2b9b9ada2d27c6031513c25c3078fa7441d25ac7",
+        "https://github.com/mehdiforoozandeh/CANDII/commit/7d6b350873d0456136177da0e28fdc4f9254ff97",
+        "https://github.com/AnimeCatGirlIndustries/ZLKTR-XZ/commit/be4b3d3b787916f8e8e959dcd91c245960500e19",
+        "https://github.com/mastmj812/engineering_db/commit/f5ece309139ad7aec58a0d53ff76861b556fa3c9",
+        "https://github.com/hsniscan/engapp/commit/fd07389ae0446379bbb0ef2930f32845cac69fa6",
+        "https://github.com/fourlastor/ygo-training/commit/7bcf12b4b709df0df15446f7cd193b2cfc33dc4b",
+        "https://github.com/NLShaggy-dev/SolMates/commit/532811a9dbef91f0ad384575dfd06838c0c14c6d",
+        "https://github.com/ugla-ctrl/coherence-investment-deck/commit/d433569cfdb1d7b55a1b6e4d6e097ce743f176e8",
+        "https://github.com/ugla-ctrl/midnight-sun-deck/commit/7553342c1cc46f26b4e1d19e3f412704bd0e19f9",
+        "https://github.com/ugla-ctrl/coherence-investment/commit/dda4303bd7a91b86332a78870afab489d00991a0",
+        "https://github.com/Stippo47/riffle/commit/a6f54fa92ad562922f9897805599f10f4ef6f1c0",
+        "https://github.com/ugla-ctrl/coherence-partnership-deck/commit/a12db721e5331be1775479ba881cce41fc0e1f42",
+        "https://github.com/Samuel-Mackie/jiyi/commit/f04cb83340437abc61895f562894863db80dbf2e",
+        "https://github.com/Kard16/stream-deck-plugins/commit/e1592ab9533396dbd439262bffc2b7944d08ec35",
+        "https://github.com/audiodestrukt/freedj-esp/commit/4c00e85ee707f4005ccc4fcf15bd233d67104a01",
+        "https://github.com/ugla-ctrl/coherence-deck-copy/commit/1ad7afadb28d0aceb10360c0a25e11f39e94100c",
+        "https://github.com/ugla-ctrl/imxp-deck-v3/commit/9c371d88ae7a2b8735e6854d54d6e903d10caf03",
+        "https://github.com/ejsadiarin/cancel-culture-sentiment-analysis/commit/30876152358f63008541b79d03bb62d7091ae460",
+        "https://github.com/omwah/meshmash/commit/0bf44c9e8de6791b88711b11f43dec4477d6d406",
+        "https://github.com/AnimeCatGirlIndustries/ZLKTR-XZ/commit/275da7f7f42e6f8b9a0112f6a806927720631f7a",
+        "https://github.com/TCU-DCDA/WRIT20833_2026/commit/9432b1fcb5344f5ea43d14a0072dc931801b4476",
+        "https://github.com/QYVORA/qyvora-frontend/commit/f9e0773c619cc20543a6bdce52ebfcda5e4ab4ce",
+        "https://github.com/dnoice/physics-playground/commit/9cc40f81a41ce4f43d911a6286c0bff49e15051d",
+        "https://github.com/fourlastor/ygo-training/commit/d563dc93a0b64bd9f050470f649ab306afe9ec35",
+        "https://github.com/5000Stadia/holo-emitter/commit/3b9bb8f94354ee9cf6addceb6b1cbae88287186b",
+        "https://github.com/fourlastor/ygo-training/commit/eb5171b067ff8c07756f90c2ab543d9e28e74cd7",
+        "https://github.com/joanacodes/maison-tarot/commit/221d48395cb724a209361b753a7ca01318b32359",
+        "https://github.com/daisylillian/hereafter/commit/bc6d435c86e57421b44c3e69ff52ec83702c3503",
+        "https://github.com/danprinz/almanac/commit/b686f620a56a8e3d4873fa2b82c3a8b267d3e1e1",
+        "https://github.com/hayden1126/dotclaude/commit/2ef70d1192a2c56f7311870be97ef797165ec8b6",
+        "https://github.com/WhalerMike/modernization-workbook/commit/11465e8cd34e689c461ae39d16140a0a38129ff3",
+        "https://github.com/macrae/mana-map/commit/3be9306926fb2778ffa66685a2ca838e7d70477e",
+        "https://github.com/fourlastor/ygo-training/commit/896105ea8c37f2262dbb77bd39475094943b065d",
+        "https://github.com/iamrichardmaier-sudo/benarabic/commit/6570b28edc09b9c953704d6c8a5303074d7c71e9",
+        "https://github.com/dannytakahashi/bab-online/commit/872003f22bbde1981f030a6d9724c904fe16ee93",
+        "https://github.com/gloriaowowo/esoteric-tarot-3d/commit/f617febe2ed1f753859eb4c27f68d89cb9735894",
+        "https://github.com/lcmaier/MTG-Ichor/commit/1a4a9188f7057cb02d14722df0a9475e41d90a61"
+      ]
+    }
+  },
+  {
+    "name": "gh-keywords.json",
+    "url": "https://api.github.com/search/repositories?q=%22infinite+deck%22+%22reinsertion%22+in%3Areadme+fork%3Atrue&per_page=50",
+    "utc": "2026-12-13T12:30:47.403255+00:00",
+    "status": 200,
+    "server_date": "Sun, 13 Dec 2026 12:30:48 GMT",
+    "sha256": "4af480b8ee5b87b369a76c49bd22c9a783908272ebffbe97898f8ab0f0772a5f",
+    "size": 55,
+    "summary": {
+      "total": 0,
+      "incomplete": false,
+      "links": []
+    }
+  },
+  {
+    "name": "gh-words.json",
+    "url": "https://api.github.com/search/repositories?q=%22flashcard%22+%22reinsertion%22+in%3Areadme&per_page=50",
+    "utc": "2026-12-13T12:30:47.756625+00:00",
+    "status": 200,
+    "server_date": "Sun, 13 Dec 2026 12:30:49 GMT",
+    "sha256": "acba36d06ed8cde62ddb4a1b909e44473d4e073cb0765b491351e9718e8a382f",
+    "size": 59887,
+    "summary": {
+      "total": 11,
+      "incomplete": false,
+      "links": [
+        "https://github.com/HenryZhao88/Quizler",
+        "https://github.com/chasereyn/MemoryFlashcards",
+        "https://github.com/haithamassoli/Interview-Flashcards-Game",
+        "https://github.com/JackJames177/sat-vocab-builder",
+        "https://github.com/V20K05/flipflip",
+        "https://github.com/Noway92/English-learning",
+        "https://github.com/Yerkhat1/aralas-oqu",
+        "https://github.com/V20K05/flipflipv8",
+        "https://github.com/saurav2107/PaperOS",
+        "https://github.com/toudjingarlionelngarleje-a11y/R-ussite-offline",
+        "https://github.com/jivannimase3942-boop/Infinity-ai-"
+      ]
+    }
+  },
+  {
+    "name": "gh-author.json",
+    "url": "https://api.github.com/search/repositories?q=%22Ferudun%22+%22deck%22+in%3Areadme&per_page=50",
+    "utc": "2026-12-13T12:30:48.370350+00:00",
+    "status": 200,
+    "server_date": "Sun, 13 Dec 2026 12:30:49 GMT",
+    "sha256": "4af480b8ee5b87b369a76c49bd22c9a783908272ebffbe97898f8ab0f0772a5f",
+    "size": 55,
+    "summary": {
+      "total": 0,
+      "incomplete": false,
+      "links": []
+    }
+  },
+  {
+    "name": "dc-id.json",
+    "url": "https://api.datacite.org/dois?query=%22A402125%22+OR+%22A402446%22+OR+%22A402447%22+OR+%220.399524667%22+OR+%220.636251398%22&page%5Bsize%5D=75",
+    "utc": "2026-12-13T12:30:48.714387+00:00",
+    "status": 200,
+    "server_date": "Sun, 13 Dec 2026 12:30:51 GMT",
+    "sha256": "2c9c0992584c5fc27d382344d1c07dead6249b05455eda208a58ea015cde5fb9",
+    "size": 222,
+    "summary": {
+      "total": 0,
+      "hits": []
+    }
+  },
+  {
+    "name": "dc-date.json",
+    "url": "https://api.datacite.org/dois?query=%28A402125+OR+A402446+OR+A268107+OR+%22throwback+sequences%22+OR+%22flashcard+games%22+OR+%22infinite+deck%22%29+AND+created%3A%5B2026-12-10+TO+2026-12-14%5D&page%5Bsize%5D=75",
+    "utc": "2026-12-13T12:30:49.712096+00:00",
+    "status": 200,
+    "server_date": "Sun, 13 Dec 2026 12:30:52 GMT",
+    "sha256": "9edb1734bfac30d9bc16eff2290e8c376e9ba71bcaa3a70a36f74ab44baa7f15",
+    "size": 7217,
+    "summary": {
+      "total": 2,
+      "hits": [
+        "10.5281/zenodo.25097693",
+        "10.5281/zenodo.25097694"
+      ]
+    }
+  },
+  {
+    "name": "dc-extra.json",
+    "url": "https://api.datacite.org/dois?query=creators.name%3A%22Ferudun%2C+Alper%22+OR+%22age-dependent+reinsertion%22&page%5Bsize%5D=75",
+    "utc": "2026-12-13T12:30:50.070193+00:00",
+    "status": 200,
+    "server_date": "Sun, 13 Dec 2026 12:30:54 GMT",
+    "sha256": "aa7fdeac9dbdfc9aadf91fb59e71b4fa953d14022b8f389f540382c861bd13ce",
+    "size": 243033,
+    "summary": {
+      "total": 995,
+      "hits": [
+        "10.5281/zenodo.25124801",
+        "10.5281/zenodo.25124802",
+        "10.5281/zenodo.25113122",
+        "10.5281/zenodo.25114299",
+        "10.5281/zenodo.25113123",
+        "10.5281/zenodo.25112317",
+        "10.5281/zenodo.25109191",
+        "10.5281/zenodo.25092795",
+        "10.5281/zenodo.25111680",
+        "10.5281/zenodo.25110779",
+        "10.5281/zenodo.25110283",
+        "10.5281/zenodo.25110282",
+        "10.5281/zenodo.25109523",
+        "10.5281/zenodo.25109524",
+        "10.5281/zenodo.25109521",
+        "10.5281/zenodo.25109522",
+        "10.5281/zenodo.25109192",
+        "10.5281/zenodo.25092837",
+        "10.5281/zenodo.25092836",
+        "10.5281/zenodo.25092796",
+        "10.48550/arxiv.2606.28041",
+        "10.5281/zenodo.24905273",
+        "10.5281/zenodo.24905274",
+        "10.48550/arxiv.2612.00059",
+        "10.5281/zenodo.23720554",
+        "10.5281/zenodo.23720555",
+        "10.5281/zenodo.23718351",
+        "10.5281/zenodo.23718350",
+        "10.5281/zenodo.23716806",
+        "10.5281/zenodo.23716805",
+        "10.5281/zenodo.23713664",
+        "10.5281/zenodo.23713665",
+        "10.5281/zenodo.23709709",
+        "10.5281/zenodo.23709710",
+        "10.5281/zenodo.23707513",
+        "10.5281/zenodo.23707514",
+        "10.5281/zenodo.23699245",
+        "10.5281/zenodo.23699246",
+        "10.5281/zenodo.23697439",
+        "10.5281/zenodo.23697440",
+        "10.5281/zenodo.23695696",
+        "10.5281/zenodo.23695695",
+        "10.5281/zenodo.23693614",
+        "10.5281/zenodo.23693615",
+        "10.5281/zenodo.23692984",
+        "10.5281/zenodo.23692983",
+        "10.5281/zenodo.23692375",
+        "10.5281/zenodo.23692374",
+        "10.5281/zenodo.23689704",
+        "10.5281/zenodo.23689703",
+        "10.5281/zenodo.23685551",
+        "10.5281/zenodo.23685552",
+        "10.5281/zenodo.23684181",
+        "10.5281/zenodo.23684182",
+        "10.5281/zenodo.23683405",
+        "10.5281/zenodo.23683404",
+        "10.5281/zenodo.23682808",
+        "10.5281/zenodo.23682807",
+        "10.5281/zenodo.23682166",
+        "10.5281/zenodo.23682165",
+        "10.5281/zenodo.23681420",
+        "10.5281/zenodo.23681419",
+        "10.5281/zenodo.23680205",
+        "10.5281/zenodo.23680206",
+        "10.5281/zenodo.23678590",
+        "10.5281/zenodo.23678591",
+        "10.5281/zenodo.23677491",
+        "10.5281/zenodo.23677490",
+        "10.5281/zenodo.23676435",
+        "10.5281/zenodo.23676434",
+        "10.5281/zenodo.23675262",
+        "10.5281/zenodo.23675263",
+        "10.5281/zenodo.23672459",
+        "10.5281/zenodo.23672458",
+        "10.5281/zenodo.23671147"
+      ]
+    }
+  },
+  {
+    "name": "dc-topic.json",
+    "url": "https://api.datacite.org/dois?query=%22throwback+sequences%22+OR+%22flashcard+games%22&page%5Bsize%5D=75",
+    "utc": "2026-12-13T12:30:51.027416+00:00",
+    "status": 200,
+    "server_date": "Sun, 13 Dec 2026 12:30:54 GMT",
+    "sha256": "b62a219ff5c25f1c884f58605426920952034a34b5c62f96da96881031220296",
+    "size": 28196,
+    "summary": {
+      "total": 9,
+      "hits": [
+        "10.5281/zenodo.24884694",
+        "10.5281/zenodo.24884695",
+        "10.5281/zenodo.24884693",
+        "10.5281/zenodo.24884692",
+        "10.71779/863",
+        "10.17605/osf.io/mwsvq",
+        "10.5281/zenodo.14173918",
+        "10.5281/zenodo.14173917",
+        "10.48550/arxiv.1210.2419"
+      ]
+    }
+  },
+  {
+    "name": "cross.json",
+    "url": "https://api.crossref.org/works?query.bibliographic=A402125&rows=20",
+    "utc": "2026-12-13T12:30:53.105968+00:00",
+    "status": 200,
+    "server_date": "Sun, 13 Dec 2026 12:30:55 GMT",
+    "sha256": "6ec0a900b362c5149fd8a58cf16525b414923941dd1284fb1f8083a4e7d54c97",
+    "size": 187,
+    "summary": 0
+  },
+  {
+    "name": "openaire.json",
+    "url": "https://api.openaire.eu/search/publications?keywords=A402125&format=json",
+    "utc": "2026-12-13T12:30:53.284227+00:00",
+    "status": 200,
+    "server_date": "Sun, 13 Dec 2026 12:30:54 GMT",
+    "sha256": "7875d0ff53e6a55b8720f03a7cc6f1c85470e93e894ab69e4486686e8de7a49e",
+    "size": 430,
+    "summary": 0
+  },
+  {
+    "name": "openalex.json",
+    "url": "https://api.openalex.org/works?search=A402125+OR+%22flashcard+games%22&per-page=50&select=id%2Ctitle%2Cdoi%2Cpublication_date",
+    "utc": "2026-12-13T12:30:54.231219+00:00",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "name": "zenodo.json",
+    "url": "https://zenodo.org/api/records?q=A402125+OR+A402446+OR+%220.399524667%22",
+    "utc": "2026-12-13T12:30:54.367054+00:00",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "name": "ax-id.xml",
+    "url": "https://export.arxiv.org/api/query?search_query=all%3AA402125+OR+all%3AA402446+OR+all%3AA402447+OR+all%3A%220.636251398%22+OR+all%3A%220.399524667%22+OR+all%3A%22flashcard+games%22+OR+all%3A%22throwback+sequences%22&sortBy=submittedDate&sortOrder=descending&max_results=60",
+    "utc": "2026-12-13T12:31:08.616408+00:00",
+    "status": 200,
+    "server_date": "Sun, 13 Dec 2026 12:31:11 GMT",
+    "sha256": "8fc0f9c942c55549495033161a5c1a4b0a227bb87591b9af3604f245ab274ccf",
+    "size": 2346,
+    "summary": {
+      "total": "1",
+      "updated": "2026-12-13T12:31:11Z",
+      "titles": [
+        "Flashcard games"
+      ]
+    }
+  },
+  {
+    "name": "ax-date.xml",
+    "url": "https://export.arxiv.org/api/query?search_query=%28all%3A%22infinite+deck%22+OR+all%3A%22card+deck%22+OR+all%3A%22flashcard%22+OR+all%3AA402125+OR+all%3A%22spaced+repetition%22%29+AND+submittedDate%3A%5B202612101600+TO+202612140659%5D&sortBy=submittedDate&sortOrder=descending&max_results=60",
+    "utc": "2026-12-13T12:31:13.357975+00:00",
+    "status": 200,
+    "server_date": "Sun, 13 Dec 2026 12:31:15 GMT",
+    "sha256": "4324b0f530cc3c1f13c6a555ad58b867c64e38f38ab6db0a98f1f02616a35a91",
+    "size": 1000,
+    "summary": {
+      "total": "0",
+      "updated": "2026-12-13T12:31:15Z",
+      "titles": []
+    }
+  },
+  {
+    "name": "ax-topic.xml",
+    "url": "https://export.arxiv.org/api/query?search_query=all%3A%22infinite+deck%22+OR+all%3A%22age-dependent+reinsertion%22+OR+all%3A%22Alper+Ferudun%22&sortBy=submittedDate&sortOrder=descending&max_results=60",
+    "utc": "2026-12-13T12:31:17.183137+00:00",
+    "status": 200,
+    "server_date": "Sun, 13 Dec 2026 12:31:20 GMT",
+    "sha256": "9ca69cf9ecd9c87fff179ad21d844571672d62df3b7f50ff11daf4a84a75d8a6",
+    "size": 19508,
+    "summary": {
+      "total": "9",
+      "updated": "2026-12-13T12:31:20Z",
+      "titles": [
+        "A probable-prime test with a proven per-input error bound from anchored roots of unity",
+        "Turing Completeness of Greedy UNO with an Ultimately Periodic Infinite Deck",
+        "Equilibria of Inverse-Square Repulsion on the Line Are Arithmetic Progressions",
+        "Three Graffiti.pc Conjectures on Largest Induced Trees: Proofs of Conjectures 141, 142, and 143",
+        "Positivity of stretched Littlewood-Richardson coefficients for partitions of length at most five",
+        "The Erdos n^2/25 max-cut conjecture for small multiples of five, via a per-root-MaxCut envelope and blow-up integrality",
+        "Exact 6-cut rigidity and small-order superconnectivity for the 6-regular case of Dirac's k=4 problem",
+        "Simple closed curves in stable covers of surfaces",
+        "Integer Compositions Applied to the Probability Analysis of Blackjack and the Infinite Deck Assumption"
+      ]
+    }
+  }
+]

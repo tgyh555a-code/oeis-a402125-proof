@@ -1,0 +1,215 @@
+[
+  {
+    "name": "A401548-entry.txt",
+    "url": "https://oeis.org/search?q=conjecture+A401548&fmt=text",
+    "utc": "2026-12-13T10:49:53.762763+00:00",
+    "status": 200,
+    "sha256": "b43c4adfa3d0790830881514319396d3a86c063df3f5d0d6221b915ce71851e4",
+    "server_date": "Sun, 13 Dec 2026 10:49:55 GMT",
+    "size": 2684
+  },
+  {
+    "name": "A401548-gh.json",
+    "url": "https://api.github.com/search/commits?q=A401548&per_page=30",
+    "utc": "2026-12-13T10:49:53.763677+00:00",
+    "status": 200,
+    "sha256": "abe2ed5ba783b7f1ec311c51b2a2d88a0041db7fb9c16f6703c066471f76f356",
+    "server_date": "Sun, 13 Dec 2026 10:49:55 GMT",
+    "size": 68062
+  },
+  {
+    "name": "A401548-dc.json",
+    "url": "https://api.datacite.org/dois?query=A401548&page%5Bsize%5D=50",
+    "utc": "2026-12-13T10:49:53.764193+00:00",
+    "status": 200,
+    "sha256": "4c9757e846ada2c49163ccf384fc514204e62cb3a2ba5dbf2e1705e09eaf8597",
+    "server_date": "Sun, 13 Dec 2026 10:49:56 GMT",
+    "size": 140
+  },
+  {
+    "name": "A400685-entry.txt",
+    "url": "https://oeis.org/search?q=conjecture+A400685&fmt=text",
+    "utc": "2026-12-13T10:49:53.765076+00:00",
+    "status": 200,
+    "sha256": "c2a4b69125823bba36913efd1d684e43b95887be8f0099e48b604401c3976ee2",
+    "server_date": "Sun, 13 Dec 2026 10:49:56 GMT",
+    "size": 3870
+  },
+  {
+    "name": "A400685-gh.json",
+    "url": "https://api.github.com/search/commits?q=A400685&per_page=30",
+    "utc": "2026-12-13T10:49:54.465286+00:00",
+    "error": "Remote end closed connection without response"
+  },
+  {
+    "name": "A400685-dc.json",
+    "url": "https://api.datacite.org/dois?query=A400685&page%5Bsize%5D=50",
+    "utc": "2026-12-13T10:49:54.652998+00:00",
+    "status": 200,
+    "sha256": "6efe8cd14b42ba60585ebdd8dd3da6979ec298a9dfeea3188cc163518893ad45",
+    "server_date": "Sun, 13 Dec 2026 10:49:56 GMT",
+    "size": 140
+  },
+  {
+    "name": "A395802-entry.txt",
+    "url": "https://oeis.org/search?q=conjecture+A395802&fmt=text",
+    "utc": "2026-12-13T10:49:54.814914+00:00",
+    "status": 200,
+    "sha256": "575d93cd539f1c98eea7f84c0bde37aa7003c2ea728a0a33bb12011d367855ed",
+    "server_date": "Sun, 13 Dec 2026 10:49:56 GMT",
+    "size": 4992
+  },
+  {
+    "name": "A395802-gh.json",
+    "url": "https://api.github.com/search/commits?q=A395802&per_page=30",
+    "utc": "2026-12-13T10:49:55.224879+00:00",
+    "status": 200,
+    "sha256": "f7ba968fb8dbc0bf8cc47ccedb8a3ffd240c67bb523bcbcf8315250bae3d29e5",
+    "server_date": "Sun, 13 Dec 2026 10:49:56 GMT",
+    "size": 25296
+  },
+  {
+    "name": "A395802-dc.json",
+    "url": "https://api.datacite.org/dois?query=A395802&page%5Bsize%5D=50",
+    "utc": "2026-12-13T10:49:55.626544+00:00",
+    "status": 200,
+    "sha256": "6671796641b4d899a07743c95411edacd6f961bb15bdf240f3bdd45efec4ab2e",
+    "server_date": "Sun, 13 Dec 2026 10:49:57 GMT",
+    "size": 11669
+  },
+  {
+    "name": "A395835-entry.txt",
+    "url": "https://oeis.org/search?q=conjecture+A395835&fmt=text",
+    "utc": "2026-12-13T10:49:55.790473+00:00",
+    "status": 200,
+    "sha256": "3256a6fde9f8a557ea05677778c4035cc0f28441a5c49c5c49351f43ab057d02",
+    "server_date": "Sun, 13 Dec 2026 10:49:57 GMT",
+    "size": 11594
+  },
+  {
+    "name": "A395835-gh.json",
+    "url": "https://api.github.com/search/commits?q=A395835&per_page=30",
+    "utc": "2026-12-13T10:49:55.907559+00:00",
+    "status": 200,
+    "sha256": "2f10e063f280b42283c5aea857c55f7feae3e4ce90db0ebcdd9a3b8f99b34beb",
+    "server_date": "Sun, 13 Dec 2026 10:49:57 GMT",
+    "size": 151090
+  },
+  {
+    "name": "A395835-dc.json",
+    "url": "https://api.datacite.org/dois?query=A395835&page%5Bsize%5D=50",
+    "utc": "2026-12-13T10:49:56.767219+00:00",
+    "status": 200,
+    "sha256": "d92b84a9e85d7cd9f4b92f4080aa932f739ca87b8916476295acb89e10e27760",
+    "server_date": "Sun, 13 Dec 2026 10:49:59 GMT",
+    "size": 140
+  },
+  {
+    "name": "A399898-entry.txt",
+    "url": "https://oeis.org/search?q=conjecture+A399898&fmt=text",
+    "utc": "2026-12-13T10:49:56.896773+00:00",
+    "status": 200,
+    "sha256": "77cceb332d378afb702b3b149ad504aca35f3e2a93e0966e706fced19ba23814",
+    "server_date": "Sun, 13 Dec 2026 10:49:58 GMT",
+    "size": 3576
+  },
+  {
+    "name": "A399898-gh.json",
+    "url": "https://api.github.com/search/commits?q=A399898&per_page=30",
+    "utc": "2026-12-13T10:49:57.213388+00:00",
+    "status": 200,
+    "sha256": "aa421c6ad593b3c916df876d5c1d6e47b11d33f3e848bdeb5bee401a00b13c3b",
+    "server_date": "Sun, 13 Dec 2026 10:49:59 GMT",
+    "size": 25496
+  },
+  {
+    "name": "A399898-dc.json",
+    "url": "https://api.datacite.org/dois?query=A399898&page%5Bsize%5D=50",
+    "utc": "2026-12-13T10:49:57.678661+00:00",
+    "status": 200,
+    "sha256": "63b081f6e94a4534de7a994996143d9851125cd8c3cc523c30fb0689e3fdf9b0",
+    "server_date": "Sun, 13 Dec 2026 10:50:00 GMT",
+    "size": 140
+  },
+  {
+    "name": "A399903-entry.txt",
+    "url": "https://oeis.org/search?q=conjecture+A399903&fmt=text",
+    "utc": "2026-12-13T10:49:57.890567+00:00",
+    "status": 200,
+    "sha256": "dc9e179302c9e4df734775494aa4433dc9b001979bcf0f26bfc0a3f16cbbf2fb",
+    "server_date": "Sun, 13 Dec 2026 10:49:59 GMT",
+    "size": 3557
+  },
+  {
+    "name": "A399903-gh.json",
+    "url": "https://api.github.com/search/commits?q=A399903&per_page=30",
+    "utc": "2026-12-13T10:49:58.035452+00:00",
+    "status": 200,
+    "sha256": "53e4596ffbbebcbb2acb0c0d294fd564a5dd39d3ecbe5676feefaa66dc798a80",
+    "server_date": "Sun, 13 Dec 2026 10:49:59 GMT",
+    "size": 100286
+  },
+  {
+    "name": "A399903-dc.json",
+    "url": "https://api.datacite.org/dois?query=A399903&page%5Bsize%5D=50",
+    "utc": "2026-12-13T10:49:58.577665+00:00",
+    "status": 200,
+    "sha256": "97106b1ee2a96313ff30bc0ae4b79ca03d756dd2bec334d79f7275f560676a4c",
+    "server_date": "Sun, 13 Dec 2026 10:50:00 GMT",
+    "size": 140
+  },
+  {
+    "name": "A402125-entry.txt",
+    "url": "https://oeis.org/search?q=conjecture+A402125&fmt=text",
+    "utc": "2026-12-13T10:49:58.671532+00:00",
+    "status": 200,
+    "sha256": "a9d817c3de036f39d68ce5ba8edbe8015ac38d46f3ab07fb5b260e60c980f8ca",
+    "server_date": "Sun, 13 Dec 2026 10:50:00 GMT",
+    "size": 28254
+  },
+  {
+    "name": "A402125-gh.json",
+    "url": "https://api.github.com/search/commits?q=A402125&per_page=30",
+    "utc": "2026-12-13T10:49:59.015845+00:00",
+    "status": 200,
+    "sha256": "4af480b8ee5b87b369a76c49bd22c9a783908272ebffbe97898f8ab0f0772a5f",
+    "server_date": "Sun, 13 Dec 2026 10:50:01 GMT",
+    "size": 55
+  },
+  {
+    "name": "A402125-dc.json",
+    "url": "https://api.datacite.org/dois?query=A402125&page%5Bsize%5D=50",
+    "utc": "2026-12-13T10:49:59.828977+00:00",
+    "status": 200,
+    "sha256": "a10a6ed5ff48962992b89090d2bde6eafd8db123858335d39f2ab0f5340b8e58",
+    "server_date": "Sun, 13 Dec 2026 10:50:02 GMT",
+    "size": 140
+  },
+  {
+    "name": "A395111-entry.txt",
+    "url": "https://oeis.org/search?q=conjecture+A395111&fmt=text",
+    "utc": "2026-12-13T10:49:59.857960+00:00",
+    "status": 200,
+    "sha256": "6c00cca575977e89f7b0b0ada5a356f2aab05a3bfd199037efd76901361ba999",
+    "server_date": "Sun, 13 Dec 2026 10:50:01 GMT",
+    "size": 3524
+  },
+  {
+    "name": "A395111-gh.json",
+    "url": "https://api.github.com/search/commits?q=A395111&per_page=30",
+    "utc": "2026-12-13T10:50:00.279245+00:00",
+    "status": 200,
+    "sha256": "7ba9165b24c6008235621f1db615b1827836109cd460a11119a22c41daca3a28",
+    "server_date": "Sun, 13 Dec 2026 10:50:02 GMT",
+    "size": 109732
+  },
+  {
+    "name": "A395111-dc.json",
+    "url": "https://api.datacite.org/dois?query=A395111&page%5Bsize%5D=50",
+    "utc": "2026-12-13T10:50:00.776514+00:00",
+    "status": 200,
+    "sha256": "baee9a45b9238d329d52fa3ee0e1175259ec84d812ccb09d9fc1f9c8cab71ea8",
+    "server_date": "Sun, 13 Dec 2026 10:50:05 GMT",
+    "size": 140
+  }
+]

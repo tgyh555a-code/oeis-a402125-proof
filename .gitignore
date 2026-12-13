@@ -1,0 +1,16 @@
+# Generated and local-only files
+.lake/
+**/.lake/
+lake-build/
+**/lake-build/
+__pycache__/
+*.py[cod]
+*.olean
+*.ilean
+*.aux
+*.log
+*.out
+*.synctex.gz
+*.zip
+.DS_Store
+Thumbs.db

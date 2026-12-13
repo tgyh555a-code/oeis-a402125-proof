@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/6aU+GZwM/9ilBOEY505XJ849JH8</id>
+  <title>arXiv Query: search_query=(all:"infinite deck" OR all:"card deck" OR all:"flashcard" OR all:A402125 OR all:"spaced repetition") AND submittedDate:"202612101600 TO 202612140659"&amp;id_list=&amp;start=0&amp;max_results=60</title>
+  <updated>2026-12-13T12:31:15Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=(all:%22infinite+deck%22+OR+(all:%22card+deck%22+OR+(all:%22flashcard%22+OR+(all:A402125+OR+all:%22spaced+repetition%22))))+AND+submittedDate:%22202612101600+TO+202612140659%22&amp;start=0&amp;max_results=60&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>60</opensearch:itemsPerPage>
+  <opensearch:totalResults>0</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+</feed>

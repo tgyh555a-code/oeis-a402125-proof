@@ -1,0 +1,157 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/0gy7R49OPeJZRmUns/z6cWHJYZw</id>
+  <title>arXiv Query: search_query=all:"infinite deck" OR all:"age-dependent reinsertion" OR all:"Alper Ferudun"&amp;id_list=&amp;start=0&amp;max_results=60</title>
+  <updated>2026-12-13T12:31:20Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=all:%22infinite+deck%22+OR+(all:%22age-dependent+reinsertion%22+OR+all:%22Alper+Ferudun%22)&amp;start=0&amp;max_results=60&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>60</opensearch:itemsPerPage>
+  <opensearch:totalResults>9</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2612.00059v1</id>
+    <title>A probable-prime test with a proven per-input error bound from anchored roots of unity</title>
+    <updated>2026-11-29T21:14:24Z</updated>
+    <link href="https://arxiv.org/abs/2612.00059v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.00059v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We describe A4, a probabilistic primality test with one-sided error. A prime is never rejected. For every composite $n$ the answer "probable prime" has probability at most $2^{-e}$ over the random choices of the test (independent, uniform and unknown to whoever chose $n$), where $e\ge k$ is computed from $n$ before any random choice and printed with the answer. The test takes roots of unity from the small prime factors of $n-1$ and $n+1$ that trial division finds, verifies with one or two fixed exponentiations that their orders are exact modulo every prime divisor of $n$, and requires random elements of $(\mathbb{Z}/n)^*$ and of a quadratic extension to project into the cyclic groups that these roots generate. From about 1000 bits on (for $k=128$), one Frobenius condition settles composites with at most four prime factors, by the estimates of Damgård and Frandsen; for five or more, the logarithms of the verified orders, summed over the rounds, must reach $k/4$. On 424 random primes of 512 to 8192 bits, drawn after the planner of version 1 was tuned, a decision with the proven bound $2^{-128}$ cost 5.4 to 7.7 Miller-Rabin rounds on average, against 19 to 26 for Seysen's SQFT3 in the same arithmetic and 64 for Miller-Rabin itself; A4 was faster than SQFT3 on 423 of the 424 primes. Baillie-PSW, which has no proven bound, was 2 to 3 times faster than A4, and SQFT3 rejected products of two random primes slightly faster. Inputs whose $n^2-1$ has few small prime factors gain nothing. The ingredients are published; the contributions are their combination under one exponent proved for each input from the orders verified on both sides of $n$, three refinements, their proofs, and measurements. The counting lemmas and the acceptance sets of the program were checked by exhaustive enumeration on small moduli.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-29T21:14:24Z</published>
+    <arxiv:comment>19 pages, 2 tables. Code, data, proof notes and ECPP certificates of the test inputs: https://github.com/AlperTheKing/fast-primality (tag paper-v1)</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Alper Ferudun</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.29739v1</id>
+    <title>Turing Completeness of Greedy UNO with an Ultimately Periodic Infinite Deck</title>
+    <updated>2026-11-22T20:06:20Z</updated>
+    <link href="https://arxiv.org/abs/2611.29739v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.29739v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We encode an arbitrary two-counter Minsky machine as a two-player UNO round with an ultimately periodic infinite draw pile $uw^ω$. The construction uses a fixed $17$-card prefix and a period of length quadratic in the number of instructions. When both players follow the same fixed greedy policy, the round terminates exactly when the machine halts, and every available hand play has a unique card type. Consequently, greedy termination and victory by a designated player -- as well as winning-strategy existence under forced-play rules without tie-breaking -- are $Σ^0_1$-complete. Under official voluntary-draw rules with unrestricted legal choices, however, the existence of a finite play is decidable (and primitive recursive) via reachability in fixed-dimension vector addition systems with states (VASS). Finally, the maximal duration of a finite greedy play has no total computable upper bound in the input length.</summary>
+    <category term="cs.CC" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-22T20:06:20Z</published>
+    <arxiv:comment>17 pages, 1 figure, 2 ancillary Python verification scripts</arxiv:comment>
+    <arxiv:primary_category term="cs.CC"/>
+    <author>
+      <name>T. V. Kuptsov</name>
+      <arxiv:affiliation>Lomonosov Moscow State University</arxiv:affiliation>
+    </author>
+    <author>
+      <name>G. A. Khaziev</name>
+      <arxiv:affiliation>Institute for Information Transmission Problems RAS, Central University</arxiv:affiliation>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.06944v1</id>
+    <title>Equilibria of Inverse-Square Repulsion on the Line Are Arithmetic Progressions</title>
+    <updated>2026-10-03T09:46:28Z</updated>
+    <link href="https://arxiv.org/abs/2610.06944v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.06944v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Benjamini asked whether every configuration of points on the real line that is in equilibrium under the inverse-square repulsive force must be an arithmetic progression. Georgakopoulos and Kolountzakis proved this when some gap between consecutive points has maximal or minimal length, and described the general (aperiodic) case as open. We show that the answer is yes. More generally, let $1&lt;s\le2$, and let $X\subset\mathbb{R}$ be a locally finite set with at least two points such that, for every $x\in X$, the total force $\sum_{y\in X\setminus\{x\}}|y-x|^{-s}$ is finite and the net force $\sum_{y\in X\setminus\{x\}}\operatorname{sgn}(y-x)\,|y-x|^{-s}$ is zero. Then $X$ is an arithmetic progression. No a priori assumption on the gaps is needed. Subtracting the equilibrium equations of two consecutive points shows that the gaps $g_n$ form a positive harmonic function for an explicit reversible random walk on $\mathbb{Z}$ with long-range jumps. Equilibrium also bounds the ratio of consecutive gaps, by $1.5386\ldots$ when $s=2$. With this bound, an energy estimate shows that the Doob transform of the walk by $g$ is recurrent. Since $1/g$ is a positive harmonic function of the transformed walk, it is constant.</summary>
+    <category term="math.CA" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.PR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-03T09:46:28Z</published>
+    <arxiv:comment>10 pages. AI-assisted tools were used; see the paragraph "Use of AI tools". Earlier version: doi:10.5281/zenodo.23113437</arxiv:comment>
+    <arxiv:primary_category term="math.CA"/>
+    <author>
+      <name>Alper Ferudun</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2608.01396v1</id>
+    <title>Three Graffiti.pc Conjectures on Largest Induced Trees: Proofs of Conjectures 141, 142, and 143</title>
+    <updated>2026-08-02T17:23:15Z</updated>
+    <link href="https://arxiv.org/abs/2608.01396v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2608.01396v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>For a finite simple graph $G$, let $t(G)$ be the largest order of an induced tree and let $g(G)$ be the girth. We prove three consecutive conjectures of DeLaViña's Graffiti.pc program. First, writing $\ell(v)$ for the independence number of the subgraph induced by the neighbourhood of $v$, we prove $t(G) \ge \lfloor g(G)/2 \rfloor - 1 + \max_{v \in V(G)} \ell(v)$. Second, if $\mathrm{Per}(G)$ is the periphery and $f(G) = \max_x d(x, \mathrm{Per}(G))$, we prove $t(G) \ge \frac{2}{3} g(G) + f(G)$, and establish the stronger integral bound $t(G) \ge f(G) + \lceil 2g(G)/3 \rceil$ when $G$ contains a cycle. Third, if $δ'(G)$ is the second-smallest degree, counted with multiplicity, then every connected non-tree graph satisfies $t(G) δ'(G) \ge g(G) + 1$. These are Conjectures 141, 142, and 143 of Written on the Wall II. Complete, machine-checked Lean 4 proofs of all three formal statements accompany the manuscript.</summary>
+    <category term="math.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-08-02T17:23:15Z</published>
+    <arxiv:comment>16 pages. Complete Lean 4 proofs of all three formal statements are included as ancillary files; see Google DeepMind Formal Conjectures pull requests #4454 and #4457</arxiv:comment>
+    <arxiv:primary_category term="math.CO"/>
+    <author>
+      <name>Alper Ferudun</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2607.22301v2</id>
+    <title>Positivity of stretched Littlewood-Richardson coefficients for partitions of length at most five</title>
+    <updated>2026-09-05T09:16:52Z</updated>
+    <link href="https://arxiv.org/abs/2607.22301v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2607.22301v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>For partitions lambda, mu, nu the Littlewood-Richardson coefficient stretches to a function P(t) = c(t*nu; t*lambda, t*mu) which, by a theorem of Derksen and Weyman, is a polynomial in t. King, Tollu and Toumazet conjectured that P has no negative coefficient. The conjecture is known only for c &lt;= 2 and is otherwise open. We prove it for all triples whose parts number at most five. For at most four parts the proof is structural: a period-one dilation transfers the Berline-Vergne local Ehrhart formula from an integral dilate back to the rational hive polytope, and every two-dimensional transverse cone spanned by rank-four rhombus normals has positive weight (minimum 1/9). Five parts need two further ingredients. A closed-chamber transfer lemma, resting on Rassart's polynomiality of the coefficients on the closed cones of a chamber complex, reduces positivity for a fixed number of parts to full-dimensional hives. For full-dimensional five-part hives all coefficients but the linear one were already known to be positive; the linear one is where pointwise positivity of the local weights fails -- an edge cone of weight -347/109824 occurs on an actual hive -- and its nonnegativity is proved by an exact global certificate: a rational correction supported on 6,903 two-face types, balanced by the Minkowski closure of each two-face polygon, which makes every one of the 87,127 closed edge cones adjacent to them nonnegative. The same local method yields a rank-uniform consequence: for every full-dimensional hive polytope of any rank the top four Ehrhart coefficients are positive. We close by recording the exact general frontier and the obstructions that rule out the standard shortcuts. All finite verifications are exact and accompanied by independent replay scripts.</summary>
+    <category term="math.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.RT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-07-24T13:45:15Z</published>
+    <arxiv:comment>10 pages; v2 extends the main theorem from four to five parts (closed-chamber transfer lemma and an exact Farkas certificate for the rank-five linear coefficient); computer-assisted proof, code and exact certificates at https://github.com/AlperTheKing/ktt-positivity</arxiv:comment>
+    <arxiv:primary_category term="math.CO"/>
+    <author>
+      <name>Alper Ferudun</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2606.28041v2</id>
+    <title>The Erdos n^2/25 max-cut conjecture for small multiples of five, via a per-root-MaxCut envelope and blow-up integrality</title>
+    <updated>2026-12-05T09:08:56Z</updated>
+    <link href="https://arxiv.org/abs/2606.28041v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2606.28041v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Erdős conjectured that every triangle-free graph on $N$ vertices can be made bipartite by deleting at most $N^2/25$ edges; the bound would be sharp, attained by the balanced blow-up $C_5[N/5]$. Writing $β(G)$ for the minimum number of edges whose deletion makes $G$ bipartite and $a(N) = \max\{β(G):G$ triangle-free on $N$ vertices$\}$, the conjecture is $a(N)\le N^2/25$, and for $N=5n$ it reads $a(5n)\le n^2$. Balogh, Clemen and Lidický proved it for large $N$ in the two density tails (edge density at most $0.2486$ or at least $0.3197$) and proved the global bound $a(N)\le N^2/23.5$; the medium-density band remains open. Version 1 of this paper claimed a computer-assisted proof of $a(5n) = n^2$ for every $1 \le n \le 40$, based on an order-$10$ flag-algebra certificate for the medium band. That certificate is invalid (see Comments), so the claim is withdrawn: for $5 \le n \le 40$ the statement is unproved, though not refuted.</summary>
+    <category term="math.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-06-26T12:44:10Z</published>
+    <arxiv:comment>Withdrawn: a(5n) = n^2 for 5 &lt;= n &lt;= 40 (Theorem 1.1) is not proved and remains open. The certificate for Theorem 3.2 is invalid: its 8-root rows are not averaged over all isomorphisms of each root set, and its 7-root rows are not normalized. With both errors fixed, the same program cannot give delta below 5.3e-3, so it proves no new case. I thank Flynn Bettens for reporting the 8-root error</arxiv:comment>
+    <arxiv:primary_category term="math.CO"/>
+    <author>
+      <name>Alper Ferudun</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2606.18462v1</id>
+    <title>Exact 6-cut rigidity and small-order superconnectivity for the 6-regular case of Dirac's k=4 problem</title>
+    <updated>2026-06-16T20:12:05Z</updated>
+    <link href="https://arxiv.org/abs/2606.18462v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2606.18462v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Dirac asked in 1970 whether for every k &gt;= 4 there is a k-vertex-critical graph without critical edges; Jensen settled all k &gt;= 5, and only k=4 remains open. Following Skottova and Steiner, call a graph G a (4,1)-graph if chi(G)=4, chi(G-v)=3 for every vertex v, and chi(G-e)=4 for every edge e; they proved delta(G) &gt;= 6 and lambda(G) &gt;= 6 for every (4,1)-graph and asked whether a 6-regular (4,1)-graph exists. We prove three results about this 6-regular case. Theorem A (computational): there is no 6-regular 4-vertex-critical graph on n &lt;= 15 vertices, except for a unique graph (up to isomorphism) on n=13, whose 13 critical edges form a Hamilton cycle; hence any 6-regular (4,1)-graph has at least 16 vertices. Theorem B: in a 6-regular (4,1)-graph every 6-edge-cut is either the edge star of a vertex or has both shores of size at least 15; consequently every 6-regular (4,1)-graph on at most 29 vertices is super-6-edge-connected. Theorem C (all sizes): no shore of a nontrivial 6-edge-cut in a 6-regular (4,1)-graph induces a bipartite graph; more generally, a shore whose deficiency is concentrated on two vertices forces them to receive equal colours in every proper 3-colouring. The proof of Theorem B rests on an exact classification of the 3x3 cut matrices of 6-edge-cuts in (4,1)-graphs (exactly 21 matrices, five types up to row/column permutations) together with a boundary-shortfall lemma; the unique near-miss is K_{3,3,3} minus a rainbow 3-matching. Several supporting lemmas are machine-checked in Lean 4/Mathlib.</summary>
+    <category term="math.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-06-16T20:12:05Z</published>
+    <arxiv:comment>9 pages. Ancillary files: C++/Python code, per-graph certificates, and Lean 4/Mathlib sources</arxiv:comment>
+    <arxiv:primary_category term="math.CO"/>
+    <author>
+      <name>Alper Ferudun</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2109.13310v1</id>
+    <title>Simple closed curves in stable covers of surfaces</title>
+    <updated>2021-09-27T19:03:18Z</updated>
+    <link href="https://arxiv.org/abs/2109.13310v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2109.13310v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Let $f: X \to Y$ be a regular covering of a surface $Y$ of finite type with nonempty boundary, with finitely-generated (possibly infinite) deck group $G$. We give necessary and sufficient conditions for an integral homology class on $X$ to admit a representative as a connected component of the preimage of a nonseparating simple closed curve on $Y$, possibly after passing to a "stabilization", i.e. a $G$-equivariant embedding of covering spaces $X \hookrightarrow X^+$.</summary>
+    <category term="math.GT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-09-27T19:03:18Z</published>
+    <arxiv:comment>27 pages, 5 figures. Comments welcome!</arxiv:comment>
+    <arxiv:primary_category term="math.GT"/>
+    <author>
+      <name>Nick Salter</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1403.8081v1</id>
+    <title>Integer Compositions Applied to the Probability Analysis of Blackjack and the Infinite Deck Assumption</title>
+    <updated>2014-03-18T20:04:38Z</updated>
+    <link href="https://arxiv.org/abs/1403.8081v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1403.8081v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Composition theory can be used to analyze and enumerate the number of ways a dealer in Blackjack can reach any given point total. The rules of Blackjack provide several restrictions on the number of compositions of a given number. While theory guarantees a specific number of unrestricted compositions of any positive integer, we must subtract the number of compositions not allowed in Blackjack. We present a constructive approach to enumerate the number of possible compositions for any point value by deleting those illegal compositions from the total number of unrestricted compositions. Our results cover all possible cases and also generalize to changes to the rules of Blackjack, such as the point value where the dealer must stand. Using the infinite deck assumption, we also find the approximate probability that the dealer reaches that point total.</summary>
+    <category term="math.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2014-03-18T20:04:38Z</published>
+    <arxiv:primary_category term="math.CO"/>
+    <author>
+      <name>Jonathan Marino</name>
+    </author>
+    <author>
+      <name>David G. Taylor</name>
+    </author>
+  </entry>
+</feed>

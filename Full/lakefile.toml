@@ -1,0 +1,12 @@
+name = "AgeDeck"
+version = "1.0.0"
+defaultTargets = ["AgeDeck"]
+
+[[require]]
+name = "OeisProofs"
+git = "https://github.com/BBBOYRE/oeis-lean-proofs.git"
+rev = "7ee52867d635dba5fd353c647720a2553eb3d89f"
+
+[[lean_lib]]
+name = "AgeDeck"
+roots = ["AgeDeck", "Pile", "Clock", "Tail", "Energy"]
