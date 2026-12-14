@@ -9,4 +9,4 @@ rev = "7ee52867d635dba5fd353c647720a2553eb3d89f"
 
 [[lean_lib]]
 name = "AgeDeck"
-roots = ["AgeDeck", "Pile", "Clock", "Tail", "Energy"]
+roots = ["Pile", "Clock", "Tail", "Energy", "Profile", "Threshold", "Asymptotic", "Rigidity", "Scaling", "Convergence", "AgeDeck"]

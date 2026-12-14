@@ -34,9 +34,11 @@ $$
 
 ## 验证范围与复现
 
-收敛和误差界由书面证明给出，尚无独立同行评审。Lean 尚未形式化整个收敛定理。
+**原题 d = 1 已有完整的 Lean 4.19.0 收敛证明。** [主定理 `Age.A402125`](Full/Convergence.lean) 从无限牌堆的更新规则证明 K(t)/t 趋于 λ，并证明整个分布的 ℓ¹ 收敛和读牌时刻极限。[尾部定理](Full/Asymptotic.lean) 给出 $r^2b_r\to 2$。d ≥ 2 的推广与有限时间收敛速率仍只在书面稿中给出。本文尚无独立同行评审。
 
-在本目录运行以下命令。Python 3.11 以上只需标准库，Lean 使用 4.36.0 和 Std。
+复验原题的 Lean 证明时，在本目录运行 `python Full/verify_full.py`。依赖已缓存时的离线命令见 [Lean 工程说明](Full/README.md)。[核验日志](Full/verification.txt) 记录了 11 个本地模块的干净重编译、26 份公理报告和内核重放结果。[形式化状态报告](Full/FORMALIZATION_STATUS.md) 给出定理对照和证明结构。
+
+模拟、独立有限引理和资料核对可用以下命令复验。其中有限引理使用 Lean 4.36.0 和 Std，Python 脚本只需 3.11 以上的标准库。
 
 ```powershell
 python check.py
@@ -46,9 +48,7 @@ python check_sources.py
 
 [check.py](check.py) 从原始牌堆直接模拟。对 d=1 执行 100 万步，核对 [OEIS 前 10,000 项](sources/A402125-b.txt)、首页示例和原作者给出的 6 个检查点。另对 d=2、3、5 各执行 10 万步。逐步检查读牌顺序和式 (2)，对 d=1 另检查间隔单调性及 580,826 个时差不等式。对式 (6) 的 792 个有理数样本，把对数分解为质数对数的有理线性组合后精确核对。结果见 [checks.json](checks.json)。这些计算都只作核对。
 
-[Lean 形式化工程](Full/README.md) 进一步证明了牌堆离散更新、读牌顺序、读牌时刻和有限时间尾界，并形式化单层相对熵传递不等式。该工程对 361 个声明完成内核重放。完整收敛证明仍缺少极限曲线的构造、末层熵估计和最终的极限识别，范围详见 [形式化状态报告](Full/FORMALIZATION_STATUS.md)。
-
-[Core.lean](Core.lean) 中的五个有限引理另在 Lean 4.36 和 Std 下完成编译和内核重放，日志见 [lean-check.txt](lean-check.txt)。它们只验证证明的一部分，不是收敛定理的机器证明。
+[Core.lean](Core.lean) 中的五个有限引理另在 Lean 4.36 和 Std 下完成编译和内核重放，日志见 [lean-check.txt](lean-check.txt)。完整收敛证明不依赖这五个引理。
 
 如需从源码生成 PDF，使用含 ctex、Fandol、TikZ 的 XeLaTeX。
 

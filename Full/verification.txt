@@ -1,24 +1,17 @@
 Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
-Mathlib commit c44e0c8ee63ca166450922a373c7409c5d26b00b
+Mathlib manifest revision c44e0c8ee63ca166450922a373c7409c5d26b00b
 Pile.lean SHA256 46b4b4644cc480f85f6fa2d4979f155a81f36477edc251714cd5aa7df6a49c43
 Clock.lean SHA256 5d4ec80022ae162cf1b66d64b8240429f7517b57a61794f5a241474cd681ad1c
 Tail.lean SHA256 cecf3f0ce01e5b12ed92546c31fbe546b5bc7c3d04daa92454f1586b88a0c733
 Energy.lean SHA256 8610bd3233cf6f5d010d5719de5f61b7702cfcb286e0590280d288464c580af4
-AgeDeck.lean SHA256 f4e832724e406df3e16e488fc11f36197cdd3ed0f8a0c2a823fe9985c8a70ae5
-Replay.lean SHA256 04090949909985f2888fd49b9c1f7d598306695aecf7374dea1a50115e7ab348
-ℹ [1736/1737] Replayed AgeDeck
-info: .\.\.\.\AgeDeck.lean:6:0: 'Age.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: .\.\.\.\AgeDeck.lean:7:0: 'Age.reads' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: .\.\.\.\AgeDeck.lean:8:0: 'Age.time_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: .\.\.\.\AgeDeck.lean:9:0: 'Age.compose' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: .\.\.\.\AgeDeck.lean:10:0: 'Age.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: .\.\.\.\AgeDeck.lean:11:0: 'Age.Lid' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: .\.\.\.\AgeDeck.lean:12:0: 'Age.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
-Build completed successfully.
-
-
-
-
+Profile.lean SHA256 fc5da9be6b0224bd7d272d9b11c1a9be69d0d7bf65a81af70770024abbb395bd
+Threshold.lean SHA256 6287c0c2d8339743f4d4688735fbeb5339b37f5d9455da9fe8daae662cf88563
+Asymptotic.lean SHA256 f788066577317b303865164792b540abe9fab6dd6203ecaed89692bd3d258db9
+Rigidity.lean SHA256 5daf13230509b1954b4c44dda027b0dd217a044a0c14d4736df68fedcb614f1d
+Scaling.lean SHA256 4701140ce6aac6d7c4476897eebb3b1f3f497590f3bdc9b33c4754bf9c6e1d16
+Convergence.lean SHA256 913ca21d0b081d252d7f92b57472143ce42d3bb63f411aa50f24c159b38df4b2
+AgeDeck.lean SHA256 ca1ea149020d4b2adfa5e0f96650e675c591f8c25536a210920dd578299eb079
+Replay.lean SHA256 6d7bd807c3b6a4ddae2f8e9f43adc764de017d290575bc0fe0e57b4e12c2ef9d
 'Age.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Age.reads' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Age.time_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -26,4 +19,24 @@ Build completed successfully.
 'Age.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Age.Lid' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Age.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
-Kernel replay passed for 361 declarations in Pile, Clock, Tail and Energy.
+'Age.mass_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Age.b_hasSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Age.normalized_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Age.somos_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Age.somos_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Age.somos_critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Age.somos_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Age.somos_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Age.Curves.identify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Age.scale_curves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Age.frequency_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Age.distinct_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Age.A402125' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Age.empirical_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Age.error_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Age.distribution_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Age.reading_time_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Age.rest_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Age.weight_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kernel replay passed for 495 declarations in 11 local modules (26 targets).
+Verified 26 axiom reports from 11 clean builds.

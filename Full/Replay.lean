@@ -4,7 +4,10 @@ open Lean
 
 def main : IO Unit := do
   initSearchPath (← findSysroot)
-  let names : List Name := [`Pile, `Clock, `Tail, `Energy]
+  let names : List Name := [
+    `Pile, `Clock, `Tail, `Energy,
+    `Profile, `Threshold, `Asymptotic, `Rigidity,
+    `Scaling, `Convergence, `AgeDeck]
   let mut datas := []
   for name in names do
     let (data, _) ← readModuleData (← findOLean name)
@@ -20,10 +23,16 @@ def main : IO Unit := do
         throw <| IO.userError s!"Unexpected axiom {ci.name}"
       decls := decls.insert ci.name ci
   let checked ← base.replay decls
-  let targets : List Name := [`Age.valid, `Age.reads, `Age.time_iff,
-    `Age.compose, `Age.tail, `Age.Lid, `Age.transfer]
+  let targets : List Name := [
+    `Age.valid, `Age.reads, `Age.time_iff, `Age.compose,
+    `Age.tail, `Age.Lid, `Age.transfer, `Age.mass_limit,
+    `Age.b_hasSum, `Age.normalized_unique, `Age.somos_step, `Age.somos_below,
+    `Age.somos_critical, `Age.somos_above, `Age.somos_unique, `Age.Curves.identify,
+    `Age.scale_curves, `Age.frequency_limit, `Age.distinct_eq, `Age.A402125,
+    `Age.empirical_sum, `Age.error_sum, `Age.distribution_limit, `Age.reading_time_limit,
+    `Age.rest_asymptotic, `Age.weight_asymptotic]
   for name in targets do
     unless !base.contains name && checked.contains name do
       throw <| IO.userError s!"Kernel replay failed for {name}"
   let safe := decls.toList.filter fun (_, ci) => !ci.isUnsafe && !ci.isPartial
-  IO.println s!"Kernel replay passed for {safe.length} declarations in Pile, Clock, Tail and Energy."
+  IO.println s!"Kernel replay passed for {safe.length} declarations in {names.length} local modules ({targets.length} targets)."
